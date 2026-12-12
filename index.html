@@ -1061,14 +1061,22 @@ document.getElementById("labNext").addEventListener("click", function () { slide
   box.addEventListener("focusout", function () { labHoverPause = false; pauseLabSlide(3000); });
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
   var labPos = null; /* posição fracionária: scrollLeft arredonda e travaria o avanço */
+  var labRemeasureAt = 0;
   function tick() {
     requestAnimationFrame(tick);
-    if (!labLoopWidth || labHoverPause || Date.now() < labPauseUntil) { labPos = null; return; }
     if (document.hidden || state.view !== "calendar") { labPos = null; return; }
-    if (reduced && reduced.matches) return;
     if (!document.getElementById("app").classList.contains("open")) return;
+    if (!labLoopWidth) {
+      /* se a medição inicial falhou (tela ainda oculta), mede de novo */
+      if (Date.now() > labRemeasureAt && box.scrollWidth > box.clientWidth + 4 && state.labs.length) {
+        labRemeasureAt = Date.now() + 1000;
+        renderChips();
+      }
+      return;
+    }
+    if (labHoverPause || Date.now() < labPauseUntil) { labPos = null; return; }
     if (labPos === null) labPos = box.scrollLeft;
-    labPos += 0.7;
+    labPos += 1;
     if (labPos >= labLoopWidth) labPos -= labLoopWidth;
     box.scrollLeft = labPos;
   }
