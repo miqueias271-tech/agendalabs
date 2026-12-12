@@ -1281,7 +1281,7 @@ function openBookingForm(dateK) {
     "<div class='form-grid'>" +
     "<div class='field full'><label for='bkLab'>Laboratório</label><select id='bkLab'>" +
       labs.map(function (l) { return "<option value='" + l.id + "'" + (l.id === selLab ? " selected" : "") + ">" + esc(l.name) + "</option>"; }).join("") + "</select></div>" +
-    "<div class='field full'><label for='bkDate'>Data</label><input id='bkDate' type='date' value='" + esc(dateK) + "' required></div>" +
+    "<div class='field full'><label for='bkDate'>Data</label><input id='bkDate' type='date' min='" + todayKey() + "' value='" + esc(dateK < todayKey() ? todayKey() : dateK) + "' required></div>" +
     "<div class='field full'><label>Turno</label><div class='shift-opts' id='bkShifts'></div></div>" +
     "<div class='field'><label for='bkClass'>Turma</label><input id='bkClass' type='text' list='dlClass' placeholder='Ex.: turma do curso técnico' value='" + esc(mem ? mem.class_name || "" : "") + "' required>" + dl("dlClass", "class_name") + "</div>" +
     "<div class='field'><label for='bkUc'>Unidade curricular</label><input id='bkUc' type='text' list='dlUc' placeholder='Ex.: unidade curricular da turma' value='" + esc(mem ? mem.uc_name || "" : "") + "' required>" + dl("dlUc", "uc_name") + "</div>" +
@@ -1333,6 +1333,7 @@ function openBookingForm(dateK) {
     var uc = document.getElementById("bkUc").value.trim();
     var objective = document.getElementById("bkObjective").value.trim();
     if (!d) return fail("Escolha a data do agendamento.");
+    if (d < todayKey()) return fail("Não é possível agendar em data passada. Escolha hoje ou um dia futuro.");
     if (!selShift) return fail("Escolha um turno livre (manhã, tarde ou noite).");
     if (!className) return fail("Informe a turma.");
     if (!uc) return fail("Informe a unidade curricular.");
