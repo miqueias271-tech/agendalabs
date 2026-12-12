@@ -12,16 +12,18 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   :root{
-    --bg:#faf7f2; --surface:#ffffff; --surface-2:#f5efe6; --ink:#292019; --ink-2:#5c4f42;
-    --muted:#8a7a68; --line:#e7dccb; --line-strong:#d8c8ab;
+    --bg:#faf3e7; --surface:rgba(255,252,245,.66); --surface-2:rgba(255,244,224,.52); --ink:#292019; --ink-2:#57493a;
+    --muted:#7d6c56; --line:rgba(176,116,38,.24); --line-strong:rgba(160,98,26,.42);
+    --glass-border:rgba(255,255,255,.65); --blur:16px;
     --accent:#b45309; --accent-dark:#92400e; --accent-soft:#fdf0dd; --accent-text:#ffffff;
     --manha:#f59e0b; --tarde:#0284c7; --noite:#6366f1; --block:#dc2626; --block-soft:#fdecec;
     --free:#e9e2d4; --free-ink:#a08d72; --red:#dc2626; --green:#15803d;
     --shadow:0 10px 30px rgba(90,55,10,.12); --radius:16px;
   }
   :root[data-theme="dark"]{
-    --bg:#171310; --surface:#221c17; --surface-2:#2b231c; --ink:#f3ead9; --ink-2:#d8c9ae;
-    --muted:#a89377; --line:#3a3026; --line-strong:#524434;
+    --bg:#16100b; --surface:rgba(46,34,22,.58); --surface-2:rgba(64,46,28,.46); --ink:#f6ecda; --ink-2:#e0d0b2;
+    --muted:#b39d7c; --line:rgba(245,190,110,.20); --line-strong:rgba(245,190,110,.38);
+    --glass-border:rgba(255,214,150,.16);
     --accent:#f59e0b; --accent-dark:#d97706; --accent-soft:#3a2a12; --accent-text:#241a05;
     --free:#332a20; --free-ink:#8d7a5e; --block-soft:#3d1a1a;
     --shadow:0 10px 30px rgba(0,0,0,.45);
@@ -29,6 +31,18 @@
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 12% -6%, rgba(245,158,11,.34), transparent 65%),
+      radial-gradient(640px 460px at 96% 8%, rgba(217,119,6,.26), transparent 65%),
+      radial-gradient(720px 520px at 55% 112%, rgba(180,83,9,.20), transparent 65%),
+      linear-gradient(160deg,#fdf6e9 0%,#faecd2 46%,#f6e3c2 100%)}
+  :root[data-theme="dark"] body::before{
+    background:
+      radial-gradient(560px 380px at 12% -6%, rgba(245,158,11,.20), transparent 65%),
+      radial-gradient(640px 460px at 96% 8%, rgba(217,119,6,.15), transparent 65%),
+      radial-gradient(720px 520px at 55% 112%, rgba(146,64,14,.22), transparent 65%),
+      linear-gradient(160deg,#1d150d 0%,#17100a 52%,#120c07 100%)}
   h1,h2,h3{line-height:1.2;margin:0}
   button{font:inherit;cursor:pointer}
   input,select,textarea{font:inherit;color:var(--ink)}
@@ -40,10 +54,12 @@
   .btn.small{min-height:36px;padding:6px 11px;font-size:13.5px;border-radius:9px}
   .btn.danger{color:var(--red)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card{background:var(--surface);border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(var(--blur)) saturate(1.25);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.25)}
+  :root[data-theme="dark"] .card{box-shadow:var(--shadow),inset 0 1px 0 rgba(255,214,150,.10)}
   .field{display:grid;gap:5px}
   .field label{font-size:14px;font-weight:600}
-  .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:9px 12px;min-height:42px;width:100%}
+  .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;background:rgba(255,253,248,.78);padding:9px 12px;min-height:42px;width:100%}
+  :root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select,:root[data-theme="dark"] .field textarea{background:rgba(30,21,13,.72)}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .form-grid .full{grid-column:1/-1}
   .form-error{display:none;background:var(--block-soft);color:var(--red);border:1px solid var(--red);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;white-space:pre-line;margin-top:12px}
@@ -52,7 +68,7 @@
   .form-ok.show{display:block}
 
   /* ---------- Tela de entrada ---------- */
-  .auth-gate{position:fixed;inset:0;z-index:90;overflow-y:auto;display:none;background:var(--bg);padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
+  .auth-gate{position:fixed;inset:0;z-index:90;overflow-y:auto;display:none;background:transparent;padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
   .auth-gate.open{display:block}
   .auth-wrap{max-width:460px;margin:4vh auto 0}
   .auth-logo{width:72px;height:72px;border-radius:20px;display:block;margin:0 auto 14px}
@@ -82,7 +98,7 @@
   /* ---------- App: sidebar (computador) + conteúdo ---------- */
   .app{display:none}
   .app.open{display:block}
-  .sidebar{position:fixed;left:0;top:0;bottom:0;width:288px;z-index:60;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);padding:18px 14px calc(14px + env(safe-area-inset-bottom))}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:288px;z-index:60;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--glass-border);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);padding:18px 14px calc(14px + env(safe-area-inset-bottom))}
   .side-brand{display:flex;align-items:center;gap:11px;padding:2px 6px 0}
   .side-brand img{width:44px;height:44px;border-radius:13px;flex:none}
   .side-brand h1{font-size:17px;letter-spacing:-.01em;line-height:1.25}
@@ -133,9 +149,11 @@
   .lab-carousel{display:flex;align-items:stretch;gap:8px;margin-bottom:14px}
   .lab-arrow{flex:0 0 auto;align-self:center;width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:50%;color:var(--ink-2);font-size:19px;font-weight:800;line-height:1}
   .lab-arrow:hover{border-color:var(--accent);color:var(--accent-dark)}
-  .lab-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;flex:1;min-width:0;scrollbar-width:thin}
-  .lab-cards .lab-card{flex:0 0 196px;scroll-snap-align:start}
-  .lab-card{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:13px 14px;text-align:left;display:grid;gap:7px;align-content:start;min-height:96px}
+  .lab-cards{position:relative;display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;flex:1;min-width:0;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+  .lab-cards::-webkit-scrollbar,.side-nav::-webkit-scrollbar,.modal::-webkit-scrollbar,.auth-gate::-webkit-scrollbar{display:none}
+  .side-nav,.modal,.auth-gate{scrollbar-width:none;-ms-overflow-style:none}
+  .lab-cards .lab-card{flex:0 0 196px}
+  .lab-card{border:1px solid var(--glass-border);background:var(--surface);color:var(--ink);border-radius:16px;padding:13px 14px;text-align:left;display:grid;gap:7px;align-content:start;min-height:96px;backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 6px 18px rgba(90,55,10,.10)}
   .lab-card:hover{border-color:var(--accent)}
   .lab-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
   .lab-card .lc-top{display:flex;align-items:center;gap:8px;color:var(--accent-dark)}
@@ -175,7 +193,7 @@
   .side-card{padding:16px;position:sticky;top:14px}
   .side-card h2{font-size:17px;text-transform:capitalize}
   .side-card .sub{font-size:13px;color:var(--muted);margin:3px 0 12px}
-  .bk{border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px}
+  .bk{border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:11px 13px;margin-bottom:9px}
   .bk .shift-tag{float:right;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;color:#fff;text-transform:uppercase}
   .bk b{display:block;font-size:14.5px;padding-right:8px}
   .bk .meta{font-size:13px;color:var(--ink-2)}
@@ -206,9 +224,10 @@
   .shift-opt:disabled{opacity:.55;cursor:not-allowed}
 
   /* ---------- Modal e avisos (sempre acima do login) ---------- */
-  .modal-back{position:fixed;inset:0;background:rgba(20,12,4,.55);display:none;align-items:flex-end;justify-content:center;z-index:120;padding:0}
+  .modal-back{position:fixed;inset:0;background:rgba(24,14,4,.48);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:120;padding:0}
   .modal-back.open{display:flex}
-  .modal{background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px;box-shadow:var(--shadow)}
+  .modal{background:rgba(255,251,243,.84);color:var(--ink);width:min(560px,100%);max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px;box-shadow:var(--shadow);border:1px solid var(--glass-border);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3)}
+  :root[data-theme="dark"] .modal{background:rgba(40,29,18,.86)}
   .modal h2{font-size:20px;margin-bottom:6px}
   .modal .m-sub{color:var(--ink-2);font-size:14px;margin-bottom:14px}
   .modal .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
@@ -228,12 +247,29 @@
     .page-head h2{font-size:21px}
     .layout{grid-template-columns:1fr}
     .side-card{position:static}
-    .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(90,55,10,.10);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+    .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--glass-border);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 -6px 24px rgba(90,55,10,.14);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
     .bottom-nav button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;font-weight:800;padding:6px 2px;border-radius:12px;min-height:56px}
     .bottom-nav button.active{color:var(--accent-dark)}
     :root[data-theme="dark"] .bottom-nav button.active{color:var(--accent)}
     .bottom-nav .book-ic{background:var(--accent);color:var(--accent-text);border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;margin-top:-16px;box-shadow:0 6px 16px rgba(146,64,14,.35);border:3px solid var(--surface)}
     .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+  }
+  .btn,.nav-btn,.chips button,.seg button,.sheet-menu button,.user-card,.icon-btn,.lab-arrow,.bottom-nav button,.auth-tabs button,.shift-opt{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+  .btn:active,.nav-btn:active,.chips button:active,.seg button:active{transform:scale(.98)}
+  .lab-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
+  .lab-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(90,55,10,.18)}
+  .cal-day{transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+  .cal-day:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(90,55,10,.12)}
+  .view.active{animation:viewIn .3s ease both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .modal-back.open{animation:fadeIn .22s ease both}
+  .modal-back.open .modal{animation:modalIn .28s cubic-bezier(.2,.9,.3,1.08) both}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes modalIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+  @media(min-width:640px){@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
+  .auth-wrap{animation:viewIn .35s ease both}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   }
   @media(max-width:520px){
     .form-grid{grid-template-columns:1fr}
@@ -489,24 +525,86 @@ function checkInactivity() {
 setInterval(checkInactivity, 60000);
 document.addEventListener("visibilitychange", function () { if (!document.hidden) checkInactivity(); });
 
-/* ---------- PWA: instalar ---------- */
+/* ---------- PWA: instalar (detecta computador x celular e o navegador) ---------- */
 var deferredInstallPrompt = null;
-window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; });
-window.addEventListener("appinstalled", function () { deferredInstallPrompt = null; toast("Aplicativo instalado! Ele está na sua tela inicial."); });
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; refreshInstallLabels(); });
+window.addEventListener("appinstalled", function () { deferredInstallPrompt = null; refreshInstallLabels(); toast("Aplicativo instalado! Ele está na sua tela inicial."); });
 function pwaInstalled() { try { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (e) { return false; } }
+function isMobileDevice() {
+  var ua = navigator.userAgent || "";
+  if (/android|iphone|ipad|ipod|mobile/i.test(ua)) return true;
+  try { return window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820; } catch (e) { return false; }
+}
+function browserKind() {
+  var ua = navigator.userAgent || "";
+  if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+  if (/android/i.test(ua)) return "android";
+  if (/edg\//i.test(ua)) return "edge";
+  if (/opr\/|opera/i.test(ua)) return "opera";
+  if (/firefox\//i.test(ua)) return "firefox";
+  if (/chrome\/|chromium\//i.test(ua)) return "chrome";
+  if (/safari\//i.test(ua)) return "safari";
+  return "outro";
+}
+function installLabel(short) {
+  if (pwaInstalled()) return "App instalado ✓";
+  if (!isMobileDevice()) return "Instalar no PC";
+  return short ? "Instalar app" : "Instalar aplicativo";
+}
+function refreshInstallLabels() {
+  [["btnInstallTop", true], ["btnInstallConfig", false], ["auInstall", false], ["sheetInstall", true]].forEach(function (pair) {
+    var el = document.getElementById(pair[0]);
+    if (!el) return;
+    var label = installLabel(pair[1]);
+    if (pair[0] === "sheetInstall") el.innerHTML = icon("install") + label;
+    else el.textContent = (pair[0] === "auInstall" ? "⬇ " : "") + label;
+  });
+  var hint = document.getElementById("auInstallHint");
+  if (hint) hint.textContent = pwaInstalled()
+    ? "Você já está usando o aplicativo instalado."
+    : isMobileDevice()
+      ? "No Android e no iPhone, instale pelo navegador e use em tela cheia, como um app."
+      : "Instale no computador e abra pelo ícone, em janela própria, sem as barras do navegador.";
+}
+function installStepsHtml() {
+  var kind = browserKind();
+  function steps(items) {
+    return "<div class='step-list'>" + items.map(function (t, i) {
+      return "<div><span class='sn'>" + (i + 1) + "</span><span>" + t + "</span></div>";
+    }).join("") + "</div>";
+  }
+  if (kind === "ios") return "<p><b>No iPhone (Safari):</b></p>" + steps([
+    "Toque no botão <b>Compartilhar</b> (quadrado com seta para cima), na barra do Safari.",
+    "Toque em <b>“Adicionar à Tela de Início”</b>.",
+    "Confirme em <b>Adicionar</b>. O ícone da Agenda de Laboratórios aparece na tela inicial e abre em tela cheia, como um app."]);
+  if (kind === "android") return "<p><b>No Android (Chrome):</b></p>" + steps([
+    "Toque no menu <b>⋮</b> do Chrome, no canto superior.",
+    "Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.",
+    "Confirme em <b>Instalar</b>. O ícone aparece na tela inicial e abre em tela cheia, como um app."]);
+  if (kind === "edge") return "<p><b>No computador (Edge):</b></p>" + steps([
+    "Clique nos <b>três pontinhos ⋯</b> no canto superior direito do Edge.",
+    "Vá em <b>Aplicativos → Instalar este site como aplicativo</b>.",
+    "Confirme em <b>Instalar</b>. A Agenda de Laboratórios abre em janela própria, com ícone no menu Iniciar — dá para fixar na barra de tarefas."]);
+  if (kind === "chrome") return "<p><b>No computador (Chrome):</b></p>" + steps([
+    "Clique nos <b>três pontinhos ⋮</b> no canto superior direito do Chrome.",
+    "Vá em <b>Salvar e compartilhar → Instalar página como aplicativo</b> (em algumas versões: <b>Transmitir, salvar e compartilhar</b>).",
+    "Confirme em <b>Instalar</b>. A Agenda de Laboratórios abre em janela própria, com ícone na área de trabalho e no menu Iniciar."]);
+  var nome = kind === "opera" ? "Opera" : kind === "firefox" ? "Firefox" : kind === "safari" ? "Safari" : "este navegador";
+  return "<p>O <b>" + nome + "</b> não instala aplicativos de site, mas é rapidinho pelo <b>Edge</b> ou pelo <b>Chrome</b> — o Edge já vem instalado no Windows:</p>" + steps([
+    "Abra o <b>Edge</b> (ou o Chrome) e acesse <b>agendalabs.pages.dev</b>.",
+    "No Edge: <b>⋯ → Aplicativos → Instalar este site como aplicativo</b>. No Chrome: <b>⋮ → Salvar e compartilhar → Instalar página como aplicativo</b>.",
+    "Confirme em <b>Instalar</b>. Pronto: abre em janela própria, pelo ícone, sem as barras do navegador."]);
+}
 function installApp() {
   if (pwaInstalled()) { toast("O aplicativo já está instalado neste aparelho."); return; }
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
-    deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; });
+    deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; refreshInstallLabels(); });
     return;
   }
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
-  var steps = ios
-    ? "<p><b>No iPhone (Safari):</b></p><div class='step-list'><div><span class='sn'>1</span><span>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima), na barra do Safari.</span></div><div><span class='sn'>2</span><span>Toque em <b>“Adicionar à Tela de Início”</b>.</span></div><div><span class='sn'>3</span><span>Confirme em <b>Adicionar</b>. O ícone da Agenda de Laboratórios aparece na tela inicial e abre em tela cheia, como um app.</span></div></div>"
-    : "<p><b>No Android (Chrome):</b></p><div class='step-list'><div><span class='sn'>1</span><span>Toque no menu <b>⋮</b> do Chrome, no canto superior.</span></div><div><span class='sn'>2</span><span>Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.</span></div><div><span class='sn'>3</span><span>Confirme em <b>Instalar</b>. O ícone aparece na tela inicial e abre em tela cheia, como um app.</span></div></div><p style='margin-top:10px'><b>No computador (Chrome/Edge):</b> use o ícone de instalação na barra de endereços ou o menu ⋮ → “Instalar Agenda de Laboratórios…”.</p>";
-  openModal("<h2>Instalar o aplicativo</h2><div class='m-sub'>A Agenda de Laboratórios é um PWA: um site que se instala como aplicativo, sem loja, em <b>agendalabs.pages.dev</b>. Depois de instalado, abre em tela cheia pelo ícone na tela inicial e atualiza sozinho quando sai versão nova.</div>" + steps + "<div class='foot'><button class='btn primary' data-close>Entendi</button></div>");
+  openModal("<h2>" + (isMobileDevice() ? "Instalar o aplicativo" : "Instalar no PC") + "</h2><div class='m-sub'>A Agenda de Laboratórios se instala como aplicativo, sem loja e sem baixar arquivo: abre em janela própria pelo ícone e atualiza sozinha quando sai versão nova.</div>" + installStepsHtml() + "<div class='foot'><button class='btn primary' data-close>Entendi</button></div>");
 }
+refreshInstallLabels();
 document.getElementById("btnInstallTop").addEventListener("click", installApp);
 if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
 
@@ -558,11 +656,12 @@ function renderGate() {
       (state.gateMsg ? "<div class='" + (state.gateMsgOk ? "form-ok show" : "form-error show") + "'>" + esc(state.gateMsg) + "</div>" : "");
   }
   html += "<p class='auth-note'>Crie sua conta e acesse de qualquer aparelho — computador ou celular — com o mesmo e-mail e senha. Se você já tem conta no Controle de Turmas e Professores, use o mesmo e-mail e senha aqui.</p>" +
-    "<div class='install-center'><button class='btn' type='button' id='auInstall'>⬇ Instalar aplicativo</button>" +
-    "<span>No Android e no iPhone, instale pelo navegador e use em tela cheia, como um app.</span></div>" +
+    "<div class='install-center'><button class='btn' type='button' id='auInstall'>⬇ " + installLabel(false) + "</button>" +
+    "<span id='auInstallHint'></span></div>" +
     "<div class='auth-foot'><button class='auth-link' type='button' id='auPrivacyFoot'>Política de Privacidade</button></div>" +
     "</div></div>";
   gate.innerHTML = html;
+  refreshInstallLabels();
   wireEyes(gate);
   function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("click", fn); }
   on("auInstall", installApp);
@@ -816,7 +915,7 @@ function openMoreSheet() {
   if (isAdmin()) html += "<button type='button' data-sheet-view='users'>" + icon("users") + "Usuários</button>";
   html += "<button type='button' data-sheet-view='config'>" + icon("config") + "Configurações</button>" +
     "<button type='button' id='sheetTheme'>" + icon("theme") + "Tema " + (document.documentElement.getAttribute("data-theme") === "dark" ? "claro" : "escuro") + "</button>" +
-    "<button type='button' id='sheetInstall'>" + icon("install") + "Instalar app</button>" +
+    "<button type='button' id='sheetInstall'>" + icon("install") + installLabel(true) + "</button>" +
     "<button type='button' class='danger' id='sheetLogout'>" + icon("logout") + "Sair</button>" +
     "</div><div class='foot'><button class='btn' data-close>Fechar</button></div>";
   openModal(html);
@@ -828,6 +927,7 @@ function openMoreSheet() {
   document.getElementById("sheetLogout").addEventListener("click", function () { confirmLogout(); });
 }
 function renderAll() {
+  refreshInstallLabels();
   renderNav();
   renderChips();
   renderCalendar();
@@ -861,35 +961,116 @@ function labCardHtml(id, name, iconName) {
     "<span class='lc-meta'>" + (count === 0 ? "Nenhum agendamento no mês" : count + (count === 1 ? " agendamento no mês" : " agendamentos no mês")) + "</span>" +
     "<span class='lc-today'>Hoje " + pills + "</span></button>";
 }
+var labLoopWidth = 0;          /* largura de um conjunto de cards (ponto do loop) */
+var labPauseUntil = 0;         /* rolagem automática pausada até este instante */
+var labHoverPause = false;
+function pauseLabSlide(ms) { labPauseUntil = Math.max(labPauseUntil, Date.now() + (ms || 5000)); }
 function renderChips() {
   var html = labCardHtml("all", "Todos os laboratórios", "labs");
   activeLabs().forEach(function (l) { html += labCardHtml(l.id, l.name, "flask"); });
   var box = document.getElementById("labChips");
+  var keepScroll = box.scrollLeft || 0;
   box.innerHTML = html;
+  labLoopWidth = 0;
+  if (box.scrollWidth > box.clientWidth + 4) {
+    /* duplica os cards: o loop volta ao início sem salto visível */
+    box.innerHTML = html + html;
+    var cards = box.querySelectorAll(".lab-card");
+    var half = cards.length / 2;
+    cards.forEach(function (c, i) {
+      if (i >= half) { c.setAttribute("aria-hidden", "true"); c.setAttribute("tabindex", "-1"); }
+    });
+    labLoopWidth = cards[half].offsetLeft - cards[0].offsetLeft;
+    box.scrollLeft = labLoopWidth ? keepScroll % labLoopWidth : 0;
+  }
   box.querySelectorAll("[data-lab]").forEach(function (b) {
-    b.addEventListener("click", function () { state.labFilter = b.getAttribute("data-lab"); renderChips(); renderCalendar(); renderDayPanel(); });
+    b.addEventListener("click", function () {
+      state.labFilter = b.getAttribute("data-lab");
+      pauseLabSlide(6000);
+      renderChips(); renderCalendar(); renderDayPanel();
+    });
   });
   var sel = document.getElementById("labSelect");
   sel.innerHTML = "<option value='all'>Todos os laboratórios</option>" + activeLabs().map(function (l) {
     return "<option value='" + l.id + "'>" + esc(l.name) + "</option>";
   }).join("");
   sel.value = state.labFilter;
-  var active = box.querySelector(".lab-card.active");
-  if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 document.getElementById("labSelect").addEventListener("change", function () {
-  state.labFilter = this.value; renderChips(); renderCalendar(); renderDayPanel();
+  state.labFilter = this.value;
+  pauseLabSlide(6000);
+  renderChips(); renderCalendar(); renderDayPanel();
+  var box = document.getElementById("labChips");
+  var active = box.querySelector(".lab-card.active");
+  if (active) box.scrollTo({ left: Math.max(0, active.offsetLeft - 8), behavior: "smooth" });
 });
 function slideLabs(dir) {
   var box = document.getElementById("labChips");
+  pauseLabSlide(6000);
   var step = Math.max(220, box.clientWidth * 0.8);
-  var max = box.scrollWidth - box.clientWidth;
-  if (dir > 0 && box.scrollLeft >= max - 8) box.scrollTo({ left: 0, behavior: "smooth" });
-  else if (dir < 0 && box.scrollLeft <= 8) box.scrollTo({ left: max, behavior: "smooth" });
-  else box.scrollBy({ left: dir * step, behavior: "smooth" });
+  if (labLoopWidth) {
+    var target = box.scrollLeft + dir * step;
+    if (target < 0) { box.scrollLeft += labLoopWidth; target += labLoopWidth; }
+    box.scrollTo({ left: target, behavior: "smooth" });
+    setTimeout(function () {
+      if (box.scrollLeft >= labLoopWidth) box.scrollLeft -= labLoopWidth;
+      else if (box.scrollLeft < 0) box.scrollLeft += labLoopWidth;
+    }, 450);
+  } else {
+    box.scrollBy({ left: dir * step, behavior: "smooth" });
+  }
 }
 document.getElementById("labPrev").addEventListener("click", function () { slideLabs(-1); });
 document.getElementById("labNext").addEventListener("click", function () { slideLabs(1); });
+/* rolagem automática contínua e bem devagar; pausa em qualquer interação */
+(function initLabSlide() {
+  var box = document.getElementById("labChips");
+  box.addEventListener("mouseenter", function () { labHoverPause = true; });
+  box.addEventListener("mouseleave", function () { labHoverPause = false; pauseLabSlide(2500); });
+  box.addEventListener("pointerdown", function () { pauseLabSlide(5000); }, { passive: true });
+  box.addEventListener("touchstart", function () { pauseLabSlide(5000); }, { passive: true });
+  box.addEventListener("wheel", function () { pauseLabSlide(5000); }, { passive: true });
+  var drag = null, suppressClick = false;
+  box.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse") return;
+    drag = { x: e.clientX, left: box.scrollLeft, moved: false };
+  });
+  box.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 6) drag.moved = true;
+    if (drag.moved) { box.scrollLeft = drag.left - dx; pauseLabSlide(5000); }
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+    box.addEventListener(ev, function () {
+      if (drag && drag.moved) {
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 120);
+        if (labLoopWidth) {
+          if (box.scrollLeft >= labLoopWidth) box.scrollLeft -= labLoopWidth;
+          else if (box.scrollLeft < 0) box.scrollLeft += labLoopWidth;
+        }
+      }
+      drag = null;
+    });
+  });
+  box.addEventListener("click", function (e) {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  box.addEventListener("focusin", function () { labHoverPause = true; });
+  box.addEventListener("focusout", function () { labHoverPause = false; pauseLabSlide(3000); });
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!labLoopWidth || labHoverPause || Date.now() < labPauseUntil) return;
+    if (document.hidden || state.view !== "calendar") return;
+    if (reduced && reduced.matches) return;
+    if (!document.getElementById("app").classList.contains("open")) return;
+    box.scrollLeft += 0.4;
+    if (box.scrollLeft >= labLoopWidth) box.scrollLeft -= labLoopWidth;
+  }
+  requestAnimationFrame(tick);
+})();
 function bookingsOn(dateK, shiftId) {
   return state.bookings.filter(function (b) {
     return b.date === dateK && b.shift === shiftId && (state.labFilter === "all" || b.lab_id === state.labFilter);
