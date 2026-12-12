@@ -12,7 +12,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   :root{
-    --bg:#faf3e7; --surface:rgba(255,252,245,.66); --surface-2:rgba(255,244,224,.52); --ink:#292019; --ink-2:#57493a;
+    --bg:#faf3e7; --surface:rgba(255,252,245,.52); --surface-2:rgba(255,244,224,.40); --ink:#292019; --ink-2:#57493a;
     --muted:#7d6c56; --line:rgba(176,116,38,.24); --line-strong:rgba(160,98,26,.42);
     --glass-border:rgba(255,255,255,.65); --blur:16px;
     --accent:#b45309; --accent-dark:#92400e; --accent-soft:#fdf0dd; --accent-text:#ffffff;
@@ -21,9 +21,9 @@
     --shadow:0 10px 30px rgba(90,55,10,.12); --radius:16px;
   }
   :root[data-theme="dark"]{
-    --bg:#16100b; --surface:rgba(46,34,22,.58); --surface-2:rgba(64,46,28,.46); --ink:#f6ecda; --ink-2:#e0d0b2;
+    --bg:#16100b; --surface:rgba(58,42,26,.44); --surface-2:rgba(84,60,34,.34); --ink:#f6ecda; --ink-2:#e0d0b2;
     --muted:#b39d7c; --line:rgba(245,190,110,.20); --line-strong:rgba(245,190,110,.38);
-    --glass-border:rgba(255,214,150,.16);
+    --glass-border:rgba(255,214,150,.30);
     --accent:#f59e0b; --accent-dark:#d97706; --accent-soft:#3a2a12; --accent-text:#241a05;
     --free:#332a20; --free-ink:#8d7a5e; --block-soft:#3d1a1a;
     --shadow:0 10px 30px rgba(0,0,0,.45);
@@ -33,15 +33,15 @@
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
   body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:
-      radial-gradient(560px 380px at 12% -6%, rgba(245,158,11,.34), transparent 65%),
-      radial-gradient(640px 460px at 96% 8%, rgba(217,119,6,.26), transparent 65%),
-      radial-gradient(720px 520px at 55% 112%, rgba(180,83,9,.20), transparent 65%),
+      radial-gradient(680px 460px at 10% -8%, rgba(245,158,11,.50), transparent 65%),
+      radial-gradient(760px 540px at 98% 6%, rgba(234,88,12,.38), transparent 65%),
+      radial-gradient(860px 600px at 50% 115%, rgba(180,83,9,.34), transparent 65%),
       linear-gradient(160deg,#fdf6e9 0%,#faecd2 46%,#f6e3c2 100%)}
   :root[data-theme="dark"] body::before{
     background:
-      radial-gradient(560px 380px at 12% -6%, rgba(245,158,11,.20), transparent 65%),
-      radial-gradient(640px 460px at 96% 8%, rgba(217,119,6,.15), transparent 65%),
-      radial-gradient(720px 520px at 55% 112%, rgba(146,64,14,.22), transparent 65%),
+      radial-gradient(700px 480px at 10% -8%, rgba(245,158,11,.42), transparent 65%),
+      radial-gradient(780px 560px at 98% 6%, rgba(234,88,12,.32), transparent 65%),
+      radial-gradient(880px 620px at 50% 115%, rgba(180,83,9,.38), transparent 65%),
       linear-gradient(160deg,#1d150d 0%,#17100a 52%,#120c07 100%)}
   h1,h2,h3{line-height:1.2;margin:0}
   button{font:inherit;cursor:pointer}
@@ -1066,7 +1066,7 @@ document.getElementById("labNext").addEventListener("click", function () { slide
     if (document.hidden || state.view !== "calendar") return;
     if (reduced && reduced.matches) return;
     if (!document.getElementById("app").classList.contains("open")) return;
-    box.scrollLeft += 0.4;
+    box.scrollLeft += 0.7;
     if (box.scrollLeft >= labLoopWidth) box.scrollLeft -= labLoopWidth;
   }
   requestAnimationFrame(tick);

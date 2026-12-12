@@ -1,7 +1,7 @@
 /* Agenda de Laboratórios — service worker do PWA.
    Estratégia: HTML sempre buscado na rede primeiro (versão nova aparece ao
    reabrir); estáticos (ícones, manifesto) do cache, atualizando por trás. */
-var CACHE = "agendalabs-v1";
+var CACHE = "agendalabs-v2";
 var CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
