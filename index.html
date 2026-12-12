@@ -1338,6 +1338,10 @@ function openBookingForm(dateK) {
     if (!className) return fail("Informe a turma.");
     if (!uc) return fail("Informe a unidade curricular.");
     if (!objective) return fail("Informe o objetivo da aula prática.");
+    var conflitoProf = state.bookings.some(function (b) { return b.user_id === state.user.id && b.date === d && b.shift === selShift; });
+    if (conflitoProf) return fail("Você já tem um agendamento neste dia e turno em outro laboratório. Um professor não pode estar em dois laboratórios ao mesmo tempo — escolha outro turno ou dia.");
+    var conflitoTurma = state.bookings.some(function (b) { return b.date === d && b.shift === selShift && String(b.class_name || "").trim().toLowerCase() === className.toLowerCase(); });
+    if (conflitoTurma) return fail("A turma " + className + " já tem agendamento neste dia e turno em outro laboratório. Escolha outro turno ou dia.");
     var btn = document.getElementById("bkSubmit");
     btn.disabled = true; btn.textContent = "Agendando…";
     supa.from("lab_bookings").insert({
@@ -1348,7 +1352,8 @@ function openBookingForm(dateK) {
       btn.disabled = false; btn.textContent = "Confirmar agendamento";
       if (r.error) {
         var msg = String(r.error.message || "");
-        if (/Período bloqueado/i.test(msg)) fail(msg + ". Escolha outro dia, turno ou laboratório.");
+        if (/Conflito de agendamento/i.test(msg)) fail(msg);
+        else if (/Período bloqueado/i.test(msg)) fail(msg + ". Escolha outro dia, turno ou laboratório.");
         else if (/duplicate|unique/i.test(msg) || r.error.code === "23505") fail("Este turno acabou de ser agendado por outra pessoa neste laboratório. Escolha outro turno, dia ou laboratório.");
         else fail("Não foi possível agendar agora. Confira os dados e tente novamente.");
         loadData();
