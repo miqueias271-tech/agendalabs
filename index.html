@@ -79,23 +79,54 @@
   .install-center span{font-size:12.5px;color:var(--muted)}
   .auth-foot{margin-top:12px;text-align:center}
 
-  /* ---------- App ---------- */
-  .app{display:none;max-width:1180px;margin:0 auto;padding:14px 14px 60px}
+  /* ---------- App: sidebar (computador) + conteúdo ---------- */
+  .app{display:none}
   .app.open{display:block}
-  .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-  .topbar img{width:42px;height:42px;border-radius:12px}
-  .topbar .titles{min-width:0}
-  .topbar h1{font-size:20px;letter-spacing:-.01em}
-  .topbar .sub{font-size:12.5px;color:var(--muted);font-weight:700}
-  .topbar .spacer{flex:1}
-  .who{text-align:right;font-size:13px;line-height:1.3}
-  .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
-  .role-badge{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:11px;font-weight:800}
-  .main-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .main-nav button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 15px;font-weight:800;min-height:40px}
-  .main-nav button.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:288px;z-index:60;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);padding:18px 14px calc(14px + env(safe-area-inset-bottom))}
+  .side-brand{display:flex;align-items:center;gap:11px;padding:2px 6px 0}
+  .side-brand img{width:44px;height:44px;border-radius:13px;flex:none}
+  .side-brand h1{font-size:17px;letter-spacing:-.01em;line-height:1.25}
+  .side-brand .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+  .side-nav{flex:1;overflow-y:auto;display:grid;gap:4px;align-content:start;margin:20px 0 14px;padding-right:2px}
+  .nav-btn{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:var(--ink-2);font-size:15px;font-weight:700;text-align:left;padding:11px 12px;border-radius:12px;min-height:46px}
+  .nav-btn svg{flex:none}
+  .nav-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-btn:hover{background:var(--surface-2)}
+  .nav-btn.active{background:var(--accent-soft);color:var(--accent-dark)}
+  :root[data-theme="dark"] .nav-btn.active{color:var(--accent)}
+  .side-foot{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+  .user-card{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:10px 12px;color:var(--ink)}
+  .user-card:hover{border-color:var(--line-strong)}
+  .avatar{width:38px;height:38px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+  .user-card .u-meta{min-width:0;flex:1}
+  .user-card .u-meta b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .user-card .u-meta .u-email{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .role-badge{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:11px;font-weight:800;margin-top:3px}
+  .side-foot-row{display:flex;gap:8px}
+  .side-foot-row .btn{flex:1;white-space:nowrap;font-size:13px;padding:6px 8px}
+  .side-foot-row .btn:last-child{flex:1.35}
+  .side-logout{width:100%;justify-content:center}
+  .content{margin-left:288px;padding:24px 28px 64px}
+  .content-inner{max-width:1060px;margin:0 auto}
+  .page-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .page-head .ph-text{flex:1;min-width:200px}
+  .page-head h2{font-size:24px;letter-spacing:-.01em}
+  .page-head p{color:var(--muted);font-size:14px;margin:3px 0 0}
+  .page-head .btn.primary{margin-left:auto;min-height:46px}
   .view{display:none}
   .view.active{display:block}
+  .config-card{padding:18px;margin-bottom:14px}
+  .config-card h3{margin-bottom:6px}
+  .config-card p{color:var(--ink-2);font-size:14px;margin:0 0 12px}
+  .config-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .bottom-nav{display:none}
+  .sheet-menu{display:grid;gap:6px}
+  .sheet-menu button{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:13px 14px;font-weight:700;font-size:15px;text-align:left;min-height:50px}
+  .sheet-menu button:hover{background:var(--surface-2)}
+  .sheet-menu button svg{flex:none;color:var(--accent-dark)}
+  :root[data-theme="dark"] .sheet-menu button svg{color:var(--accent)}
+  .sheet-menu button.danger{color:var(--red)}
+  .sheet-menu button.danger svg{color:var(--red)}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
   .chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;min-height:38px}
   .chips button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
@@ -174,101 +205,144 @@
   .step-list .sn{flex:none;width:24px;height:24px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
 
   @media(max-width:860px){
+    .sidebar{display:none}
+    .content{margin-left:0;padding:16px 14px calc(104px + env(safe-area-inset-bottom))}
+    .page-head h2{font-size:21px}
     .layout{grid-template-columns:1fr}
     .side-card{position:static}
+    .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(90,55,10,.10);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+    .bottom-nav button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;font-weight:800;padding:6px 2px;border-radius:12px;min-height:56px}
+    .bottom-nav button.active{color:var(--accent-dark)}
+    :root[data-theme="dark"] .bottom-nav button.active{color:var(--accent)}
+    .bottom-nav .book-ic{background:var(--accent);color:var(--accent-text);border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;margin-top:-16px;box-shadow:0 6px 16px rgba(146,64,14,.35);border:3px solid var(--surface)}
+    .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
   }
   @media(max-width:520px){
-    .app{padding:10px 10px 50px}
     .form-grid{grid-template-columns:1fr}
     .cal-day{min-height:56px;padding:5px 5px;border-radius:10px}
     .cal-day .dnum{font-size:13px}
     .pill{font-size:9px;padding:2px 0}
-    .topbar h1{font-size:17px}
-    .who b{max-width:130px}
+    .page-head .btn.primary{padding:9px 12px;font-size:14px}
     .auth-wrap h1{font-size:25px}
+    .list-row{flex-wrap:wrap}
   }
 </style>
 </head>
 <body>
 <div class="auth-gate" id="authGate" role="dialog" aria-label="Entrar na Agenda de Laboratórios"></div>
 
-<main class="app" id="app">
-  <header class="topbar">
-    <img src="icon-192.png" alt="">
-    <div class="titles">
-      <h1>Agenda de Laboratórios</h1>
-      <div class="sub">Energia e Automação</div>
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img src="icon-192.png" alt="">
+      <div>
+        <h1>Agenda de Laboratórios</h1>
+        <div class="sub">Energia e Automação</div>
+      </div>
     </div>
-    <div class="spacer"></div>
-    <div class="who" id="whoBox"></div>
-    <button class="btn small" id="btnInstallTop" type="button">Instalar app</button>
-    <button class="btn small" id="btnTheme" type="button" aria-label="Alternar tema claro/escuro">Tema</button>
-    <button class="btn small" id="btnLogout" type="button">Sair</button>
-  </header>
-  <nav class="main-nav" id="mainNav" aria-label="Seções"></nav>
+    <nav class="side-nav" id="mainNav" aria-label="Menu principal"></nav>
+    <div class="side-foot">
+      <button class="user-card" id="userCard" type="button" aria-label="Abrir configurações"></button>
+      <div class="side-foot-row">
+        <button class="btn small" id="btnTheme" type="button" aria-label="Alternar tema claro/escuro">Tema</button>
+        <button class="btn small" id="btnInstallTop" type="button">Instalar app</button>
+      </div>
+      <button class="btn small side-logout" id="btnLogout" type="button">Sair</button>
+    </div>
+  </aside>
 
-  <section class="view" id="view-calendar">
-    <div class="chips" id="labChips" role="group" aria-label="Filtrar por laboratório"></div>
-    <div class="layout">
-      <div class="card cal-card">
-        <div class="cal-head">
-          <button class="icon-btn" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
-          <h2 id="calTitle"></h2>
-          <button class="icon-btn" id="calNext" type="button" aria-label="Próximo mês">›</button>
-          <div class="spacer"></div>
-          <button class="btn small" id="calToday" type="button">Hoje</button>
+  <main class="content">
+   <div class="content-inner">
+    <header class="page-head">
+      <div class="ph-text">
+        <h2 id="pageTitle">Calendário</h2>
+        <p id="pageSub"></p>
+      </div>
+      <button class="btn primary" id="btnBookTop" type="button">+ Agendar laboratório</button>
+    </header>
+
+    <section class="view" id="view-calendar">
+      <div class="chips" id="labChips" role="group" aria-label="Filtrar por laboratório"></div>
+      <div class="layout">
+        <div class="card cal-card">
+          <div class="cal-head">
+            <button class="icon-btn" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
+            <h2 id="calTitle"></h2>
+            <button class="icon-btn" id="calNext" type="button" aria-label="Próximo mês">›</button>
+            <div class="spacer"></div>
+            <button class="btn small" id="calToday" type="button">Hoje</button>
+          </div>
+          <div class="cal-week"><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="legend">
+            <span><span class="dot" style="background:var(--manha)"></span>Manhã agendada</span>
+            <span><span class="dot" style="background:var(--tarde)"></span>Tarde agendada</span>
+            <span><span class="dot" style="background:var(--noite)"></span>Noite agendada</span>
+            <span><span class="dot" style="background:var(--block)"></span>Bloqueado</span>
+            <span><span class="dot" style="background:var(--free)"></span>Livre</span>
+          </div>
         </div>
-        <div class="cal-week"><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div></div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="legend">
-          <span><span class="dot" style="background:var(--manha)"></span>Manhã agendada</span>
-          <span><span class="dot" style="background:var(--tarde)"></span>Tarde agendada</span>
-          <span><span class="dot" style="background:var(--noite)"></span>Noite agendada</span>
-          <span><span class="dot" style="background:var(--block)"></span>Bloqueado</span>
-          <span><span class="dot" style="background:var(--free)"></span>Livre</span>
+        <aside class="card side-card" id="dayPanel" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-mine">
+      <div id="mineList"></div>
+      <div id="allWrap"></div>
+    </section>
+
+    <section class="view" id="view-manage">
+      <div class="chips" id="manageTabs" role="group" aria-label="Áreas de gestão"></div>
+      <div id="manageBody"></div>
+    </section>
+
+    <section class="view" id="view-users">
+      <div id="usersBody"></div>
+    </section>
+
+    <section class="view" id="view-config">
+      <div class="card config-card">
+        <h3>Aparência</h3>
+        <p>Tema da tela neste aparelho.</p>
+        <div class="seg" id="themeSeg" role="group" aria-label="Tema claro ou escuro"></div>
+      </div>
+      <div class="card config-card">
+        <h3>Privacidade e sessão</h3>
+        <p>Por segurança, a sua conta é <b>desconectada automaticamente</b> depois desse tempo sem uso neste aparelho. O ajuste vale para este aparelho.</p>
+        <div class="seg" id="timeoutSeg" role="group" aria-label="Desconectar após inatividade de"></div>
+      </div>
+      <div class="card config-card">
+        <h3>Aplicativo</h3>
+        <p>Instale a Agenda de Laboratórios neste aparelho para abrir em tela cheia, como um app.</p>
+        <div class="config-acts">
+          <button class="btn" id="btnInstallConfig" type="button">Instalar aplicativo</button>
+          <button class="btn" id="btnPrivacyConfig" type="button">Política de Privacidade</button>
         </div>
       </div>
-      <aside class="card side-card" id="dayPanel" aria-live="polite"></aside>
-    </div>
-  </section>
+      <div class="card config-card">
+        <h3>Alterar senha</h3>
+        <p>Informe a senha atual e a nova senha (mínimo de 6 caracteres).</p>
+        <form id="passForm" class="auth-form" style="max-width:420px">
+          <div class="field"><label for="passCurrent">Senha atual</label>
+            <div class="pw-field"><input id="passCurrent" type="password" autocomplete="current-password" required><button type="button" class="pw-eye" data-eye="passCurrent" aria-label="Mostrar senha">👁</button></div></div>
+          <div class="field"><label for="passNew">Nova senha</label>
+            <div class="pw-field"><input id="passNew" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="pw-eye" data-eye="passNew" aria-label="Mostrar senha">👁</button></div></div>
+          <div><button class="btn primary" type="submit">Alterar senha</button></div>
+          <div class="form-error" id="passError"></div>
+          <div class="form-ok" id="passOk"></div>
+        </form>
+      </div>
+      <div class="card config-card">
+        <h3>Sair</h3>
+        <p>Encerra a sessão neste aparelho. Você precisará entrar novamente com e-mail e senha para agendar.</p>
+        <button class="btn danger" id="btnLogoutConfig" type="button">Sair da conta</button>
+      </div>
+    </section>
+   </div>
+  </main>
 
-  <section class="view" id="view-mine">
-    <h2 class="section-title">Meus agendamentos</h2>
-    <div class="section-sub">Suas próximas aulas práticas agendadas. Para cancelar, toque em Cancelar.</div>
-    <div id="mineList"></div>
-    <div id="allWrap"></div>
-  </section>
-
-  <section class="view" id="view-manage">
-    <h2 class="section-title">Gestão</h2>
-    <div class="section-sub" id="manageSub"></div>
-    <div class="chips" id="manageTabs" role="group" aria-label="Áreas de gestão"></div>
-    <div id="manageBody"></div>
-  </section>
-
-  <section class="view" id="view-account">
-    <h2 class="section-title">Minha conta</h2>
-    <div class="section-sub" id="accountSub"></div>
-    <div class="card" style="padding:18px;margin-bottom:14px">
-      <h3 style="margin-bottom:6px">Privacidade e sessão</h3>
-      <p style="color:var(--ink-2);font-size:14px;margin:0 0 12px">Por segurança, a sua conta é <b>desconectada automaticamente</b> depois desse tempo sem uso neste aparelho. O ajuste vale para este aparelho.</p>
-      <div class="seg" id="timeoutSeg" role="group" aria-label="Desconectar após inatividade de"></div>
-    </div>
-    <div class="card" style="padding:18px">
-      <h3 style="margin-bottom:6px">Alterar senha</h3>
-      <p style="color:var(--ink-2);font-size:14px;margin:0 0 12px">Informe a senha atual e a nova senha (mínimo de 6 caracteres).</p>
-      <form id="passForm" class="auth-form" style="max-width:420px">
-        <div class="field"><label for="passCurrent">Senha atual</label>
-          <div class="pw-field"><input id="passCurrent" type="password" autocomplete="current-password" required><button type="button" class="pw-eye" data-eye="passCurrent" aria-label="Mostrar senha">👁</button></div></div>
-        <div class="field"><label for="passNew">Nova senha</label>
-          <div class="pw-field"><input id="passNew" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="pw-eye" data-eye="passNew" aria-label="Mostrar senha">👁</button></div></div>
-        <div><button class="btn primary" type="submit">Alterar senha</button></div>
-        <div class="form-error" id="passError"></div>
-        <div class="form-ok" id="passOk"></div>
-      </form>
-    </div>
-  </section>
-</main>
+  <nav class="bottom-nav" id="bottomNav" aria-label="Menu"></nav>
+</div>
 
 <div class="modal-back" id="modalBack"><div class="modal" id="modalBox" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -353,12 +427,17 @@ function applyTheme() {
   document.documentElement.setAttribute("data-theme", t);
 }
 applyTheme();
-document.getElementById("btnTheme").addEventListener("click", function () {
-  var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  try { localStorage.setItem("agendalabs-theme", next); } catch (e) {}
+function setTheme(t) {
+  try { localStorage.setItem("agendalabs-theme", t); } catch (e) {}
   applyTheme();
+  if (state.profile && state.month) renderAll();
+}
+function toggleTheme() {
+  var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  setTheme(next);
   toast(next === "dark" ? "Tema escuro" : "Tema claro");
-});
+}
+document.getElementById("btnTheme").addEventListener("click", toggleTheme);
 
 /* ---------- desconexão por inatividade (padrão 30 min, por aparelho) ---------- */
 var TIMEOUT_KEY = "agendalabs-session-timeout";
@@ -528,7 +607,8 @@ function authSubmit() {
 }
 function signOut(msg) {
   var done = function () {
-    state.user = null; state.profile = null;
+    state.user = null; state.profile = null; state.view = "calendar";
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
     document.getElementById("app").classList.remove("open");
     state.gateTab = "login";
     state.gateMsg = msg || ""; state.gateMsgOk = false;
@@ -537,9 +617,15 @@ function signOut(msg) {
   };
   if (supa) supa.auth.signOut().then(done, done); else done();
 }
-document.getElementById("btnLogout").addEventListener("click", function () {
+function confirmLogout() {
   confirmModal("Sair da conta?", "Você precisará entrar novamente com e-mail e senha para agendar.", "Sair", function () { signOut(""); });
-});
+}
+document.getElementById("btnLogout").addEventListener("click", confirmLogout);
+document.getElementById("btnLogoutConfig").addEventListener("click", confirmLogout);
+document.getElementById("btnInstallConfig").addEventListener("click", installApp);
+document.getElementById("btnPrivacyConfig").addEventListener("click", openPrivacy);
+document.getElementById("userCard").addEventListener("click", function () { goView("config"); });
+document.getElementById("btnBookTop").addEventListener("click", function () { openBookingForm(state.selectedDay || todayKey()); });
 
 
 /* ---------- entrada e dados ---------- */
@@ -583,6 +669,7 @@ function boot() {
       document.getElementById("app").classList.add("open");
       if (!state.month) { var n = new Date(); state.month = n.getFullYear() + "-" + pad(n.getMonth() + 1); }
       if (!state.selectedDay) state.selectedDay = todayKey();
+      state.view = viewFromHash();
       checkInactivity();
       loadData();
     });
@@ -605,26 +692,115 @@ function loadData() {
 function activeLabs() { return state.labs.filter(function (l) { return l.active; }); }
 
 /* ---------- navegação ---------- */
+var ICONS = {
+  calendar: "<rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/>",
+  mine: "<rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/><path d='m9 16 2 2 4-4'/>",
+  manage: "<rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/>",
+  users: "<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/>",
+  config: "<circle cx='12' cy='12' r='3'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1'/>",
+  plus: "<path d='M12 5v14M5 12h14'/>",
+  more: "<circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/>",
+  theme: "<path d='M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z'/>",
+  install: "<path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><path d='m7 10 5 5 5-5'/><path d='M12 15V3'/>",
+  logout: "<path d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/><path d='m16 17 5-5-5-5'/><path d='M21 12H9'/>"
+};
+function icon(name, size) {
+  return "<svg width='" + (size || 20) + "' height='" + (size || 20) + "' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>" + (ICONS[name] || "") + "</svg>";
+}
+var VIEW_META = {
+  calendar: { label: "Calendário", hash: "calendario", title: "Calendário", sub: "Turnos manhã, tarde e noite de cada laboratório. Toque num dia para ver e agendar." },
+  mine: { label: "Meus agendamentos", hash: "meus", title: "Meus agendamentos", sub: "Suas próximas aulas práticas agendadas. Para cancelar, toque em Cancelar." },
+  manage: { label: "Gestão", hash: "gestao", title: "Gestão", sub: "" },
+  users: { label: "Usuários", hash: "usuarios", title: "Usuários", sub: "Promova supervisores e administradores e bloqueie contas." },
+  config: { label: "Configurações", hash: "config", title: "Configurações", sub: "" }
+};
+function navItems() {
+  var items = [{ id: "calendar" }, { id: "mine" }];
+  if (isStaff()) items.push({ id: "manage" });
+  if (isAdmin()) items.push({ id: "users" });
+  items.push({ id: "config" });
+  return items;
+}
+function canView(v) {
+  if (v === "manage") return isStaff();
+  if (v === "users") return isAdmin();
+  return !!VIEW_META[v];
+}
+function viewFromHash() {
+  var h = (window.location.hash || "").replace(/^#/, "");
+  var found = "calendar";
+  Object.keys(VIEW_META).forEach(function (v) { if (VIEW_META[v].hash === h) found = v; });
+  return canView(found) ? found : "calendar";
+}
+function goView(v) {
+  if (!canView(v)) v = "calendar";
+  state.view = v;
+  try { history.replaceState(null, "", "#" + VIEW_META[v].hash); } catch (e) {}
+  renderAll();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", function () {
+  if (!state.profile) return;
+  var v = viewFromHash();
+  if (v !== state.view) goView(v);
+});
+function initials(name) {
+  var parts = String(name || "?").trim().split(/\s+/);
+  var s = (parts[0] || "?").charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : "");
+  return s.toUpperCase();
+}
 function renderNav() {
-  var items = [
-    { id: "calendar", label: "Calendário" },
-    { id: "mine", label: "Meus agendamentos" }
-  ];
-  if (isStaff()) items.push({ id: "manage", label: "Gestão" });
-  items.push({ id: "account", label: "Minha conta" });
-  document.getElementById("mainNav").innerHTML = items.map(function (i) {
-    return "<button type='button' data-view='" + i.id + "' class='" + (state.view === i.id ? "active" : "") + "'>" + esc(i.label) + "</button>";
+  document.getElementById("mainNav").innerHTML = navItems().map(function (i) {
+    return "<button type='button' class='nav-btn" + (state.view === i.id ? " active" : "") + "' data-view='" + i.id + "'" + (state.view === i.id ? " aria-current='page'" : "") + ">" + icon(i.id) + "<span>" + esc(VIEW_META[i.id].label) + "</span></button>";
   }).join("");
   document.querySelectorAll("#mainNav [data-view]").forEach(function (b) {
-    b.addEventListener("click", function () { state.view = b.getAttribute("data-view"); renderAll(); window.scrollTo(0, 0); });
+    b.addEventListener("click", function () { goView(b.getAttribute("data-view")); });
   });
-  ["calendar", "mine", "manage", "account"].forEach(function (v) {
+  ["calendar", "mine", "manage", "users", "config"].forEach(function (v) {
     document.getElementById("view-" + v).classList.toggle("active", state.view === v);
   });
+  var meta = VIEW_META[state.view] || VIEW_META.calendar;
+  document.getElementById("pageTitle").textContent = meta.title;
+  if (meta.sub) document.getElementById("pageSub").textContent = meta.sub;
   var p = state.profile;
-  document.getElementById("whoBox").innerHTML = p
-    ? "<b>" + esc(p.display_name || p.email) + "</b><span class='role-badge'>" + esc(ROLE_LABEL[p.role] || "Professor") + "</span>"
+  document.getElementById("userCard").innerHTML = p
+    ? "<span class='avatar' aria-hidden='true'>" + esc(initials(p.display_name || p.email)) + "</span>" +
+      "<span class='u-meta'><b>" + esc(p.display_name || p.email) + "</b>" +
+      "<span class='u-email'>" + esc(p.email) + "</span>" +
+      "<span class='role-badge'>" + esc(ROLE_LABEL[p.role] || "Professor") + "</span></span>"
     : "";
+  renderBottomNav();
+}
+function renderBottomNav() {
+  var moreActive = ["manage", "users", "config"].indexOf(state.view) >= 0;
+  document.getElementById("bottomNav").innerHTML =
+    "<button type='button' data-bview='calendar' class='" + (state.view === "calendar" ? "active" : "") + "'>" + icon("calendar", 22) + "Calendário</button>" +
+    "<button type='button' id='bottomBook'><span class='book-ic'>" + icon("plus", 20) + "</span>Agendar</button>" +
+    "<button type='button' data-bview='mine' class='" + (state.view === "mine" ? "active" : "") + "'>" + icon("mine", 22) + "Meus</button>" +
+    "<button type='button' id='bottomMore' class='" + (moreActive ? "active" : "") + "'>" + icon("more", 22) + "Mais</button>";
+  document.querySelectorAll("#bottomNav [data-bview]").forEach(function (b) {
+    b.addEventListener("click", function () { goView(b.getAttribute("data-bview")); });
+  });
+  document.getElementById("bottomBook").addEventListener("click", function () { openBookingForm(state.selectedDay || todayKey()); });
+  document.getElementById("bottomMore").addEventListener("click", openMoreSheet);
+}
+function openMoreSheet() {
+  var p = state.profile;
+  var html = "<h2>Mais</h2><div class='m-sub'>" + (p ? esc(p.display_name || p.email) + " · " + esc(ROLE_LABEL[p.role] || "Professor") : "") + "</div><div class='sheet-menu'>";
+  if (isStaff()) html += "<button type='button' data-sheet-view='manage'>" + icon("manage") + "Gestão</button>";
+  if (isAdmin()) html += "<button type='button' data-sheet-view='users'>" + icon("users") + "Usuários</button>";
+  html += "<button type='button' data-sheet-view='config'>" + icon("config") + "Configurações</button>" +
+    "<button type='button' id='sheetTheme'>" + icon("theme") + "Tema " + (document.documentElement.getAttribute("data-theme") === "dark" ? "claro" : "escuro") + "</button>" +
+    "<button type='button' id='sheetInstall'>" + icon("install") + "Instalar app</button>" +
+    "<button type='button' class='danger' id='sheetLogout'>" + icon("logout") + "Sair</button>" +
+    "</div><div class='foot'><button class='btn' data-close>Fechar</button></div>";
+  openModal(html);
+  document.querySelectorAll("[data-sheet-view]").forEach(function (b) {
+    b.addEventListener("click", function () { closeModal(); goView(b.getAttribute("data-sheet-view")); });
+  });
+  document.getElementById("sheetTheme").addEventListener("click", function () { closeModal(); toggleTheme(); });
+  document.getElementById("sheetInstall").addEventListener("click", function () { installApp(); });
+  document.getElementById("sheetLogout").addEventListener("click", function () { confirmLogout(); });
 }
 function renderAll() {
   renderNav();
@@ -633,6 +809,7 @@ function renderAll() {
   renderDayPanel();
   renderMine();
   if (isStaff()) renderManage();
+  if (isAdmin() && state.view === "users") renderUsers();
   renderAccount();
 }
 
@@ -877,13 +1054,14 @@ function renderMine() {
   wireBookingDeletes(document.getElementById("view-mine"));
 }
 
-/* ---------- gestão: laboratórios, bloqueios, usuários ---------- */
+/* ---------- gestão: laboratórios e bloqueios; usuários (admin) ---------- */
 function renderManage() {
-  document.getElementById("manageSub").textContent = isAdmin()
-    ? "Você é administrador: laboratórios, bloqueios e usuários."
-    : "Você é supervisor: laboratórios e bloqueios das agendas.";
+  if (state.view === "manage") {
+    document.getElementById("pageSub").textContent = isAdmin()
+      ? "Você é administrador: laboratórios e bloqueios das agendas."
+      : "Você é supervisor: laboratórios e bloqueios das agendas.";
+  }
   var tabs = [{ id: "labs", label: "Laboratórios" }, { id: "blocks", label: "Bloqueios" }];
-  if (isAdmin()) tabs.push({ id: "users", label: "Usuários" });
   if (!tabs.some(function (t) { return t.id === state.manageTab; })) state.manageTab = "labs";
   var box = document.getElementById("manageTabs");
   box.innerHTML = tabs.map(function (t) {
@@ -892,9 +1070,8 @@ function renderManage() {
   box.querySelectorAll("[data-mtab]").forEach(function (b) {
     b.addEventListener("click", function () { state.manageTab = b.getAttribute("data-mtab"); renderManage(); });
   });
-  if (state.manageTab === "labs") renderManageLabs();
-  else if (state.manageTab === "blocks") renderManageBlocks();
-  else renderManageUsers();
+  if (state.manageTab === "blocks") renderManageBlocks();
+  else renderManageLabs();
 }
 function renderManageLabs() {
   var body = document.getElementById("manageBody");
@@ -1015,8 +1192,8 @@ function renderManageBlocks() {
     });
   });
 }
-function renderManageUsers() {
-  var body = document.getElementById("manageBody");
+function renderUsers() {
+  var body = document.getElementById("usersBody");
   body.innerHTML = "<div class='card empty'><b>Carregando usuários…</b></div>";
   supa.from("profiles").select("id,email,display_name,role,status").order("display_name", { ascending: true }).then(function (r) {
     if (r.error) { body.innerHTML = "<div class='card empty'><b>Não foi possível carregar</b>Tente novamente em instantes.</div>"; return; }
@@ -1039,9 +1216,9 @@ function renderManageUsers() {
     body.querySelectorAll("[data-user-role]").forEach(function (sel) {
       sel.addEventListener("change", function () {
         supa.from("profiles").update({ role: sel.value }).eq("id", sel.getAttribute("data-user-role")).then(function (r2) {
-          if (r2.error) { toast("Não foi possível trocar o papel."); renderManageUsers(); return; }
+          if (r2.error) { toast("Não foi possível trocar o papel."); renderUsers(); return; }
           toast("Papel atualizado para " + ROLE_LABEL[sel.value] + ".");
-          renderManageUsers();
+          renderUsers();
         });
       });
     });
@@ -1050,7 +1227,7 @@ function renderManageUsers() {
         confirmModal("Bloquear conta?", "A pessoa não conseguirá entrar nem agendar até ser desbloqueada. Contas bloqueadas são excluídas após 30 dias.", "Bloquear", function () {
           supa.from("profiles").update({ status: "blocked", blocked_at: new Date().toISOString() }).eq("id", btn.getAttribute("data-user-block")).then(function (r2) {
             if (r2.error) { toast("Não foi possível bloquear."); return; }
-            toast("Conta bloqueada."); renderManageUsers();
+            toast("Conta bloqueada."); renderUsers();
           });
         });
       });
@@ -1059,19 +1236,32 @@ function renderManageUsers() {
       btn.addEventListener("click", function () {
         supa.from("profiles").update({ status: "active", blocked_at: null }).eq("id", btn.getAttribute("data-user-unblock")).then(function (r2) {
           if (r2.error) { toast("Não foi possível desbloquear."); return; }
-          toast("Conta desbloqueada."); renderManageUsers();
+          toast("Conta desbloqueada."); renderUsers();
         });
       });
     });
   });
 }
 
-/* ---------- minha conta ---------- */
+/* ---------- configurações ---------- */
 function renderAccount() {
   var p = state.profile;
-  document.getElementById("accountSub").textContent = p
-    ? (p.display_name || "") + " · " + p.email + " · " + (ROLE_LABEL[p.role] || "Professor")
-    : "";
+  if (state.view === "config") {
+    document.getElementById("pageSub").textContent = p
+      ? (p.display_name || "") + " · " + p.email + " · " + (ROLE_LABEL[p.role] || "Professor")
+      : "";
+  }
+  var curTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  var tseg = document.getElementById("themeSeg");
+  tseg.innerHTML = [["light", "Claro"], ["dark", "Escuro"]].map(function (o) {
+    return "<button type='button' data-theme-opt='" + o[0] + "' class='" + (curTheme === o[0] ? "active" : "") + "'>" + esc(o[1]) + "</button>";
+  }).join("");
+  tseg.querySelectorAll("[data-theme-opt]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setTheme(b.getAttribute("data-theme-opt"));
+      toast(b.getAttribute("data-theme-opt") === "dark" ? "Tema escuro" : "Tema claro");
+    });
+  });
   var opts = [[30, "30 minutos"], [60, "1 hora"], [240, "4 horas"], [480, "8 horas"], [1440, "24 horas"], [0, "Nunca"]];
   var cur = sessionTimeoutMin();
   var seg = document.getElementById("timeoutSeg");
@@ -1086,7 +1276,7 @@ function renderAccount() {
       toast("Desconexão por inatividade: " + b.textContent + ".");
     });
   });
-  wireEyes(document.getElementById("view-account"));
+  wireEyes(document.getElementById("view-config"));
 }
 document.getElementById("passForm").addEventListener("submit", function (e) {
   e.preventDefault();
@@ -1114,8 +1304,8 @@ if (supa) {
     if (event === "PASSWORD_RECOVERY") {
       boot();
       setTimeout(function () {
-        state.view = "account"; renderAll();
-        toast("Defina sua nova senha em Minha conta.");
+        goView("config");
+        toast("Defina sua nova senha em Configurações.");
       }, 600);
     }
   });
