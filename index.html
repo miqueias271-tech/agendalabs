@@ -1060,14 +1060,17 @@ document.getElementById("labNext").addEventListener("click", function () { slide
   box.addEventListener("focusin", function () { labHoverPause = true; });
   box.addEventListener("focusout", function () { labHoverPause = false; pauseLabSlide(3000); });
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  var labPos = null; /* posição fracionária: scrollLeft arredonda e travaria o avanço */
   function tick() {
     requestAnimationFrame(tick);
-    if (!labLoopWidth || labHoverPause || Date.now() < labPauseUntil) return;
-    if (document.hidden || state.view !== "calendar") return;
+    if (!labLoopWidth || labHoverPause || Date.now() < labPauseUntil) { labPos = null; return; }
+    if (document.hidden || state.view !== "calendar") { labPos = null; return; }
     if (reduced && reduced.matches) return;
     if (!document.getElementById("app").classList.contains("open")) return;
-    box.scrollLeft += 0.7;
-    if (box.scrollLeft >= labLoopWidth) box.scrollLeft -= labLoopWidth;
+    if (labPos === null) labPos = box.scrollLeft;
+    labPos += 0.7;
+    if (labPos >= labLoopWidth) labPos -= labLoopWidth;
+    box.scrollLeft = labPos;
   }
   requestAnimationFrame(tick);
 })();
