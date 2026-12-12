@@ -127,6 +127,17 @@
   :root[data-theme="dark"] .sheet-menu button svg{color:var(--accent)}
   .sheet-menu button.danger{color:var(--red)}
   .sheet-menu button.danger svg{color:var(--red)}
+  .lab-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-bottom:14px}
+  .lab-card{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:13px 14px;text-align:left;display:grid;gap:7px;align-content:start;min-height:96px}
+  .lab-card:hover{border-color:var(--accent)}
+  .lab-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .lab-card .lc-top{display:flex;align-items:center;gap:8px;color:var(--accent-dark)}
+  :root[data-theme="dark"] .lab-card .lc-top{color:var(--accent)}
+  .lab-card .lc-name{font-weight:800;font-size:14.5px;line-height:1.25;color:var(--ink)}
+  .lab-card .lc-meta{font-size:12.5px;color:var(--muted);font-weight:600}
+  .lab-card .lc-today{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase}
+  .lab-card .lc-pill{flex:0 0 auto;min-width:24px;text-align:center;border-radius:6px;padding:2px 0;font-size:10.5px;background:var(--surface-2);color:var(--muted)}
+  @media(max-width:560px){.lab-cards{grid-template-columns:repeat(2,1fr)}.lab-card{min-height:88px;padding:11px 12px}.lab-card .lc-name{font-size:13.5px}}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
   .chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;min-height:38px}
   .chips button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
@@ -262,7 +273,7 @@
     </header>
 
     <section class="view" id="view-calendar">
-      <div class="chips" id="labChips" role="group" aria-label="Filtrar por laboratório"></div>
+      <div class="lab-cards" id="labChips" role="group" aria-label="Filtrar por laboratório"></div>
       <div class="layout">
         <div class="card cal-card">
           <div class="cal-head">
@@ -693,6 +704,8 @@ function activeLabs() { return state.labs.filter(function (l) { return l.active;
 
 /* ---------- navegação ---------- */
 var ICONS = {
+  flask: "<path d='M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2'/><path d='M8.5 2h7'/><path d='M7 15h10'/>",
+  labs: "<rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/>",
   calendar: "<rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/>",
   mine: "<rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/><path d='m9 16 2 2 4-4'/>",
   manage: "<rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/>",
@@ -814,11 +827,31 @@ function renderAll() {
 }
 
 /* ---------- calendário ---------- */
+function labCardHtml(id, name, iconName) {
+  var monthPrefix = state.month || "";
+  var count = state.bookings.filter(function (b) {
+    return b.date.slice(0, 7) === monthPrefix && (id === "all" || b.lab_id === id);
+  }).length;
+  var today = todayKey();
+  var pills = SHIFTS.map(function (s) {
+    var blocked = state.blocks.some(function (bl) {
+      return today >= bl.date_start && today <= bl.date_end && (!bl.shift || bl.shift === s.id) &&
+        (id === "all" ? !bl.lab_id : (!bl.lab_id || bl.lab_id === id));
+    });
+    var booked = state.bookings.some(function (b) {
+      return b.date === today && b.shift === s.id && (id === "all" || b.lab_id === id);
+    });
+    var style = blocked ? "background:var(--red);color:#fff" : (booked ? "background:" + s.color + ";color:#fff" : "");
+    return "<span class='lc-pill' style='" + style + "'>" + s.letter + "</span>";
+  }).join("");
+  return "<button type='button' data-lab='" + id + "' class='lab-card" + (state.labFilter === id ? " active" : "") + "' aria-pressed='" + (state.labFilter === id) + "'>" +
+    "<span class='lc-top'>" + icon(iconName, 20) + "<span class='lc-name'>" + esc(name) + "</span></span>" +
+    "<span class='lc-meta'>" + (count === 0 ? "Nenhum agendamento no mês" : count + (count === 1 ? " agendamento no mês" : " agendamentos no mês")) + "</span>" +
+    "<span class='lc-today'>Hoje " + pills + "</span></button>";
+}
 function renderChips() {
-  var html = "<button type='button' data-lab='all' class='" + (state.labFilter === "all" ? "active" : "") + "'>Todos os laboratórios</button>";
-  activeLabs().forEach(function (l) {
-    html += "<button type='button' data-lab='" + l.id + "' class='" + (state.labFilter === l.id ? "active" : "") + "'>" + esc(l.name) + "</button>";
-  });
+  var html = labCardHtml("all", "Todos os laboratórios", "labs");
+  activeLabs().forEach(function (l) { html += labCardHtml(l.id, l.name, "flask"); });
   var box = document.getElementById("labChips");
   box.innerHTML = html;
   box.querySelectorAll("[data-lab]").forEach(function (b) {
@@ -886,7 +919,7 @@ function shiftMonth(delta) {
   var p = state.month.split("-");
   var d = new Date(+p[0], +p[1] - 1 + delta, 1);
   state.month = d.getFullYear() + "-" + pad(d.getMonth() + 1);
-  renderCalendar();
+  renderChips(); renderCalendar();
 }
 
 /* ---------- painel do dia ---------- */
@@ -963,9 +996,9 @@ function openBookingForm(dateK) {
       labs.map(function (l) { return "<option value='" + l.id + "'" + (l.id === selLab ? " selected" : "") + ">" + esc(l.name) + "</option>"; }).join("") + "</select></div>" +
     "<div class='field full'><label for='bkDate'>Data</label><input id='bkDate' type='date' value='" + esc(dateK) + "' required></div>" +
     "<div class='field full'><label>Turno</label><div class='shift-opts' id='bkShifts'></div></div>" +
-    "<div class='field'><label for='bkClass'>Turma</label><input id='bkClass' type='text' placeholder='Ex.: EE-75' required></div>" +
-    "<div class='field'><label for='bkUc'>Unidade curricular</label><input id='bkUc' type='text' placeholder='Ex.: Comandos Elétricos' required></div>" +
-    "<div class='field full'><label for='bkObjective'>Objetivo da aula prática</label><textarea id='bkObjective' rows='2' placeholder='Ex.: prática de partida direta de motor trifásico' required></textarea></div>" +
+    "<div class='field'><label for='bkClass'>Turma</label><input id='bkClass' type='text' placeholder='Ex.: turma do curso técnico' required></div>" +
+    "<div class='field'><label for='bkUc'>Unidade curricular</label><input id='bkUc' type='text' placeholder='Ex.: unidade curricular da turma' required></div>" +
+    "<div class='field full'><label for='bkObjective'>Objetivo da aula prática</label><textarea id='bkObjective' rows='2' placeholder='Ex.: descreva a prática que será realizada' required></textarea></div>" +
     "</div>" +
     "<div class='form-error' id='bkError'></div>" +
     "<div class='foot'><button class='btn' type='button' data-close>Cancelar</button><button class='btn primary' type='submit' id='bkSubmit'>Confirmar agendamento</button></div>" +
