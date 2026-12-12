@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda de Laboratórios — Energia e Automação</title>
+<meta name="description" content="Agende os laboratórios do setor de Energia e Automação por turno: manhã, tarde e noite.">
+<meta name="theme-color" content="#92400e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+  :root{
+    --bg:#faf7f2; --surface:#ffffff; --surface-2:#f5efe6; --ink:#292019; --ink-2:#5c4f42;
+    --muted:#8a7a68; --line:#e7dccb; --line-strong:#d8c8ab;
+    --accent:#b45309; --accent-dark:#92400e; --accent-soft:#fdf0dd; --accent-text:#ffffff;
+    --manha:#f59e0b; --tarde:#0284c7; --noite:#6366f1; --block:#dc2626; --block-soft:#fdecec;
+    --free:#e9e2d4; --free-ink:#a08d72; --red:#dc2626; --green:#15803d;
+    --shadow:0 10px 30px rgba(90,55,10,.12); --radius:16px;
+  }
+  :root[data-theme="dark"]{
+    --bg:#171310; --surface:#221c17; --surface-2:#2b231c; --ink:#f3ead9; --ink-2:#d8c9ae;
+    --muted:#a89377; --line:#3a3026; --line-strong:#524434;
+    --accent:#f59e0b; --accent-dark:#d97706; --accent-soft:#3a2a12; --accent-text:#241a05;
+    --free:#332a20; --free-ink:#8d7a5e; --block-soft:#3d1a1a;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+  h1,h2,h3{line-height:1.2;margin:0}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit;color:var(--ink)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .btn{display:inline-flex;align-items:center;gap:7px;justify-content:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 15px;font-weight:700;min-height:42px}
+  .btn:hover{border-color:var(--line-strong);background:var(--surface-2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+  .btn.primary:hover{background:var(--accent-dark)}
+  .btn.small{min-height:36px;padding:6px 11px;font-size:13.5px;border-radius:9px}
+  .btn.danger{color:var(--red)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .field{display:grid;gap:5px}
+  .field label{font-size:14px;font-weight:600}
+  .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:9px 12px;min-height:42px;width:100%}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-grid .full{grid-column:1/-1}
+  .form-error{display:none;background:var(--block-soft);color:var(--red);border:1px solid var(--red);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;white-space:pre-line;margin-top:12px}
+  .form-error.show{display:block}
+  .form-ok{display:none;background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;margin-top:12px}
+  .form-ok.show{display:block}
+
+  /* ---------- Tela de entrada ---------- */
+  .auth-gate{position:fixed;inset:0;z-index:90;overflow-y:auto;display:none;background:var(--bg);padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
+  .auth-gate.open{display:block}
+  .auth-wrap{max-width:460px;margin:4vh auto 0}
+  .auth-logo{width:72px;height:72px;border-radius:20px;display:block;margin:0 auto 14px}
+  .auth-wrap h1{font-size:29px;text-align:center;letter-spacing:-.01em}
+  .auth-sub{text-align:center;color:var(--ink-2);margin:10px 0 14px}
+  .auth-domain{text-align:center;margin-bottom:18px}
+  .auth-domain span{background:var(--accent-soft);color:var(--accent-dark);font-weight:800;border-radius:999px;padding:5px 14px;font-size:14px}
+  :root[data-theme="dark"] .auth-domain span{color:var(--accent)}
+  .auth-card{padding:20px}
+  .auth-tabs{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:16px}
+  .auth-tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:11px;font-weight:800;color:var(--muted);min-height:46px}
+  .auth-tabs button.active{background:var(--accent);color:var(--accent-text)}
+  .auth-form{display:grid;gap:13px}
+  .auth-form .btn.primary{width:100%;min-height:50px;font-size:16px}
+  .auth-link{border:0;background:transparent;color:var(--accent-dark);font-weight:700;padding:6px;text-align:center}
+  :root[data-theme="dark"] .auth-link{color:var(--accent)}
+  .auth-note{color:var(--ink-2);font-size:14px;margin-top:16px}
+  .pw-field{position:relative}
+  .pw-field input{padding-right:50px}
+  .pw-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--muted);border-radius:10px}
+  .lgpd-check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+  .lgpd-check input{width:19px;height:19px;margin-top:2px;flex:none;accent-color:var(--accent)}
+  .install-center{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .install-center span{font-size:12.5px;color:var(--muted)}
+  .auth-foot{margin-top:12px;text-align:center}
+
+  /* ---------- App ---------- */
+  .app{display:none;max-width:1180px;margin:0 auto;padding:14px 14px 60px}
+  .app.open{display:block}
+  .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .topbar img{width:42px;height:42px;border-radius:12px}
+  .topbar .titles{min-width:0}
+  .topbar h1{font-size:20px;letter-spacing:-.01em}
+  .topbar .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+  .topbar .spacer{flex:1}
+  .who{text-align:right;font-size:13px;line-height:1.3}
+  .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+  .role-badge{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:11px;font-weight:800}
+  .main-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .main-nav button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 15px;font-weight:800;min-height:40px}
+  .main-nav button.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+  .view{display:none}
+  .view.active{display:block}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;min-height:38px}
+  .chips button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+  :root[data-theme="dark"] .chips button.active{color:var(--accent)}
+  .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+  .cal-card{padding:14px}
+  .cal-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .cal-head h2{font-size:18px;text-transform:capitalize}
+  .cal-head .spacer{flex:1}
+  .icon-btn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface);border-radius:11px;color:var(--ink-2);font-size:17px;font-weight:800}
+  .cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px}
+  .cal-week div{text-align:center;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-day{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 7px;min-height:64px;text-align:left;color:var(--ink);display:block;width:100%}
+  .cal-day:hover{border-color:var(--accent)}
+  .cal-day.out{opacity:.38}
+  .cal-day.today{border-color:var(--accent);background:var(--accent-soft)}
+  .cal-day.selected{box-shadow:inset 0 0 0 2px var(--accent);border-color:var(--accent)}
+  .cal-day .dnum{font-weight:800;font-size:14px}
+  .pills{display:flex;gap:3px;margin-top:7px}
+  .pill{flex:1;text-align:center;font-size:10px;font-weight:800;border-radius:6px;padding:3px 0;background:var(--free);color:var(--free-ink)}
+  .pill.manha{background:var(--manha);color:#fff}
+  .pill.tarde{background:var(--tarde);color:#fff}
+  .pill.noite{background:var(--noite);color:#fff}
+  .pill.blocked{background:var(--block);color:#fff}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .legend .dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .side-card{padding:16px;position:sticky;top:14px}
+  .side-card h2{font-size:17px;text-transform:capitalize}
+  .side-card .sub{font-size:13px;color:var(--muted);margin:3px 0 12px}
+  .bk{border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px}
+  .bk .shift-tag{float:right;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;color:#fff;text-transform:uppercase}
+  .bk b{display:block;font-size:14.5px;padding-right:8px}
+  .bk .meta{font-size:13px;color:var(--ink-2)}
+  .bk .meta span{color:var(--muted)}
+  .bk .acts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+  .free-note{border:1px dashed var(--line-strong);border-radius:14px;padding:11px 13px;margin-bottom:9px;color:var(--muted);font-size:13.5px;font-weight:600}
+  .block-note{border:1px solid var(--block);background:var(--block-soft);border-radius:14px;padding:11px 13px;margin-bottom:9px;font-size:13.5px}
+  .block-note b{color:var(--block)}
+  .empty{padding:26px 16px;text-align:center;color:var(--muted)}
+  .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+  .list-row{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px;background:var(--surface)}
+  .list-row .grow{flex:1;min-width:0}
+  .list-row b{display:block}
+  .list-row .meta{font-size:13px;color:var(--muted)}
+  .section-title{font-size:18px;margin:4px 0 4px}
+  .section-sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:11px;padding:8px 13px;font-weight:700;min-height:40px}
+  .seg button.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+  .shift-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .shift-opt{border:1.5px solid var(--line);background:var(--surface);border-radius:13px;padding:10px 6px;text-align:center;color:var(--ink)}
+  .shift-opt b{display:block;font-size:14.5px}
+  .shift-opt span{font-size:11.5px;font-weight:800}
+  .shift-opt .st-free{color:var(--green)}
+  .shift-opt .st-busy{color:var(--muted)}
+  .shift-opt .st-block{color:var(--block)}
+  .shift-opt.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+  .shift-opt:disabled{opacity:.55;cursor:not-allowed}
+
+  /* ---------- Modal e avisos (sempre acima do login) ---------- */
+  .modal-back{position:fixed;inset:0;background:rgba(20,12,4,.55);display:none;align-items:flex-end;justify-content:center;z-index:120;padding:0}
+  .modal-back.open{display:flex}
+  .modal{background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px;box-shadow:var(--shadow)}
+  .modal h2{font-size:20px;margin-bottom:6px}
+  .modal .m-sub{color:var(--ink-2);font-size:14px;margin-bottom:14px}
+  .modal .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+  @media(min-width:640px){
+    .modal-back{align-items:center;padding:18px}
+    .modal{border-radius:20px}
+  }
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:130;max-width:min(94vw,560px);opacity:0;pointer-events:none;transition:all .25s;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .step-list{display:grid;gap:9px;margin-top:10px}
+  .step-list>div{display:flex;gap:10px;align-items:flex-start}
+  .step-list .sn{flex:none;width:24px;height:24px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+
+  @media(max-width:860px){
+    .layout{grid-template-columns:1fr}
+    .side-card{position:static}
+  }
+  @media(max-width:520px){
+    .app{padding:10px 10px 50px}
+    .form-grid{grid-template-columns:1fr}
+    .cal-day{min-height:56px;padding:5px 5px;border-radius:10px}
+    .cal-day .dnum{font-size:13px}
+    .pill{font-size:9px;padding:2px 0}
+    .topbar h1{font-size:17px}
+    .who b{max-width:130px}
+    .auth-wrap h1{font-size:25px}
+  }
+</style>
+</head>
+<body>
+<div class="auth-gate" id="authGate" role="dialog" aria-label="Entrar na Agenda de Laboratórios"></div>
+
+<main class="app" id="app">
+  <header class="topbar">
+    <img src="icon-192.png" alt="">
+    <div class="titles">
+      <h1>Agenda de Laboratórios</h1>
+      <div class="sub">Energia e Automação</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="who" id="whoBox"></div>
+    <button class="btn small" id="btnInstallTop" type="button">Instalar app</button>
+    <button class="btn small" id="btnTheme" type="button" aria-label="Alternar tema claro/escuro">Tema</button>
+    <button class="btn small" id="btnLogout" type="button">Sair</button>
+  </header>
+  <nav class="main-nav" id="mainNav" aria-label="Seções"></nav>
+
+  <section class="view" id="view-calendar">
+    <div class="chips" id="labChips" role="group" aria-label="Filtrar por laboratório"></div>
+    <div class="layout">
+      <div class="card cal-card">
+        <div class="cal-head">
+          <button class="icon-btn" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
+          <h2 id="calTitle"></h2>
+          <button class="icon-btn" id="calNext" type="button" aria-label="Próximo mês">›</button>
+          <div class="spacer"></div>
+          <button class="btn small" id="calToday" type="button">Hoje</button>
+        </div>
+        <div class="cal-week"><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--manha)"></span>Manhã agendada</span>
+          <span><span class="dot" style="background:var(--tarde)"></span>Tarde agendada</span>
+          <span><span class="dot" style="background:var(--noite)"></span>Noite agendada</span>
+          <span><span class="dot" style="background:var(--block)"></span>Bloqueado</span>
+          <span><span class="dot" style="background:var(--free)"></span>Livre</span>
+        </div>
+      </div>
+      <aside class="card side-card" id="dayPanel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="view-mine">
+    <h2 class="section-title">Meus agendamentos</h2>
+    <div class="section-sub">Suas próximas aulas práticas agendadas. Para cancelar, toque em Cancelar.</div>
+    <div id="mineList"></div>
+    <div id="allWrap"></div>
+  </section>
+
+  <section class="view" id="view-manage">
+    <h2 class="section-title">Gestão</h2>
+    <div class="section-sub" id="manageSub"></div>
+    <div class="chips" id="manageTabs" role="group" aria-label="Áreas de gestão"></div>
+    <div id="manageBody"></div>
+  </section>
+
+  <section class="view" id="view-account">
+    <h2 class="section-title">Minha conta</h2>
+    <div class="section-sub" id="accountSub"></div>
+    <div class="card" style="padding:18px;margin-bottom:14px">
+      <h3 style="margin-bottom:6px">Privacidade e sessão</h3>
+      <p style="color:var(--ink-2);font-size:14px;margin:0 0 12px">Por segurança, a sua conta é <b>desconectada automaticamente</b> depois desse tempo sem uso neste aparelho. O ajuste vale para este aparelho.</p>
+      <div class="seg" id="timeoutSeg" role="group" aria-label="Desconectar após inatividade de"></div>
+    </div>
+    <div class="card" style="padding:18px">
+      <h3 style="margin-bottom:6px">Alterar senha</h3>
+      <p style="color:var(--ink-2);font-size:14px;margin:0 0 12px">Informe a senha atual e a nova senha (mínimo de 6 caracteres).</p>
+      <form id="passForm" class="auth-form" style="max-width:420px">
+        <div class="field"><label for="passCurrent">Senha atual</label>
+          <div class="pw-field"><input id="passCurrent" type="password" autocomplete="current-password" required><button type="button" class="pw-eye" data-eye="passCurrent" aria-label="Mostrar senha">👁</button></div></div>
+        <div class="field"><label for="passNew">Nova senha</label>
+          <div class="pw-field"><input id="passNew" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="pw-eye" data-eye="passNew" aria-label="Mostrar senha">👁</button></div></div>
+        <div><button class="btn primary" type="submit">Alterar senha</button></div>
+        <div class="form-error" id="passError"></div>
+        <div class="form-ok" id="passOk"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="modal-back" id="modalBack"><div class="modal" id="modalBox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var SUPABASE_URL = "https://xgknjywakkktuzlpqyey.supabase.co";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhna25qeXdha2trdHV6bHBxeWV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MzkzOTQsImV4cCI6MjExMjUxNTM5NH0.pSdyliQi5I1aP0IMcNAFYoObvC_mxEkPO--zy8GNXIE";
+var supa = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+var SHIFTS = [
+  { id: "manha", label: "Manhã", letter: "M", color: "var(--manha)" },
+  { id: "tarde", label: "Tarde", letter: "T", color: "var(--tarde)" },
+  { id: "noite", label: "Noite", letter: "N", color: "var(--noite)" }
+];
+var ROLE_LABEL = { user: "Professor", supervisor: "Supervisor", admin: "Administrador" };
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var DIAS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+
+var state = {
+  user: null, profile: null,
+  labs: [], bookings: [], blocks: [],
+  view: "calendar", manageTab: "labs",
+  labFilter: "all", month: null, selectedDay: null,
+  gateTab: "login", gateMsg: "", gateMsgOk: false
+};
+function isStaff() { return state.profile && (state.profile.role === "supervisor" || state.profile.role === "admin"); }
+function isAdmin() { return state.profile && state.profile.role === "admin"; }
+
+/* ---------- utilidades ---------- */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function dateKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function parseDate(k) { var p = String(k).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function todayKey() { return dateKey(new Date()); }
+function dateLabel(k) { var d = parseDate(k); return DIAS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()] + " de " + d.getFullYear(); }
+function dateLabelShort(k) { var d = parseDate(k); return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear(); }
+function shiftOf(id) { return SHIFTS.filter(function (s) { return s.id === id; })[0] || SHIFTS[0]; }
+function labName(id) { var l = state.labs.filter(function (x) { return x.id === id; })[0]; return l ? l.name : "Laboratório"; }
+var toastTimer = null;
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3800);
+}
+function openModal(html) {
+  var box = document.getElementById("modalBox");
+  box.innerHTML = html;
+  document.getElementById("modalBack").classList.add("open");
+  box.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeModal); });
+  wireEyes(box);
+  var first = box.querySelector("input,select,textarea,button:not([data-close])");
+  if (first) setTimeout(function () { try { first.focus(); } catch (e) {} }, 60);
+}
+function closeModal() { document.getElementById("modalBack").classList.remove("open"); }
+document.getElementById("modalBack").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+function confirmModal(title, text, yesLabel, onYes) {
+  openModal("<h2>" + esc(title) + "</h2><div class='m-sub'>" + esc(text) + "</div>" +
+    "<div class='foot'><button class='btn' data-close>Voltar</button><button class='btn primary' id='confirmYes'>" + esc(yesLabel) + "</button></div>");
+  document.getElementById("confirmYes").addEventListener("click", function () { closeModal(); onYes(); });
+}
+function wireEyes(root) {
+  (root || document).querySelectorAll("[data-eye]").forEach(function (b) {
+    if (b.dataset.wired) return; b.dataset.wired = "1";
+    b.addEventListener("click", function () {
+      var inp = document.getElementById(b.getAttribute("data-eye"));
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+      b.setAttribute("aria-label", inp.type === "password" ? "Mostrar senha" : "Ocultar senha");
+      inp.focus();
+    });
+  });
+}
+
+/* ---------- tema claro/escuro ---------- */
+function applyTheme() {
+  var t = null;
+  try { t = localStorage.getItem("agendalabs-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+}
+applyTheme();
+document.getElementById("btnTheme").addEventListener("click", function () {
+  var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  try { localStorage.setItem("agendalabs-theme", next); } catch (e) {}
+  applyTheme();
+  toast(next === "dark" ? "Tema escuro" : "Tema claro");
+});
+
+/* ---------- desconexão por inatividade (padrão 30 min, por aparelho) ---------- */
+var TIMEOUT_KEY = "agendalabs-session-timeout";
+var ACTIVITY_KEY = "agendalabs-last-activity";
+function sessionTimeoutMin() {
+  var v = null;
+  try { v = localStorage.getItem(TIMEOUT_KEY); } catch (e) {}
+  var n = parseInt(v == null ? "30" : v, 10);
+  return isNaN(n) ? 30 : n;
+}
+function touchActivity() { try { localStorage.setItem(ACTIVITY_KEY, String(Date.now())); } catch (e) {} }
+["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+  document.addEventListener(ev, function () { if (state.user) touchActivity(); }, { passive: true });
+});
+function checkInactivity() {
+  if (!state.user) return;
+  var limit = sessionTimeoutMin();
+  if (!limit) return;
+  var last = 0;
+  try { last = parseInt(localStorage.getItem(ACTIVITY_KEY) || "0", 10); } catch (e) {}
+  if (!last) { touchActivity(); return; }
+  if (Date.now() - last > limit * 60000) {
+    signOut("Sua sessão foi encerrada por inatividade, para proteger sua conta. Entre novamente para continuar.");
+  }
+}
+setInterval(checkInactivity, 60000);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) checkInactivity(); });
+
+/* ---------- PWA: instalar ---------- */
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; });
+window.addEventListener("appinstalled", function () { deferredInstallPrompt = null; toast("Aplicativo instalado! Ele está na sua tela inicial."); });
+function pwaInstalled() { try { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (e) { return false; } }
+function installApp() {
+  if (pwaInstalled()) { toast("O aplicativo já está instalado neste aparelho."); return; }
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; });
+    return;
+  }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+  var steps = ios
+    ? "<p><b>No iPhone (Safari):</b></p><div class='step-list'><div><span class='sn'>1</span><span>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima), na barra do Safari.</span></div><div><span class='sn'>2</span><span>Toque em <b>“Adicionar à Tela de Início”</b>.</span></div><div><span class='sn'>3</span><span>Confirme em <b>Adicionar</b>. O ícone da Agenda de Laboratórios aparece na tela inicial e abre em tela cheia, como um app.</span></div></div>"
+    : "<p><b>No Android (Chrome):</b></p><div class='step-list'><div><span class='sn'>1</span><span>Toque no menu <b>⋮</b> do Chrome, no canto superior.</span></div><div><span class='sn'>2</span><span>Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.</span></div><div><span class='sn'>3</span><span>Confirme em <b>Instalar</b>. O ícone aparece na tela inicial e abre em tela cheia, como um app.</span></div></div><p style='margin-top:10px'><b>No computador (Chrome/Edge):</b> use o ícone de instalação na barra de endereços ou o menu ⋮ → “Instalar Agenda de Laboratórios…”.</p>";
+  openModal("<h2>Instalar o aplicativo</h2><div class='m-sub'>A Agenda de Laboratórios é um PWA: um site que se instala como aplicativo, sem loja, em <b>agendalabs.pages.dev</b>. Depois de instalado, abre em tela cheia pelo ícone na tela inicial e atualiza sozinho quando sai versão nova.</div>" + steps + "<div class='foot'><button class='btn primary' data-close>Entendi</button></div>");
+}
+document.getElementById("btnInstallTop").addEventListener("click", installApp);
+if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
+
+/* ---------- política de privacidade ---------- */
+function openPrivacy() {
+  openModal("<h2>Política de Privacidade</h2><div class='m-sub' style='line-height:1.6;text-align:left'>" +
+    "<p><b>Responsável:</b> Miquéias Gomes da Silva — contato: miqueias271@gmail.com.</p>" +
+    "<p><b>Dados coletados:</b> nome, e-mail e os agendamentos que você faz (laboratório, dia, turno, turma, objetivo e unidade curricular). A senha é guardada apenas como código protegido (hash) pelo serviço de autenticação — nunca em texto.</p>" +
+    "<p><b>Finalidade:</b> organizar o uso dos laboratórios do setor de Energia e Automação e permitir o controle das agendas pela equipe do setor.</p>" +
+    "<p><b>Onde ficam:</b> em servidor do Supabase na região de São Paulo (Brasil), com acesso restrito por conta. Os agendamentos são visíveis para os demais usuários logados (é um calendário compartilhado do setor); supervisores e administradores podem excluir agendamentos e bloquear períodos.</p>" +
+    "<p><b>Seus direitos (LGPD — Lei nº 13.709/2018):</b> acessar, corrigir e pedir a exclusão dos seus dados pessoais pelo e-mail de contato. Contas bloqueadas são excluídas após 30 dias.</p>" +
+    "<p><b>Segurança:</b> conexão criptografada (HTTPS), senha com hash, regras de acesso no banco de dados e desconexão automática por inatividade.</p>" +
+    "<p>Última atualização: 11/12/2026.</p></div>" +
+    "<div class='foot'><button class='btn primary' data-close>Entendi</button></div>");
+}
+
+/* ---------- tela de entrada ---------- */
+function gateError(msg) { state.gateMsg = msg; state.gateMsgOk = false; renderGate(); }
+function gateOk(msg) { state.gateMsg = msg; state.gateMsgOk = true; renderGate(); }
+function renderGate() {
+  var gate = document.getElementById("authGate");
+  var tab = state.gateTab;
+  var html = "<div class='auth-wrap'>" +
+    "<img class='auth-logo' src='icon-192.png' alt=''>" +
+    "<h1>Agenda de Laboratórios</h1>" +
+    "<p class='auth-sub'>Reserve os laboratórios do setor de Energia e Automação por turno — manhã, tarde e noite — e veja o calendário de todo o setor em um só lugar.</p>" +
+    "<div class='auth-domain'><span>agendalabs.pages.dev</span></div>" +
+    "<div class='card auth-card'>";
+  if (tab === "blocked" || tab === "pending") {
+    html += "<h2 style='font-size:19px;margin-bottom:8px'>" + (tab === "blocked" ? "Conta bloqueada" : "Conta aguardando aprovação") + "</h2>" +
+      "<p style='color:var(--ink-2);font-size:14.5px'>" + (tab === "blocked"
+        ? "O acesso desta conta foi bloqueado pela administração do setor. Se você acha que é um engano, fale com o responsável pelo setor de Energia e Automação."
+        : "Sua conta foi criada e está aguardando a aprovação da administração do setor. Assim que for aprovada, você poderá entrar e agendar.") + "</p>" +
+      "<div style='margin-top:16px;display:grid;gap:8px'><button class='btn primary' id='gateRetry' type='button'>Verificar novamente</button>" +
+      "<button class='btn' id='gateOut' type='button'>Sair</button></div>";
+  } else {
+    html += "<div class='auth-tabs' role='tablist'>" +
+      "<button type='button' id='tabLogin' class='" + (tab === "login" ? "active" : "") + "'>Entrar</button>" +
+      "<button type='button' id='tabRegister' class='" + (tab === "register" ? "active" : "") + "'>Criar conta</button></div>" +
+      "<form class='auth-form' id='authForm' novalidate>" +
+      (tab === "register" ? "<div class='field'><label for='auName'>Nome completo</label><input id='auName' type='text' autocomplete='name' placeholder='Ex.: Ana Paula Souza' required></div>" : "") +
+      "<div class='field'><label for='auEmail'>E-mail</label><input id='auEmail' type='email' autocomplete='email' autocapitalize='none' autocorrect='off' spellcheck='false' placeholder='voce@escola.edu.br' required></div>" +
+      (tab !== "recover" ? "<div class='field'><label for='auPass'>Senha</label><div class='pw-field'><input id='auPass' type='password' autocomplete='" + (tab === "register" ? "new-password" : "current-password") + "' autocapitalize='none' autocorrect='off' required><button type='button' class='pw-eye' data-eye='auPass' aria-label='Mostrar senha'>👁</button></div></div>" : "") +
+      (tab === "register" ? "<label class='lgpd-check'><input type='checkbox' id='auLgpd'><span>Li e concordo com a <button type='button' class='auth-link' id='auPrivacy' style='display:inline;padding:0;font-size:13.5px'>Política de Privacidade</button> e com o tratamento dos meus dados pessoais conforme a LGPD (Lei nº 13.709/2018).</span></label>" : "") +
+      "<button class='btn primary' type='submit' id='auSubmit'>" + (tab === "register" ? "Criar minha conta" : tab === "recover" ? "Enviar link de recuperação" : "Entrar") + "</button>" +
+      (tab === "login" ? "<button class='auth-link' type='button' id='auForgot'>Esqueci minha senha</button>" : "") +
+      (tab === "recover" ? "<button class='auth-link' type='button' id='auBack'>Voltar para entrar</button>" : "") +
+      "</form>" +
+      (state.gateMsg ? "<div class='" + (state.gateMsgOk ? "form-ok show" : "form-error show") + "'>" + esc(state.gateMsg) + "</div>" : "");
+  }
+  html += "<p class='auth-note'>Crie sua conta e acesse de qualquer aparelho — computador ou celular — com o mesmo e-mail e senha. Se você já tem conta no Controle de Turmas e Professores, use o mesmo e-mail e senha aqui.</p>" +
+    "<div class='install-center'><button class='btn' type='button' id='auInstall'>⬇ Instalar aplicativo</button>" +
+    "<span>No Android e no iPhone, instale pelo navegador e use em tela cheia, como um app.</span></div>" +
+    "<div class='auth-foot'><button class='auth-link' type='button' id='auPrivacyFoot'>Política de Privacidade</button></div>" +
+    "</div></div>";
+  gate.innerHTML = html;
+  wireEyes(gate);
+  function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("click", fn); }
+  on("auInstall", installApp);
+  on("auPrivacy", openPrivacy);
+  on("auPrivacyFoot", openPrivacy);
+  on("tabLogin", function () { state.gateTab = "login"; state.gateMsg = ""; renderGate(); });
+  on("tabRegister", function () { state.gateTab = "register"; state.gateMsg = ""; renderGate(); });
+  on("auForgot", function () { state.gateTab = "recover"; state.gateMsg = ""; renderGate(); });
+  on("auBack", function () { state.gateTab = "login"; state.gateMsg = ""; renderGate(); });
+  on("gateOut", function () { signOut(""); });
+  on("gateRetry", function () { boot(); });
+  var form = document.getElementById("authForm");
+  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); authSubmit(); });
+}
+function authBusy(busy) {
+  var b = document.getElementById("auSubmit");
+  if (b) { b.disabled = busy; if (busy) b.textContent = "Aguarde…"; }
+}
+function authSubmit() {
+  if (!supa) { gateError("Não foi possível carregar o serviço de contas. Verifique sua internet e recarregue a página."); return; }
+  var email = (document.getElementById("auEmail").value || "").trim().toLowerCase();
+  if (!email || email.indexOf("@") < 0) { gateError("Informe um e-mail válido."); return; }
+  var tab = state.gateTab;
+  authBusy(true);
+  if (tab === "recover") {
+    supa.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname }).then(function (r) {
+      authBusy(false);
+      if (r.error) gateError("Não foi possível enviar o link agora. Tente novamente em alguns minutos.");
+      else gateOk("Se existir uma conta com esse e-mail, enviamos um link para você criar uma nova senha. Confira sua caixa de entrada (e o spam).");
+    });
+    return;
+  }
+  var pass = document.getElementById("auPass").value || "";
+  if (pass.length < 6) { authBusy(false); gateError("A senha precisa ter pelo menos 6 caracteres."); return; }
+  if (tab === "register") {
+    var name = (document.getElementById("auName").value || "").trim();
+    if (!name) { authBusy(false); gateError("Informe seu nome completo."); return; }
+    var lgpd = document.getElementById("auLgpd");
+    if (!lgpd || !lgpd.checked) { authBusy(false); gateError("Para criar a conta, marque que leu e concorda com a Política de Privacidade."); return; }
+    supa.auth.signUp({ email: email, password: pass, options: { data: { name: name, lgpd_consent_at: new Date().toISOString() }, emailRedirectTo: window.location.origin + window.location.pathname } }).then(function (r) {
+      authBusy(false);
+      if (r.error) {
+        gateError(/already|registered|exists/i.test(r.error.message || "")
+          ? "Este e-mail já tem conta. Toque em Entrar — se você já usa o Controle de Turmas, é o mesmo e-mail e senha."
+          : "Não foi possível criar a conta agora. Confira os dados e tente novamente.");
+        return;
+      }
+      if (r.data && r.data.session) { boot(); return; }
+      state.gateTab = "login";
+      gateOk("Conta criada! Enviamos um e-mail de confirmação para " + email + ". Confirme pelo link e depois entre aqui.");
+    });
+    return;
+  }
+  supa.auth.signInWithPassword({ email: email, password: pass }).then(function (r) {
+    authBusy(false);
+    if (r.error) {
+      gateError(/confirm/i.test(r.error.message || "")
+        ? "Confirme seu e-mail pelo link que enviamos antes de entrar."
+        : "E-mail ou senha incorretos. Confira e tente de novo — ou use “Esqueci minha senha”.");
+      return;
+    }
+    touchActivity();
+    boot();
+  });
+}
+function signOut(msg) {
+  var done = function () {
+    state.user = null; state.profile = null;
+    document.getElementById("app").classList.remove("open");
+    state.gateTab = "login";
+    state.gateMsg = msg || ""; state.gateMsgOk = false;
+    renderGate();
+    document.getElementById("authGate").classList.add("open");
+  };
+  if (supa) supa.auth.signOut().then(done, done); else done();
+}
+document.getElementById("btnLogout").addEventListener("click", function () {
+  confirmModal("Sair da conta?", "Você precisará entrar novamente com e-mail e senha para agendar.", "Sair", function () { signOut(""); });
+});
+
+
+/* ---------- entrada e dados ---------- */
+function boot() {
+  if (!supa) {
+    state.gateTab = "login";
+    renderGate();
+    document.getElementById("authGate").classList.add("open");
+    gateError("Não foi possível carregar o serviço de contas. Verifique sua internet e recarregue a página.");
+    return;
+  }
+  supa.auth.getSession().then(function (r) {
+    var session = r.data && r.data.session;
+    if (!session) {
+      state.user = null; state.profile = null;
+      document.getElementById("app").classList.remove("open");
+      if (state.gateTab === "blocked" || state.gateTab === "pending") state.gateTab = "login";
+      renderGate();
+      document.getElementById("authGate").classList.add("open");
+      return;
+    }
+    state.user = session.user;
+    supa.from("profiles").select("id,email,display_name,role,status").eq("id", session.user.id).maybeSingle().then(function (pr) {
+      if (pr.error || !pr.data) {
+        state.gateTab = "pending"; renderGate();
+        document.getElementById("authGate").classList.add("open");
+        return;
+      }
+      state.profile = pr.data;
+      if (pr.data.status === "blocked") {
+        state.gateTab = "blocked"; renderGate();
+        document.getElementById("authGate").classList.add("open");
+        return;
+      }
+      if (pr.data.status === "pending") {
+        state.gateTab = "pending"; renderGate();
+        document.getElementById("authGate").classList.add("open");
+        return;
+      }
+      document.getElementById("authGate").classList.remove("open");
+      document.getElementById("app").classList.add("open");
+      if (!state.month) { var n = new Date(); state.month = n.getFullYear() + "-" + pad(n.getMonth() + 1); }
+      if (!state.selectedDay) state.selectedDay = todayKey();
+      checkInactivity();
+      loadData();
+    });
+  });
+}
+function loadData() {
+  Promise.all([
+    supa.from("labs").select("*").order("sort", { ascending: true }).order("name", { ascending: true }),
+    supa.from("lab_bookings").select("*").order("date", { ascending: true }),
+    supa.from("lab_blocks").select("*").order("date_start", { ascending: true })
+  ]).then(function (res) {
+    if (res.some(function (r) { return r.error; })) { toast("Não foi possível carregar os dados. Verifique sua internet."); }
+    state.labs = (res[0].data || []);
+    state.bookings = (res[1].data || []);
+    state.blocks = (res[2].data || []);
+    if (state.labFilter !== "all" && !state.labs.some(function (l) { return l.id === state.labFilter && l.active; })) state.labFilter = "all";
+    renderAll();
+  });
+}
+function activeLabs() { return state.labs.filter(function (l) { return l.active; }); }
+
+/* ---------- navegação ---------- */
+function renderNav() {
+  var items = [
+    { id: "calendar", label: "Calendário" },
+    { id: "mine", label: "Meus agendamentos" }
+  ];
+  if (isStaff()) items.push({ id: "manage", label: "Gestão" });
+  items.push({ id: "account", label: "Minha conta" });
+  document.getElementById("mainNav").innerHTML = items.map(function (i) {
+    return "<button type='button' data-view='" + i.id + "' class='" + (state.view === i.id ? "active" : "") + "'>" + esc(i.label) + "</button>";
+  }).join("");
+  document.querySelectorAll("#mainNav [data-view]").forEach(function (b) {
+    b.addEventListener("click", function () { state.view = b.getAttribute("data-view"); renderAll(); window.scrollTo(0, 0); });
+  });
+  ["calendar", "mine", "manage", "account"].forEach(function (v) {
+    document.getElementById("view-" + v).classList.toggle("active", state.view === v);
+  });
+  var p = state.profile;
+  document.getElementById("whoBox").innerHTML = p
+    ? "<b>" + esc(p.display_name || p.email) + "</b><span class='role-badge'>" + esc(ROLE_LABEL[p.role] || "Professor") + "</span>"
+    : "";
+}
+function renderAll() {
+  renderNav();
+  renderChips();
+  renderCalendar();
+  renderDayPanel();
+  renderMine();
+  if (isStaff()) renderManage();
+  renderAccount();
+}
+
+/* ---------- calendário ---------- */
+function renderChips() {
+  var html = "<button type='button' data-lab='all' class='" + (state.labFilter === "all" ? "active" : "") + "'>Todos os laboratórios</button>";
+  activeLabs().forEach(function (l) {
+    html += "<button type='button' data-lab='" + l.id + "' class='" + (state.labFilter === l.id ? "active" : "") + "'>" + esc(l.name) + "</button>";
+  });
+  var box = document.getElementById("labChips");
+  box.innerHTML = html;
+  box.querySelectorAll("[data-lab]").forEach(function (b) {
+    b.addEventListener("click", function () { state.labFilter = b.getAttribute("data-lab"); renderChips(); renderCalendar(); renderDayPanel(); });
+  });
+}
+function bookingsOn(dateK, shiftId) {
+  return state.bookings.filter(function (b) {
+    return b.date === dateK && b.shift === shiftId && (state.labFilter === "all" || b.lab_id === state.labFilter);
+  });
+}
+function blocksOn(dateK, shiftId) {
+  return state.blocks.filter(function (bl) {
+    if (dateK < bl.date_start || dateK > bl.date_end) return false;
+    if (bl.shift && bl.shift !== shiftId) return false;
+    if (state.labFilter !== "all" && bl.lab_id && bl.lab_id !== state.labFilter) return false;
+    return true;
+  });
+}
+function renderCalendar() {
+  var parts = state.month.split("-");
+  var year = +parts[0], month = +parts[1] - 1;
+  document.getElementById("calTitle").textContent = MESES[month] + " de " + year;
+  var first = new Date(year, month, 1);
+  var startOffset = (first.getDay() + 6) % 7;
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+  var prevDays = new Date(year, month, 0).getDate();
+  var today = todayKey();
+  var html = "";
+  for (var i = 0; i < 42; i++) {
+    var dayNum, cellDate, out = false;
+    if (i < startOffset) { dayNum = prevDays - startOffset + 1 + i; cellDate = new Date(year, month - 1, dayNum); out = true; }
+    else if (i >= startOffset + daysInMonth) { dayNum = i - startOffset - daysInMonth + 1; cellDate = new Date(year, month + 1, dayNum); out = true; }
+    else { dayNum = i - startOffset + 1; cellDate = new Date(year, month, dayNum); }
+    var k = dateKey(cellDate);
+    var pills = SHIFTS.map(function (s) {
+      var blocked = blocksOn(k, s.id).length > 0;
+      var booked = bookingsOn(k, s.id).length > 0;
+      var cls = blocked ? "blocked" : booked ? s.id : "";
+      var title = s.label + ": " + (blocked ? "bloqueado" : booked ? "agendado" : "livre");
+      return "<span class='pill " + cls + "' title='" + esc(title) + "'>" + s.letter + "</span>";
+    }).join("");
+    html += "<button type='button' class='cal-day" + (out ? " out" : "") + (k === today ? " today" : "") + (k === state.selectedDay ? " selected" : "") + "' data-day='" + k + "' aria-label='" + esc(dateLabel(k)) + "'><span class='dnum'>" + dayNum + "</span><span class='pills'>" + pills + "</span></button>";
+    if (i >= startOffset + daysInMonth - 1 && (i + 1) % 7 === 0) break;
+  }
+  var grid = document.getElementById("calGrid");
+  grid.innerHTML = html;
+  grid.querySelectorAll("[data-day]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.selectedDay = b.getAttribute("data-day");
+      state.month = state.selectedDay.slice(0, 7);
+      renderCalendar(); renderDayPanel();
+    });
+  });
+}
+document.getElementById("calPrev").addEventListener("click", function () { shiftMonth(-1); });
+document.getElementById("calNext").addEventListener("click", function () { shiftMonth(1); });
+document.getElementById("calToday").addEventListener("click", function () {
+  var n = new Date();
+  state.month = n.getFullYear() + "-" + pad(n.getMonth() + 1);
+  state.selectedDay = todayKey();
+  renderCalendar(); renderDayPanel();
+});
+function shiftMonth(delta) {
+  var p = state.month.split("-");
+  var d = new Date(+p[0], +p[1] - 1 + delta, 1);
+  state.month = d.getFullYear() + "-" + pad(d.getMonth() + 1);
+  renderCalendar();
+}
+
+/* ---------- painel do dia ---------- */
+function bookingCard(b, showActions) {
+  var s = shiftOf(b.shift);
+  var mine = state.user && b.user_id === state.user.id;
+  var canDelete = mine || isStaff();
+  return "<div class='bk'><span class='shift-tag' style='background:" + s.color + "'>" + esc(s.label) + "</span>" +
+    "<b>" + esc(labName(b.lab_id)) + "</b>" +
+    "<div class='meta'>Turma <b style='display:inline;font-size:13px'>" + esc(b.class_name) + "</b> · Prof. " + esc(b.teacher_name) + (mine ? " (você)" : "") + "<br>" +
+    "<span>Objetivo:</span> " + esc(b.objective) + "<br><span>U.C.:</span> " + esc(b.uc_name) + "</div>" +
+    (showActions && canDelete ? "<div class='acts'><button class='btn small danger' type='button' data-del-booking='" + b.id + "'>" + (mine ? "Cancelar agendamento" : "Excluir agendamento") + "</button></div>" : "") +
+    "</div>";
+}
+function wireBookingDeletes(root) {
+  (root || document).querySelectorAll("[data-del-booking]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var b = state.bookings.filter(function (x) { return x.id === btn.getAttribute("data-del-booking"); })[0];
+      if (!b) return;
+      var mine = state.user && b.user_id === state.user.id;
+      confirmModal(mine ? "Cancelar agendamento?" : "Excluir agendamento?",
+        labName(b.lab_id) + " · " + dateLabel(b.date) + " · " + shiftOf(b.shift).label + " · Turma " + b.class_name + " (Prof. " + b.teacher_name + "). O turno volta a ficar livre.",
+        mine ? "Cancelar agendamento" : "Excluir", function () {
+          supa.from("lab_bookings").delete().eq("id", b.id).then(function (r) {
+            if (r.error) { toast("Não foi possível excluir. Tente novamente."); return; }
+            toast("Agendamento excluído. O turno está livre.");
+            loadData();
+          });
+        });
+    });
+  });
+}
+function renderDayPanel() {
+  var k = state.selectedDay || todayKey();
+  var html = "<h2>" + esc(dateLabel(k)) + "</h2>" +
+    "<div class='sub'>" + (state.labFilter === "all" ? "Todos os laboratórios" : esc(labName(state.labFilter))) + " · toque em outro dia do calendário para ver</div>";
+  var anyBlock = false;
+  SHIFTS.forEach(function (s) {
+    blocksOn(k, s.id).forEach(function (bl) {
+      anyBlock = true;
+      html += "<div class='block-note'><b>" + esc(s.label) + " bloqueada</b>" + (bl.lab_id ? " — " + esc(labName(bl.lab_id)) : " — todos os laboratórios") + "<br>" + esc(bl.reason) + "</div>";
+    });
+    var list = bookingsOn(k, s.id);
+    list.forEach(function (b) { html += bookingCard(b, true); });
+    if (!list.length && !blocksOn(k, s.id).length) {
+      html += "<div class='free-note'>" + esc(s.label) + " livre" + (state.labFilter === "all" ? " em todos os laboratórios" : "") + "</div>";
+    }
+  });
+  html += "<button class='btn primary' id='btnBook' type='button' style='width:100%;margin-top:4px'>+ Agendar laboratório</button>";
+  var panel = document.getElementById("dayPanel");
+  panel.innerHTML = html;
+  wireBookingDeletes(panel);
+  document.getElementById("btnBook").addEventListener("click", function () { openBookingForm(k); });
+}
+
+/* ---------- formulário de agendamento ---------- */
+function shiftStatus(labId, dateK, shiftId) {
+  var blocked = state.blocks.some(function (bl) {
+    return (!bl.lab_id || bl.lab_id === labId) && dateK >= bl.date_start && dateK <= bl.date_end && (!bl.shift || bl.shift === shiftId);
+  });
+  if (blocked) return "blocked";
+  var busy = state.bookings.some(function (b) { return b.lab_id === labId && b.date === dateK && b.shift === shiftId; });
+  return busy ? "busy" : "free";
+}
+function openBookingForm(dateK) {
+  var labs = activeLabs();
+  if (!labs.length) { toast("Nenhum laboratório ativo no momento. Fale com a administração do setor."); return; }
+  var selLab = state.labFilter !== "all" ? state.labFilter : labs[0].id;
+  var selShift = null;
+  openModal("<h2>Agendar laboratório</h2><div class='m-sub'>Um agendamento por laboratório, dia e turno. Entra direto no calendário do setor.</div>" +
+    "<form id='bookForm' class='auth-form' novalidate>" +
+    "<div class='form-grid'>" +
+    "<div class='field full'><label for='bkLab'>Laboratório</label><select id='bkLab'>" +
+      labs.map(function (l) { return "<option value='" + l.id + "'" + (l.id === selLab ? " selected" : "") + ">" + esc(l.name) + "</option>"; }).join("") + "</select></div>" +
+    "<div class='field full'><label for='bkDate'>Data</label><input id='bkDate' type='date' value='" + esc(dateK) + "' required></div>" +
+    "<div class='field full'><label>Turno</label><div class='shift-opts' id='bkShifts'></div></div>" +
+    "<div class='field'><label for='bkClass'>Turma</label><input id='bkClass' type='text' placeholder='Ex.: EE-75' required></div>" +
+    "<div class='field'><label for='bkUc'>Unidade curricular</label><input id='bkUc' type='text' placeholder='Ex.: Comandos Elétricos' required></div>" +
+    "<div class='field full'><label for='bkObjective'>Objetivo da aula prática</label><textarea id='bkObjective' rows='2' placeholder='Ex.: prática de partida direta de motor trifásico' required></textarea></div>" +
+    "</div>" +
+    "<div class='form-error' id='bkError'></div>" +
+    "<div class='foot'><button class='btn' type='button' data-close>Cancelar</button><button class='btn primary' type='submit' id='bkSubmit'>Confirmar agendamento</button></div>" +
+    "</form>");
+  function renderShifts() {
+    var labId = document.getElementById("bkLab").value;
+    var d = document.getElementById("bkDate").value || dateK;
+    var box = document.getElementById("bkShifts");
+    box.innerHTML = SHIFTS.map(function (s) {
+      var st = shiftStatus(labId, d, s.id);
+      var label = st === "free" ? "<span class='st-free'>Livre</span>" : st === "busy" ? "<span class='st-busy'>Ocupado</span>" : "<span class='st-block'>Bloqueado</span>";
+      return "<button type='button' class='shift-opt" + (selShift === s.id ? " active" : "") + "' data-shift='" + s.id + "'" + (st !== "free" ? " disabled" : "") + "><b>" + esc(s.label) + "</b>" + label + "</button>";
+    }).join("");
+    box.querySelectorAll("[data-shift]").forEach(function (b) {
+      b.addEventListener("click", function () { selShift = b.getAttribute("data-shift"); renderShifts(); });
+    });
+    if (selShift && shiftStatus(labId, d, selShift) !== "free") selShift = null;
+  }
+  renderShifts();
+  document.getElementById("bkLab").addEventListener("change", renderShifts);
+  document.getElementById("bkDate").addEventListener("change", renderShifts);
+  document.getElementById("bookForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = document.getElementById("bkError");
+    function fail(msg) { err.textContent = msg; err.classList.add("show"); }
+    err.classList.remove("show");
+    var labId = document.getElementById("bkLab").value;
+    var d = document.getElementById("bkDate").value;
+    var className = document.getElementById("bkClass").value.trim();
+    var uc = document.getElementById("bkUc").value.trim();
+    var objective = document.getElementById("bkObjective").value.trim();
+    if (!d) return fail("Escolha a data do agendamento.");
+    if (!selShift) return fail("Escolha um turno livre (manhã, tarde ou noite).");
+    if (!className) return fail("Informe a turma.");
+    if (!uc) return fail("Informe a unidade curricular.");
+    if (!objective) return fail("Informe o objetivo da aula prática.");
+    var btn = document.getElementById("bkSubmit");
+    btn.disabled = true; btn.textContent = "Agendando…";
+    supa.from("lab_bookings").insert({
+      lab_id: labId, user_id: state.user.id,
+      teacher_name: (state.profile && (state.profile.display_name || state.profile.email)) || "Professor",
+      date: d, shift: selShift, class_name: className, objective: objective, uc_name: uc
+    }).then(function (r) {
+      btn.disabled = false; btn.textContent = "Confirmar agendamento";
+      if (r.error) {
+        var msg = String(r.error.message || "");
+        if (/Período bloqueado/i.test(msg)) fail(msg + ". Escolha outro dia, turno ou laboratório.");
+        else if (/duplicate|unique/i.test(msg) || r.error.code === "23505") fail("Este turno acabou de ser agendado por outra pessoa neste laboratório. Escolha outro turno, dia ou laboratório.");
+        else fail("Não foi possível agendar agora. Confira os dados e tente novamente.");
+        loadData();
+        return;
+      }
+      closeModal();
+      state.selectedDay = d;
+      state.month = d.slice(0, 7);
+      toast("Laboratório agendado: " + labName(labId) + ", " + dateLabelShort(d) + ", " + shiftOf(selShift).label.toLowerCase() + ".");
+      loadData();
+    });
+  });
+}
+
+
+/* ---------- meus agendamentos / todos ---------- */
+function bookingRow(b) {
+  var s = shiftOf(b.shift);
+  var mine = state.user && b.user_id === state.user.id;
+  return "<div class='list-row'><div class='grow'><b>" + esc(labName(b.lab_id)) + " · " + esc(s.label) + "</b>" +
+    "<div class='meta'>" + esc(dateLabel(b.date)) + " · Turma " + esc(b.class_name) + " · Prof. " + esc(b.teacher_name) + (mine ? " (você)" : "") + "<br>Objetivo: " + esc(b.objective) + " · U.C.: " + esc(b.uc_name) + "</div></div>" +
+    ((mine || isStaff()) ? "<button class='btn small danger' type='button' data-del-booking='" + b.id + "'>" + (mine ? "Cancelar" : "Excluir") + "</button>" : "") + "</div>";
+}
+function renderMine() {
+  var today = todayKey();
+  var mine = state.bookings.filter(function (b) { return state.user && b.user_id === state.user.id && b.date >= today; });
+  document.getElementById("mineList").innerHTML = mine.length
+    ? mine.map(bookingRow).join("")
+    : "<div class='card empty'><b>Nenhum agendamento futuro</b>Use o calendário para agendar um laboratório.</div>";
+  var wrap = document.getElementById("allWrap");
+  if (isStaff()) {
+    var all = state.bookings.filter(function (b) { return b.date >= today; });
+    wrap.innerHTML = "<h2 class='section-title' style='margin-top:22px'>Todos os agendamentos futuros</h2>" +
+      "<div class='section-sub'>Visão de " + esc(ROLE_LABEL[state.profile.role].toLowerCase()) + ": você pode excluir qualquer agendamento.</div>" +
+      (all.length ? all.map(bookingRow).join("") : "<div class='card empty'><b>Nenhum agendamento futuro</b>O calendário do setor está livre.</div>");
+  } else {
+    wrap.innerHTML = "";
+  }
+  wireBookingDeletes(document.getElementById("view-mine"));
+}
+
+/* ---------- gestão: laboratórios, bloqueios, usuários ---------- */
+function renderManage() {
+  document.getElementById("manageSub").textContent = isAdmin()
+    ? "Você é administrador: laboratórios, bloqueios e usuários."
+    : "Você é supervisor: laboratórios e bloqueios das agendas.";
+  var tabs = [{ id: "labs", label: "Laboratórios" }, { id: "blocks", label: "Bloqueios" }];
+  if (isAdmin()) tabs.push({ id: "users", label: "Usuários" });
+  if (!tabs.some(function (t) { return t.id === state.manageTab; })) state.manageTab = "labs";
+  var box = document.getElementById("manageTabs");
+  box.innerHTML = tabs.map(function (t) {
+    return "<button type='button' data-mtab='" + t.id + "' class='" + (state.manageTab === t.id ? "active" : "") + "'>" + esc(t.label) + "</button>";
+  }).join("");
+  box.querySelectorAll("[data-mtab]").forEach(function (b) {
+    b.addEventListener("click", function () { state.manageTab = b.getAttribute("data-mtab"); renderManage(); });
+  });
+  if (state.manageTab === "labs") renderManageLabs();
+  else if (state.manageTab === "blocks") renderManageBlocks();
+  else renderManageUsers();
+}
+function renderManageLabs() {
+  var body = document.getElementById("manageBody");
+  var html = state.labs.map(function (l) {
+    var count = state.bookings.filter(function (b) { return b.lab_id === l.id; }).length;
+    return "<div class='list-row'><div class='grow'><b>" + esc(l.name) + "</b>" +
+      "<div class='meta'>" + (l.active ? "Ativo" : "Desativado") + " · " + count + (count === 1 ? " agendamento" : " agendamentos") + "</div></div>" +
+      "<button class='btn small' type='button' data-lab-rename='" + l.id + "'>Renomear</button>" +
+      "<button class='btn small' type='button' data-lab-toggle='" + l.id + "'>" + (l.active ? "Desativar" : "Ativar") + "</button>" +
+      "<button class='btn small danger' type='button' data-lab-del='" + l.id + "'>Excluir</button></div>";
+  }).join("");
+  html += "<div class='card' style='padding:16px;margin-top:14px'><h3 style='margin-bottom:10px'>Novo laboratório</h3>" +
+    "<form id='labForm' style='display:flex;gap:8px;flex-wrap:wrap'><input id='labNewName' type='text' placeholder='Ex.: Laboratório de Eletrônica' required style='flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:9px 12px;min-height:42px'>" +
+    "<button class='btn primary' type='submit'>Adicionar</button></form></div>";
+  body.innerHTML = html;
+  body.querySelectorAll("[data-lab-rename]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var l = state.labs.filter(function (x) { return x.id === btn.getAttribute("data-lab-rename"); })[0];
+      openModal("<h2>Renomear laboratório</h2><form id='renameForm' class='auth-form'>" +
+        "<div class='field'><label for='labNameInput'>Nome</label><input id='labNameInput' type='text' value='" + esc(l.name) + "' required></div>" +
+        "<div class='foot'><button class='btn' type='button' data-close>Cancelar</button><button class='btn primary' type='submit'>Salvar</button></div></form>");
+      document.getElementById("renameForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("labNameInput").value.trim();
+        if (!name) return;
+        supa.from("labs").update({ name: name }).eq("id", l.id).then(function (r) {
+          if (r.error) { toast("Não foi possível renomear."); return; }
+          closeModal(); toast("Laboratório renomeado."); loadData();
+        });
+      });
+    });
+  });
+  body.querySelectorAll("[data-lab-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var l = state.labs.filter(function (x) { return x.id === btn.getAttribute("data-lab-toggle"); })[0];
+      supa.from("labs").update({ active: !l.active }).eq("id", l.id).then(function (r) {
+        if (r.error) { toast("Não foi possível alterar."); return; }
+        toast(l.active ? "Laboratório desativado: some dos filtros e do formulário." : "Laboratório ativado.");
+        loadData();
+      });
+    });
+  });
+  body.querySelectorAll("[data-lab-del]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var l = state.labs.filter(function (x) { return x.id === btn.getAttribute("data-lab-del"); })[0];
+      var count = state.bookings.filter(function (b) { return b.lab_id === l.id; }).length;
+      confirmModal("Excluir laboratório?",
+        "“" + l.name + "” será excluído" + (count ? " junto com " + count + (count === 1 ? " agendamento" : " agendamentos") + " dele" : "") + ". Isso não pode ser desfeito. Para apenas tirar do uso, prefira Desativar.",
+        "Excluir laboratório", function () {
+          supa.from("labs").delete().eq("id", l.id).then(function (r) {
+            if (r.error) { toast("Não foi possível excluir."); return; }
+            toast("Laboratório excluído."); loadData();
+          });
+        });
+    });
+  });
+  document.getElementById("labForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("labNewName").value.trim();
+    if (!name) return;
+    var maxSort = state.labs.reduce(function (m, l) { return Math.max(m, l.sort || 0); }, 0);
+    supa.from("labs").insert({ name: name, sort: maxSort + 1 }).then(function (r) {
+      if (r.error) { toast("Não foi possível adicionar."); return; }
+      toast("Laboratório adicionado."); loadData();
+    });
+  });
+}
+function renderManageBlocks() {
+  var body = document.getElementById("manageBody");
+  var today = todayKey();
+  var list = state.blocks.slice().sort(function (a, b) { return a.date_start < b.date_start ? -1 : 1; });
+  var html = list.length ? list.map(function (bl) {
+    var when = bl.date_start === bl.date_end ? dateLabelShort(bl.date_start) : dateLabelShort(bl.date_start) + " a " + dateLabelShort(bl.date_end);
+    return "<div class='list-row'><div class='grow'><b>" + esc(bl.lab_id ? labName(bl.lab_id) : "Todos os laboratórios") + " · " + esc(bl.shift ? shiftOf(bl.shift).label : "Dia todo") + "</b>" +
+      "<div class='meta'>" + esc(when) + (bl.date_end < today ? " (passado)" : "") + "<br>Motivo: " + esc(bl.reason) + "</div></div>" +
+      "<button class='btn small danger' type='button' data-block-del='" + bl.id + "'>Excluir</button></div>";
+  }).join("") : "<div class='card empty'><b>Nenhum bloqueio</b>Bloqueie um período quando o laboratório estiver em manutenção, evento ou indisponível.</div>";
+  html += "<div class='card' style='padding:16px;margin-top:14px'><h3 style='margin-bottom:6px'>Novo bloqueio</h3>" +
+    "<p style='color:var(--ink-2);font-size:14px;margin:0 0 12px'>Ninguém consegue agendar no período bloqueado — o professor vê o motivo no calendário.</p>" +
+    "<form id='blockForm' class='auth-form'><div class='form-grid'>" +
+    "<div class='field'><label for='blLab'>Laboratório</label><select id='blLab'><option value=''>Todos os laboratórios</option>" +
+      state.labs.map(function (l) { return "<option value='" + l.id + "'>" + esc(l.name) + "</option>"; }).join("") + "</select></div>" +
+    "<div class='field'><label for='blShift'>Turno</label><select id='blShift'><option value=''>Dia todo</option>" +
+      SHIFTS.map(function (s) { return "<option value='" + s.id + "'>" + esc(s.label) + "</option>"; }).join("") + "</select></div>" +
+    "<div class='field'><label for='blStart'>Data inicial</label><input id='blStart' type='date' value='" + today + "' required></div>" +
+    "<div class='field'><label for='blEnd'>Data final</label><input id='blEnd' type='date' value='" + today + "' required></div>" +
+    "<div class='field full'><label for='blReason'>Motivo (o professor vê este texto)</label><input id='blReason' type='text' placeholder='Ex.: Manutenção dos painéis' required></div>" +
+    "</div><div class='form-error' id='blError'></div>" +
+    "<div><button class='btn primary' type='submit'>Bloquear período</button></div></form></div>";
+  body.innerHTML = html;
+  body.querySelectorAll("[data-block-del]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      confirmModal("Excluir bloqueio?", "O período volta a aceitar agendamentos.", "Excluir bloqueio", function () {
+        supa.from("lab_blocks").delete().eq("id", btn.getAttribute("data-block-del")).then(function (r) {
+          if (r.error) { toast("Não foi possível excluir."); return; }
+          toast("Bloqueio excluído."); loadData();
+        });
+      });
+    });
+  });
+  document.getElementById("blockForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = document.getElementById("blError");
+    var start = document.getElementById("blStart").value;
+    var end = document.getElementById("blEnd").value;
+    var reason = document.getElementById("blReason").value.trim();
+    if (!start || !end) { err.textContent = "Informe a data inicial e a final."; err.classList.add("show"); return; }
+    if (end < start) { err.textContent = "A data final não pode ser antes da inicial."; err.classList.add("show"); return; }
+    if (!reason) { err.textContent = "Informe o motivo do bloqueio — é o texto que o professor vai ler."; err.classList.add("show"); return; }
+    supa.from("lab_blocks").insert({
+      lab_id: document.getElementById("blLab").value || null,
+      date_start: start, date_end: end,
+      shift: document.getElementById("blShift").value || null,
+      reason: reason, created_by: state.user.id
+    }).then(function (r) {
+      if (r.error) { err.textContent = "Não foi possível criar o bloqueio. Tente novamente."; err.classList.add("show"); return; }
+      toast("Período bloqueado."); loadData();
+    });
+  });
+}
+function renderManageUsers() {
+  var body = document.getElementById("manageBody");
+  body.innerHTML = "<div class='card empty'><b>Carregando usuários…</b></div>";
+  supa.from("profiles").select("id,email,display_name,role,status").order("display_name", { ascending: true }).then(function (r) {
+    if (r.error) { body.innerHTML = "<div class='card empty'><b>Não foi possível carregar</b>Tente novamente em instantes.</div>"; return; }
+    var users = r.data || [];
+    body.innerHTML = users.map(function (u) {
+      var self = state.user && u.id === state.user.id;
+      var statusLabel = u.status === "active" ? "Ativa" : u.status === "pending" ? "Aguardando aprovação" : "Bloqueada";
+      return "<div class='list-row'><div class='grow'><b>" + esc(u.display_name || u.email) + (self ? " (você)" : "") + "</b>" +
+        "<div class='meta'>" + esc(u.email) + " · " + esc(ROLE_LABEL[u.role] || u.role) + " · " + esc(statusLabel) + "</div></div>" +
+        (self ? "<span class='meta'>Sua conta</span>" :
+          "<select data-user-role='" + u.id + "' aria-label='Papel de " + esc(u.email) + "' style='border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:7px;min-height:38px'>" +
+            ["user", "supervisor", "admin"].map(function (role) {
+              return "<option value='" + role + "'" + (u.role === role ? " selected" : "") + ">" + esc(ROLE_LABEL[role]) + "</option>";
+            }).join("") + "</select>" +
+          (u.status === "blocked"
+            ? "<button class='btn small' type='button' data-user-unblock='" + u.id + "'>Desbloquear</button>"
+            : "<button class='btn small danger' type='button' data-user-block='" + u.id + "'>Bloquear</button>")) +
+        "</div>";
+    }).join("") || "<div class='card empty'><b>Nenhum usuário</b></div>";
+    body.querySelectorAll("[data-user-role]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        supa.from("profiles").update({ role: sel.value }).eq("id", sel.getAttribute("data-user-role")).then(function (r2) {
+          if (r2.error) { toast("Não foi possível trocar o papel."); renderManageUsers(); return; }
+          toast("Papel atualizado para " + ROLE_LABEL[sel.value] + ".");
+          renderManageUsers();
+        });
+      });
+    });
+    body.querySelectorAll("[data-user-block]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        confirmModal("Bloquear conta?", "A pessoa não conseguirá entrar nem agendar até ser desbloqueada. Contas bloqueadas são excluídas após 30 dias.", "Bloquear", function () {
+          supa.from("profiles").update({ status: "blocked", blocked_at: new Date().toISOString() }).eq("id", btn.getAttribute("data-user-block")).then(function (r2) {
+            if (r2.error) { toast("Não foi possível bloquear."); return; }
+            toast("Conta bloqueada."); renderManageUsers();
+          });
+        });
+      });
+    });
+    body.querySelectorAll("[data-user-unblock]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        supa.from("profiles").update({ status: "active", blocked_at: null }).eq("id", btn.getAttribute("data-user-unblock")).then(function (r2) {
+          if (r2.error) { toast("Não foi possível desbloquear."); return; }
+          toast("Conta desbloqueada."); renderManageUsers();
+        });
+      });
+    });
+  });
+}
+
+/* ---------- minha conta ---------- */
+function renderAccount() {
+  var p = state.profile;
+  document.getElementById("accountSub").textContent = p
+    ? (p.display_name || "") + " · " + p.email + " · " + (ROLE_LABEL[p.role] || "Professor")
+    : "";
+  var opts = [[30, "30 minutos"], [60, "1 hora"], [240, "4 horas"], [480, "8 horas"], [1440, "24 horas"], [0, "Nunca"]];
+  var cur = sessionTimeoutMin();
+  var seg = document.getElementById("timeoutSeg");
+  seg.innerHTML = opts.map(function (o) {
+    return "<button type='button' data-timeout='" + o[0] + "' class='" + (cur === o[0] ? "active" : "") + "'>" + esc(o[1]) + "</button>";
+  }).join("");
+  seg.querySelectorAll("[data-timeout]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      try { localStorage.setItem(TIMEOUT_KEY, b.getAttribute("data-timeout")); } catch (e) {}
+      touchActivity();
+      renderAccount();
+      toast("Desconexão por inatividade: " + b.textContent + ".");
+    });
+  });
+  wireEyes(document.getElementById("view-account"));
+}
+document.getElementById("passForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var err = document.getElementById("passError");
+  var ok = document.getElementById("passOk");
+  err.classList.remove("show"); ok.classList.remove("show");
+  var current = document.getElementById("passCurrent").value;
+  var next = document.getElementById("passNew").value;
+  if (next.length < 6) { err.textContent = "A nova senha precisa ter pelo menos 6 caracteres."; err.classList.add("show"); return; }
+  supa.auth.signInWithPassword({ email: state.profile.email, password: current }).then(function (r) {
+    if (r.error) { err.textContent = "A senha atual não confere."; err.classList.add("show"); return; }
+    supa.auth.updateUser({ password: next }).then(function (r2) {
+      if (r2.error) { err.textContent = "Não foi possível alterar a senha agora. Tente novamente."; err.classList.add("show"); return; }
+      document.getElementById("passCurrent").value = "";
+      document.getElementById("passNew").value = "";
+      ok.textContent = "Senha alterada. Use a nova senha no próximo acesso — vale também para o Controle de Turmas, é a mesma conta.";
+      ok.classList.add("show");
+    });
+  });
+});
+
+/* ---------- início ---------- */
+if (supa) {
+  supa.auth.onAuthStateChange(function (event) {
+    if (event === "PASSWORD_RECOVERY") {
+      boot();
+      setTimeout(function () {
+        state.view = "account"; renderAll();
+        toast("Defina sua nova senha em Minha conta.");
+      }, 600);
+    }
+  });
+}
+boot();
+
+</script>
+</body>
+</html>
