@@ -612,12 +612,22 @@ function installStepsHtml() {
 }
 function installApp() {
   if (pwaInstalled()) { toast("O aplicativo já está instalado neste aparelho."); return; }
+  if (!isMobileDevice()) {
+    openModal("<h2>Instalar no PC</h2><div class='m-sub'>Baixe o instalador (menos de 1 MB), execute e pronto: ele cria o ícone <b>Agenda de Laboratórios</b> na área de trabalho e no menu Iniciar, abrindo em janela própria. Funciona a partir de qualquer navegador.</div>" +
+      "<div class='step-list'>" +
+      "<div><span class='sn'>1</span><span>Clique em <b>Baixar instalador</b> abaixo.</span></div>" +
+      "<div><span class='sn'>2</span><span>Abra o arquivo <b>AgendaLabs-Setup.exe</b> baixado.</span></div>" +
+      "<div><span class='sn'>3</span><span>Se o Windows mostrar a tela azul <b>“O Windows protegeu seu PC”</b>, clique em <b>Mais informações → Executar assim mesmo</b> (acontece porque o instalador não tem certificado pago).</span></div>" +
+      "<div><span class='sn'>4</span><span>Confirme e abra pelo novo ícone. O sistema se atualiza sozinho, sem reinstalar.</span></div></div>" +
+      "<div class='foot'><button class='btn' data-close>Agora não</button><a class='btn primary' href='AgendaLabs-Setup.exe' download style='text-decoration:none;display:inline-flex;align-items:center'>⬇ Baixar instalador</a></div>");
+    return;
+  }
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
     deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; refreshInstallLabels(); });
     return;
   }
-  openModal("<h2>" + (isMobileDevice() ? "Instalar o aplicativo" : "Instalar no PC") + "</h2><div class='m-sub'>A Agenda de Laboratórios se instala como aplicativo, sem loja e sem baixar arquivo: abre em janela própria pelo ícone e atualiza sozinha quando sai versão nova.</div>" + installStepsHtml() + "<div class='foot'><button class='btn primary' data-close>Entendi</button></div>");
+  openModal("<h2>Instalar o aplicativo</h2><div class='m-sub'>A Agenda de Laboratórios se instala como aplicativo, sem loja: abre em tela cheia pelo ícone e atualiza sozinha quando sai versão nova.</div>" + installStepsHtml() + "<div class='foot'><button class='btn primary' data-close>Entendi</button></div>");
 }
 refreshInstallLabels();
 document.getElementById("btnInstallTop").addEventListener("click", installApp);
