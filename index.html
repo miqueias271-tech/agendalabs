@@ -149,7 +149,7 @@
   .lab-carousel{display:flex;align-items:stretch;gap:8px;margin-bottom:14px}
   .lab-arrow{flex:0 0 auto;align-self:center;width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:50%;color:var(--ink-2);font-size:19px;font-weight:800;line-height:1}
   .lab-arrow:hover{border-color:var(--accent);color:var(--accent-dark)}
-  .lab-cards{position:relative;display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;flex:1;min-width:0;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+  .lab-cards{position:relative;display:flex;gap:10px;overflow-x:auto;padding:16px 4px 14px;margin:-12px 0 -8px;flex:1;min-width:0;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
   .lab-cards::-webkit-scrollbar,.side-nav::-webkit-scrollbar,.modal::-webkit-scrollbar,.auth-gate::-webkit-scrollbar{display:none}
   .side-nav,.modal,.auth-gate{scrollbar-width:none;-ms-overflow-style:none}
   .lab-cards .lab-card{flex:0 0 196px}
@@ -256,8 +256,8 @@
   }
   .btn,.nav-btn,.chips button,.seg button,.sheet-menu button,.user-card,.icon-btn,.lab-arrow,.bottom-nav button,.auth-tabs button,.shift-opt{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
   .btn:active,.nav-btn:active,.chips button:active,.seg button:active{transform:scale(.98)}
-  .lab-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
-  .lab-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(90,55,10,.18)}
+  .lab-card{transition:transform .18s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease;transform-origin:50% 100%;position:relative}
+  .lab-card:hover{box-shadow:0 16px 32px rgba(90,55,10,.24);z-index:2}
   .cal-day{transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
   .cal-day:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(90,55,10,.12)}
   .view.active{animation:viewIn .3s ease both}
@@ -1026,7 +1026,20 @@ document.getElementById("labNext").addEventListener("click", function () { slide
 (function initLabSlide() {
   var box = document.getElementById("labChips");
   box.addEventListener("mouseenter", function () { labHoverPause = true; });
-  box.addEventListener("mouseleave", function () { labHoverPause = false; pauseLabSlide(2500); });
+  box.addEventListener("mouseleave", function () {
+    labHoverPause = false; pauseLabSlide(2500);
+    box.querySelectorAll(".lab-card").forEach(function (c) { c.style.transform = ""; });
+  });
+  box.addEventListener("mousemove", function (e) {
+    box.querySelectorAll(".lab-card").forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      var dist = Math.abs(e.clientX - (r.left + r.width / 2));
+      var t = Math.max(0, 1 - dist / 220);
+      var scale = 1 + 0.14 * t * t;
+      c.style.transform = "translateY(" + (-6 * t) + "px) scale(" + scale.toFixed(3) + ")";
+      c.style.zIndex = t > 0.55 ? "3" : "";
+    });
+  });
   box.addEventListener("pointerdown", function () { pauseLabSlide(5000); }, { passive: true });
   box.addEventListener("touchstart", function () { pauseLabSlide(5000); }, { passive: true });
   box.addEventListener("wheel", function () { pauseLabSlide(5000); }, { passive: true });
