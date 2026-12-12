@@ -190,11 +190,16 @@
   .pill.blocked{background:var(--block);color:#fff}
   .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted);font-weight:700}
   .legend .dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
-  .side-card{padding:16px;position:sticky;top:14px;max-height:614px;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
-  .side-card::-webkit-scrollbar{display:none}
+  .side-card{padding:16px;position:sticky;top:14px;max-height:614px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(245,158,11,.55) transparent}
+  .side-card::-webkit-scrollbar{width:5px}
+  .side-card::-webkit-scrollbar-thumb{background:rgba(245,158,11,.55);border-radius:99px}
+  .side-card::-webkit-scrollbar-track{background:transparent}
   .side-card h2{font-size:17px;text-transform:capitalize}
   .side-card .sub{font-size:13px;color:var(--muted);margin:3px 0 12px}
   .bk{border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:11px 13px;margin-bottom:9px}
+  .side-card .bk{padding:9px 11px;margin-bottom:7px}
+  .side-card .bk .meta{font-size:12.5px;line-height:1.45}
+  .side-card .bk .acts{margin-top:7px}
   .bk .shift-tag{float:right;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;color:#fff;text-transform:uppercase}
   .bk b{display:block;font-size:14.5px;padding-right:8px}
   .bk .meta{font-size:13px;color:var(--ink-2)}
@@ -1201,8 +1206,11 @@ function wireBookingDeletes(root) {
 }
 function renderDayPanel() {
   var k = state.selectedDay || todayKey();
+  var dayCount = SHIFTS.reduce(function (n, s) { return n + bookingsOn(k, s.id).length; }, 0);
   var html = "<h2>" + esc(dateLabel(k)) + "</h2>" +
-    "<div class='sub'>" + (state.labFilter === "all" ? "Todos os laboratórios" : esc(labName(state.labFilter))) + " · toque em outro dia do calendário para ver</div>";
+    "<div class='sub'>" + (state.labFilter === "all" ? "Todos os laboratórios" : esc(labName(state.labFilter))) +
+    (dayCount ? " · <b>" + dayCount + (dayCount === 1 ? " agendamento" : " agendamentos") + "</b>" : "") +
+    " · toque em outro dia do calendário para ver</div>";
   var anyBlock = false;
   SHIFTS.forEach(function (s) {
     blocksOn(k, s.id).forEach(function (bl) {
