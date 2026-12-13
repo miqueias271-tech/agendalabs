@@ -1621,7 +1621,9 @@ function renderUsers() {
             ["user", "supervisor", "admin"].map(function (role) {
               return "<option value='" + role + "'" + (u.role === role ? " selected" : "") + ">" + esc(ROLE_LABEL[role]) + "</option>";
             }).join("") + "</select>" +
-          (u.status === "blocked"
+          (u.status === "pending"
+            ? "<button class='btn small primary' type='button' data-user-approve='" + u.id + "'>Aprovar</button>"
+            : u.status === "blocked"
             ? "<button class='btn small' type='button' data-user-unblock='" + u.id + "'>Desbloquear</button>"
             : "<button class='btn small danger' type='button' data-user-block='" + u.id + "'>Bloquear</button>")) +
         "</div>";
@@ -1642,6 +1644,14 @@ function renderUsers() {
             if (r2.error) { toast("Não foi possível bloquear."); return; }
             toast("Conta bloqueada."); renderUsers();
           });
+        });
+      });
+    });
+    body.querySelectorAll("[data-user-approve]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        supa.from("profiles").update({ status: "active", blocked_at: null }).eq("id", btn.getAttribute("data-user-approve")).then(function (r2) {
+          if (r2.error) { toast("Não foi possível aprovar."); return; }
+          toast("Conta aprovada. A pessoa já pode entrar e agendar."); renderUsers();
         });
       });
     });
