@@ -286,6 +286,68 @@
     .side-card{max-height:552px;padding:14px}
     .lab-cards .lab-card{flex-basis:178px;min-height:88px}
   }
+
+  /* ===== temas inspirados nos modelos (Carvão Limão / Verde Profundo) ===== */
+  :root[data-style="carvao"]{
+    --bg:#f4f4f2; --surface:rgba(255,255,255,.72); --surface-2:rgba(255,255,255,.5); --ink:#14161a; --ink-2:#3c4148;
+    --muted:#7a7f87; --line:rgba(20,22,26,.10); --line-strong:rgba(20,22,26,.2); --glass-border:rgba(255,255,255,.8);
+    --accent:#84cc16; --accent-dark:#65a30d; --accent-soft:#f0f9d8; --accent-text:#16200a;
+    --free:#e8eae4; --free-ink:#8a8f96; --shadow:0 14px 36px rgba(20,26,10,.12); --radius:18px;
+  }
+  :root[data-style="carvao"][data-theme="dark"]{
+    --bg:#0e100e; --surface:rgba(32,36,32,.55); --surface-2:rgba(44,50,42,.42); --ink:#f2f5ec; --ink-2:#d4dbc8;
+    --muted:#9aa48e; --line:rgba(190,242,100,.16); --line-strong:rgba(190,242,100,.32); --glass-border:rgba(220,255,170,.22);
+    --accent:#a3e635; --accent-dark:#84cc16; --accent-soft:#26330f; --accent-text:#141f05;
+    --free:#23271f; --free-ink:#7d8771; --block-soft:#3d1a1a; --shadow:0 14px 36px rgba(0,0,0,.5);
+  }
+  :root[data-style="carvao"] body::before{background:
+      radial-gradient(680px 460px at 8% -8%, rgba(163,230,53,.34), transparent 65%),
+      radial-gradient(760px 540px at 98% 4%, rgba(120,130,140,.28), transparent 65%),
+      linear-gradient(160deg,#fbfbf8 0%,#eef0e9 55%,#e4e8dc 100%)}
+  :root[data-style="carvao"][data-theme="dark"] body::before{background:
+      radial-gradient(700px 480px at 8% -8%, rgba(163,230,53,.26), transparent 65%),
+      radial-gradient(780px 560px at 98% 4%, rgba(90,100,110,.3), transparent 65%),
+      radial-gradient(860px 600px at 50% 115%, rgba(101,163,13,.22), transparent 65%),
+      linear-gradient(160deg,#141712 0%,#0e100e 55%,#0a0c0a 100%)}
+  :root[data-style="verde"]{
+    --bg:#eef6f1; --surface:rgba(255,255,255,.66); --surface-2:rgba(255,255,255,.46); --ink:#0d231a; --ink-2:#2c4a3c;
+    --muted:#6d8a7c; --line:rgba(13,60,40,.12); --line-strong:rgba(13,60,40,.24); --glass-border:rgba(255,255,255,.8);
+    --accent:#059669; --accent-dark:#047857; --accent-soft:#dcf5ea; --accent-text:#ffffff;
+    --free:#e2efe8; --free-ink:#7d9a8c; --shadow:0 14px 36px rgba(6,60,40,.13); --radius:18px;
+  }
+  :root[data-style="verde"][data-theme="dark"]{
+    --bg:#04120c; --surface:rgba(10,44,32,.5); --surface-2:rgba(14,60,44,.4); --ink:#eafff4; --ink-2:#bfe8d4;
+    --muted:#7fae97; --line:rgba(110,255,190,.16); --line-strong:rgba(110,255,190,.32); --glass-border:rgba(170,255,215,.22);
+    --accent:#34d399; --accent-dark:#10b981; --accent-soft:#0a3527; --accent-text:#032117;
+    --free:#0d2a20; --free-ink:#5f8a76; --block-soft:#3d1a1a; --shadow:0 14px 36px rgba(0,0,0,.5);
+  }
+  :root[data-style="verde"] body::before{background:
+      radial-gradient(680px 460px at 8% -8%, rgba(52,211,153,.36), transparent 65%),
+      radial-gradient(760px 540px at 98% 4%, rgba(13,148,136,.3), transparent 65%),
+      linear-gradient(160deg,#f4fbf7 0%,#e6f4ec 55%,#d8ecdf 100%)}
+  :root[data-style="verde"][data-theme="dark"] body::before{background:
+      radial-gradient(700px 480px at 8% -8%, rgba(52,211,153,.3), transparent 65%),
+      radial-gradient(780px 560px at 98% 4%, rgba(13,148,136,.26), transparent 65%),
+      radial-gradient(860px 600px at 50% 115%, rgba(5,150,105,.26), transparent 65%),
+      linear-gradient(160deg,#062018 0%,#04120c 55%,#020b07 100%)}
+  :root[data-style="carvao"] .btn,:root[data-style="verde"] .btn{border-radius:999px}
+  :root[data-style="carvao"] .nav-btn,:root[data-style="verde"] .nav-btn{border-radius:999px}
+  :root[data-style="carvao"] .lab-card.active{box-shadow:inset 0 0 0 1.5px var(--accent),inset 0 1px 0 rgba(255,255,255,.7),0 10px 28px rgba(132,204,22,.4)}
+  :root[data-style="verde"] .lab-card.active{box-shadow:inset 0 0 0 1.5px var(--accent),inset 0 1px 0 rgba(255,255,255,.7),0 10px 28px rgba(52,211,153,.4)}
+  /* entrada em cascata + brilho ambiente */
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .view.active .card{animation:cardIn .45s cubic-bezier(.2,.8,.25,1) both}
+  .view.active .card:nth-child(2){animation-delay:.06s}
+  .view.active .card:nth-child(3){animation-delay:.12s}
+  .view.active .card:nth-child(4){animation-delay:.18s}
+  .view.active .lab-card{animation:cardIn .4s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes glowDrift{0%,100%{opacity:.85}50%{opacity:1}}
+  body::before{animation:glowDrift 9s ease-in-out infinite}
+  /* login em vidro com brilho na borda (modelo glassmorphism) */
+  .auth-card{position:relative}
+  .auth-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(130deg,rgba(255,255,255,.85),transparent 35%,transparent 65%,var(--accent));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75}
   @media(max-width:520px){
     .form-grid{grid-template-columns:1fr}
     .cal-day{min-height:56px;padding:5px 5px;border-radius:10px}
@@ -379,6 +441,8 @@
         <h3>Aparência</h3>
         <p>Tema da tela neste aparelho.</p>
         <div class="seg" id="themeSeg" role="group" aria-label="Tema claro ou escuro"></div>
+        <p style="margin-top:14px">Estilo visual neste aparelho.</p>
+        <div class="seg" id="styleSeg" role="group" aria-label="Estilo visual"></div>
       </div>
       <div class="card config-card">
         <h3>Privacidade e sessão</h3>
@@ -501,6 +565,13 @@ function applyTheme() {
   document.documentElement.setAttribute("data-theme", t);
 }
 applyTheme();
+function applyStyle() {
+  var s = null;
+  try { s = localStorage.getItem("agendalabs-style"); } catch (e) {}
+  if (s !== "carvao" && s !== "verde") s = "padrao";
+  document.documentElement.setAttribute("data-style", s);
+}
+applyStyle();
 function setTheme(t) {
   try { localStorage.setItem("agendalabs-theme", t); } catch (e) {}
   applyTheme();
@@ -1604,6 +1675,20 @@ function renderAccount() {
       toast(b.getAttribute("data-theme-opt") === "dark" ? "Tema escuro" : "Tema claro");
     });
   });
+  var curStyle = document.documentElement.getAttribute("data-style") || "padrao";
+  var sseg = document.getElementById("styleSeg");
+  if (sseg) {
+    sseg.innerHTML = [["padrao", "Padrão âmbar"], ["carvao", "Carvão Limão"], ["verde", "Verde Profundo"]].map(function (o) {
+      return "<button type='button' data-style-opt='" + o[0] + "' class='" + (curStyle === o[0] ? "active" : "") + "'>" + esc(o[1]) + "</button>";
+    }).join("");
+    sseg.querySelectorAll("[data-style-opt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("agendalabs-style", b.getAttribute("data-style-opt")); } catch (e) {}
+        applyStyle(); renderAccount();
+        toast("Estilo visual: " + b.textContent + ".");
+      });
+    });
+  }
   var opts = [[30, "30 minutos"], [60, "1 hora"], [240, "4 horas"], [480, "8 horas"], [1440, "24 horas"], [0, "Nunca"]];
   var cur = sessionTimeoutMin();
   var seg = document.getElementById("timeoutSeg");
