@@ -367,6 +367,102 @@
   .seg button{min-height:42px}
   .auth-link{min-height:40px}
   .btn:disabled{opacity:.55}
+
+  /* ===== estilo V12 (Dashboard V12, reversível: Configurações → Aparência → Estilo visual) ===== */
+  .v12-stats{display:none}
+  :root[data-style="v12"]{
+    --bg:#100d0a; --surface:#1d1915; --surface-2:#28211a; --ink:#faf3e7; --ink-2:#e6d9c3;
+    --muted:#c3b198; --line:rgba(250,220,170,.16); --line-strong:rgba(250,220,170,.34);
+    --glass-border:rgba(255,214,150,.20); --blur:0px;
+    --accent:#f59e0b; --accent-dark:#d97706; --accent-soft:#3a2a12; --accent-text:#241a05;
+    --free:#2c251d; --free-ink:#b8a888; --block-soft:#3d1a1a;
+    --shadow:0 18px 42px rgba(0,0,0,.45); --radius:22px;
+  }
+  :root[data-style="v12"] body::before{background:
+      radial-gradient(720px 480px at 12% -10%, rgba(245,158,11,.30), transparent 65%),
+      radial-gradient(760px 540px at 100% 0%, rgba(234,88,12,.20), transparent 65%),
+      linear-gradient(165deg,#171310 0%,#100d0a 55%,#0b0908 100%)}
+  /* cartões claros flutuando sobre o fundo escuro (cara da Dashboard 1) */
+  :root[data-style="v12"] .card,:root[data-style="v12"] .modal{
+    --ink:#221a10; --ink-2:#4a3d2c; --muted:#6b5a41; --line:rgba(120,80,30,.16); --line-strong:rgba(120,80,30,.32);
+    --surface:#fbf7ef; --surface-2:#f4ecdc; --accent:#b45309; --accent-dark:#92400e; --accent-soft:#fdf0dd; --accent-text:#ffffff;
+    --free:#eee4d0; --free-ink:#6f5a3c; --block-soft:#fdecec; --glass-border:rgba(255,255,255,.9);
+    background:#ffffff;color:#221a10;border-color:rgba(255,255,255,.9);
+    box-shadow:0 20px 44px rgba(0,0,0,.42);backdrop-filter:none;-webkit-backdrop-filter:none}
+  :root[data-style="v12"] .modal{background:#ffffff}
+  :root[data-style="v12"] .field input,:root[data-style="v12"] .field select,:root[data-style="v12"] .field textarea{background:#fdfaf3}
+  :root[data-style="v12"] .btn{border-radius:999px}
+  :root[data-style="v12"] .btn.primary{background:linear-gradient(135deg,#fbbf24,#f59e0b 55%,#d97706);border-color:#d97706;color:#2a1a02;box-shadow:0 10px 24px rgba(245,158,11,.35)}
+  :root[data-style="v12"] .card .btn.primary{color:#2a1a02}
+  :root[data-style="v12"] .page-head h2{font-size:28px;letter-spacing:-.02em}
+  :root[data-style="v12"] .page-head p{color:var(--muted)}
+  :root[data-style="v12"] .lab-bar label{color:var(--ink-2)}
+  :root[data-style="v12"] .lab-bar select{background:#1d1915;color:var(--ink);border-radius:999px;border-color:var(--line-strong)}
+  :root[data-style="v12"] .lab-arrow{background:#1d1915;color:var(--ink-2);border-color:var(--line-strong)}
+  :root[data-style="v12"] .lab-card{
+    --ink:#221a10; --ink-2:#4a3d2c; --muted:#6b5a41; --accent-dark:#92400e; --surface-2:#f4ecdc;
+    background:#ffffff;color:#221a10;border-color:rgba(255,255,255,.9);border-radius:20px;
+    box-shadow:0 16px 36px rgba(0,0,0,.38);backdrop-filter:none;-webkit-backdrop-filter:none}
+  :root[data-style="v12"] .lab-card.active{
+    background:linear-gradient(140deg,#fcd34d,#f59e0b 58%,#ea860c);border-color:#fbbf24;color:#2a1a02;
+    box-shadow:0 18px 40px rgba(245,158,11,.45)}
+  :root[data-style="v12"] .lab-card.active .lc-name,:root[data-style="v12"] .lab-card.active .lc-top{color:#2a1a02}
+  :root[data-style="v12"] .lab-card.active .lc-meta,:root[data-style="v12"] .lab-card.active .lc-today{color:#5b3a06}
+  :root[data-style="v12"] .lab-card.active .lc-pill{background:rgba(255,255,255,.55);color:#5b3a06}
+  :root[data-style="v12"] .v12-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  :root[data-style="v12"] .v12-stat{background:#ffffff;color:#221a10;border-radius:20px;padding:16px 18px;box-shadow:0 16px 36px rgba(0,0,0,.38);animation:cardIn .45s cubic-bezier(.2,.8,.25,1) backwards}
+  :root[data-style="v12"] .v12-stat:nth-child(2){animation-delay:.06s}
+  :root[data-style="v12"] .v12-stat:nth-child(3){animation-delay:.12s}
+  :root[data-style="v12"] .v12-stat:nth-child(4){animation-delay:.18s}
+  :root[data-style="v12"] .v12-stat b{display:block;font-size:30px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  :root[data-style="v12"] .v12-stat span{display:block;margin-top:3px;font-size:13px;font-weight:700;color:#6b5a41}
+  :root[data-style="v12"] .cal-day{background:#fdfaf3;border-color:rgba(120,80,30,.14);border-radius:14px}
+  :root[data-style="v12"] .cal-day.today{background:#fdf0dd;border-color:#d97706}
+  :root[data-style="v12"] .cal-day.selected{border-color:#f59e0b;box-shadow:inset 0 0 0 2px #f59e0b,0 10px 24px rgba(245,158,11,.35)}
+  :root[data-style="v12"] .chips button{border-radius:999px}
+  :root[data-style="v12"] .seg button{border-radius:999px}
+  :root[data-style="v12"] .auth-domain span{background:#3a2a12;color:#fbbf24}
+  :root[data-style="v12"] .auth-link{color:#fbbf24}
+  :root[data-style="v12"] .card .auth-link{color:#92400e}
+  :root[data-style="v12"] .toast{background:#faf3e7;color:#221a10}
+  /* sidebar só de ícones em pílula flutuante (computador) */
+  @media(min-width:861px){
+    :root[data-style="v12"] .sidebar{width:92px;left:16px;top:16px;bottom:16px;border-radius:30px;border:1px solid var(--line-strong);
+      background:rgba(29,25,21,.88);box-shadow:0 22px 48px rgba(0,0,0,.5);padding:18px 12px;align-items:center;overflow:visible}
+    :root[data-style="v12"] .content{margin-left:124px}
+    :root[data-style="v12"] .side-brand{justify-content:center;padding:0}
+    :root[data-style="v12"] .side-brand>div{display:none}
+    :root[data-style="v12"] .side-brand img{width:48px;height:48px;border-radius:16px}
+    :root[data-style="v12"] .side-nav{overflow:visible;width:100%;justify-items:center;gap:8px;margin-top:26px}
+    :root[data-style="v12"] .nav-btn{position:relative;width:52px;height:52px;min-height:52px;padding:0;justify-content:center;border-radius:18px;color:var(--muted)}
+    :root[data-style="v12"] .nav-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    :root[data-style="v12"] .nav-btn:hover{background:#2c251d;color:var(--ink)}
+    :root[data-style="v12"] .nav-btn.active{background:linear-gradient(140deg,#fcd34d,#f59e0b 60%,#ea860c);color:#2a1a02;box-shadow:0 12px 26px rgba(245,158,11,.42)}
+    :root[data-style="v12"] .nav-btn::after{content:attr(data-tip);position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%) translateX(-4px);
+      background:#faf3e7;color:#221a10;font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap;
+      opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 12px 28px rgba(0,0,0,.4);z-index:80}
+    :root[data-style="v12"] .nav-btn:hover::after,:root[data-style="v12"] .nav-btn:focus-visible::after{opacity:1;transform:translateY(-50%) translateX(0)}
+    :root[data-style="v12"] .side-foot{border-top:0;width:100%;justify-items:center;padding-top:6px}
+    :root[data-style="v12"] .user-card{width:52px;height:52px;padding:0;justify-content:center;border-radius:18px;background:#2c251d;border-color:var(--line)}
+    :root[data-style="v12"] .user-card .u-meta{display:none}
+    :root[data-style="v12"] .user-card .avatar{width:40px;height:40px}
+    :root[data-style="v12"] .side-foot-row{flex-direction:column;width:100%;gap:6px}
+    :root[data-style="v12"] .side-foot-row .btn,:root[data-style="v12"] .side-logout{font-size:11px;padding:5px 2px;min-height:34px;background:#2c251d;color:var(--ink-2);border-color:var(--line)}
+  }
+  /* celular: barra inferior em pílula flutuante + cartões largos */
+  @media(max-width:860px){
+    :root[data-style="v12"] .content{padding:18px 14px calc(118px + env(safe-area-inset-bottom))}
+    :root[data-style="v12"] .page-head h2{font-size:25px}
+    :root[data-style="v12"] .v12-stats{grid-template-columns:1fr 1fr;gap:10px}
+    :root[data-style="v12"] .v12-stat{padding:14px 16px;border-radius:18px}
+    :root[data-style="v12"] .v12-stat b{font-size:26px}
+    :root[data-style="v12"] .bottom-nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;border:1px solid var(--line-strong);
+      background:rgba(29,25,21,.94);box-shadow:0 20px 44px rgba(0,0,0,.55);padding:8px 8px}
+    :root[data-style="v12"] .bottom-nav button{color:var(--muted);border-radius:18px}
+    :root[data-style="v12"] .bottom-nav button.active{color:#fbbf24;background:#2c251d}
+    :root[data-style="v12"] .bottom-nav .book-ic{background:linear-gradient(140deg,#fcd34d,#f59e0b 60%,#ea860c);color:#2a1a02;border-color:#1d1915;box-shadow:0 10px 24px rgba(245,158,11,.45)}
+    :root[data-style="v12"] .toast{bottom:calc(112px + env(safe-area-inset-bottom))}
+  }
 </style>
 </head>
 <body>
@@ -403,6 +499,7 @@
     </header>
 
     <section class="view" id="view-calendar">
+      <div class="v12-stats" id="v12Stats" aria-label="Resumo de hoje"></div>
       <div class="lab-bar"><label for="labSelect">Laboratório</label><select id="labSelect" aria-label="Selecionar laboratório"></select></div>
       <div class="lab-carousel">
         <button class="lab-arrow" id="labPrev" type="button" aria-label="Laboratórios anteriores">‹</button>
@@ -578,7 +675,7 @@ applyTheme();
 function applyStyle() {
   var s = null;
   try { s = localStorage.getItem("agendalabs-style"); } catch (e) {}
-  if (s !== "carvao" && s !== "verde") s = "padrao";
+  if (s !== "carvao" && s !== "verde" && s !== "v12" && s !== "padrao") s = "v12";
   document.documentElement.setAttribute("data-style", s);
 }
 applyStyle();
@@ -981,7 +1078,7 @@ function initials(name) {
 }
 function renderNav() {
   document.getElementById("mainNav").innerHTML = navItems().map(function (i) {
-    return "<button type='button' class='nav-btn" + (state.view === i.id ? " active" : "") + "' data-view='" + i.id + "'" + (state.view === i.id ? " aria-current='page'" : "") + ">" + icon(i.id) + "<span>" + esc(VIEW_META[i.id].label) + "</span></button>";
+    return "<button type='button' class='nav-btn" + (state.view === i.id ? " active" : "") + "' data-view='" + i.id + "' data-tip='" + esc(VIEW_META[i.id].label) + "' aria-label='" + esc(VIEW_META[i.id].label) + "'" + (state.view === i.id ? " aria-current='page'" : "") + ">" + icon(i.id) + "<span>" + esc(VIEW_META[i.id].label) + "</span></button>";
   }).join("");
   document.querySelectorAll("#mainNav [data-view]").forEach(function (b) {
     b.addEventListener("click", function () { goView(b.getAttribute("data-view")); });
@@ -1035,6 +1132,7 @@ function openMoreSheet() {
 function renderAll() {
   refreshInstallLabels();
   renderNav();
+  renderV12Stats();
   renderChips();
   renderCalendar();
   renderDayPanel();
@@ -1042,6 +1140,38 @@ function renderAll() {
   if (isStaff()) renderManage();
   if (isAdmin() && state.view === "users") renderUsers();
   renderAccount();
+}
+
+/* ---------- resumo em cartões (estilo V12) ---------- */
+function renderV12Stats() {
+  var el = document.getElementById("v12Stats");
+  if (!el) return;
+  var today = todayKey();
+  var activeLabs = state.labs.filter(function (l) { return l.active !== false; });
+  var todayBk = state.bookings.filter(function (b) { return b.date === today; });
+  var busy = {};
+  todayBk.forEach(function (b) { busy[b.lab_id + "|" + b.shift] = 1; });
+  var free = 0;
+  activeLabs.forEach(function (l) {
+    SHIFTS.forEach(function (sh) {
+      var blocked = state.blocks.some(function (bl) {
+        return today >= bl.date_start && today <= bl.date_end && (!bl.shift || bl.shift === sh.id) && (!bl.lab_id || bl.lab_id === l.id);
+      });
+      if (!blocked && !busy[l.id + "|" + sh.id]) free++;
+    });
+  });
+  var weekEnd = dateKey(new Date(Date.now() + 6 * 86400000));
+  var weekBk = state.bookings.filter(function (b) { return b.date >= today && b.date <= weekEnd; }).length;
+  var mine = state.profile ? state.bookings.filter(function (b) { return b.user_id === state.profile.id && b.date >= today; }).length : 0;
+  var cards = [
+    [todayBk.length, "Agendamentos hoje"],
+    [free, "Turnos livres hoje"],
+    [weekBk, "Agendamentos na semana"],
+    [mine, "Meus próximos"]
+  ];
+  el.innerHTML = cards.map(function (c) {
+    return "<div class='v12-stat'><b>" + c[0] + "</b><span>" + esc(c[1]) + "</span></div>";
+  }).join("");
 }
 
 /* ---------- calendário ---------- */
@@ -1708,7 +1838,7 @@ function renderAccount() {
   var curStyle = document.documentElement.getAttribute("data-style") || "padrao";
   var sseg = document.getElementById("styleSeg");
   if (sseg) {
-    sseg.innerHTML = [["padrao", "Padrão âmbar"], ["carvao", "Carvão Limão"], ["verde", "Verde Profundo"]].map(function (o) {
+    sseg.innerHTML = [["v12", "V12"], ["padrao", "Padrão âmbar"], ["carvao", "Carvão Limão"], ["verde", "Verde Profundo"]].map(function (o) {
       return "<button type='button' data-style-opt='" + o[0] + "' class='" + (curStyle === o[0] ? "active" : "") + "'>" + esc(o[1]) + "</button>";
     }).join("");
     sseg.querySelectorAll("[data-style-opt]").forEach(function (b) {
