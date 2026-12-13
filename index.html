@@ -262,7 +262,7 @@
   }
   .btn,.nav-btn,.chips button,.seg button,.sheet-menu button,.user-card,.icon-btn,.lab-arrow,.bottom-nav button,.auth-tabs button,.shift-opt{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
   .btn:active,.nav-btn:active,.chips button:active,.seg button:active{transform:scale(.98)}
-  .lab-card{transition:transform .18s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease;transform-origin:50% 100%;position:relative}
+  .lab-card{transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;transform-origin:50% 100%;position:relative;will-change:transform}
   .lab-card:hover{box-shadow:0 16px 32px rgba(90,55,10,.24);z-index:2}
   .cal-day{transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
   .cal-day:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(90,55,10,.12)}
@@ -1136,14 +1136,24 @@ document.getElementById("labNext").addEventListener("click", function () { slide
     labHoverPause = false; pauseLabSlide(900);
     box.querySelectorAll(".lab-card").forEach(function (c) { c.style.transform = ""; });
   });
+  var dockCards = null, dockCenters = null, dockRaf = 0, dockX = 0;
+  box.addEventListener("mouseenter", function () {
+    dockCards = Array.prototype.slice.call(box.querySelectorAll(".lab-card"));
+    dockCenters = dockCards.map(function (c) { var r = c.getBoundingClientRect(); return r.left + r.width / 2; });
+  });
   box.addEventListener("mousemove", function (e) {
-    box.querySelectorAll(".lab-card").forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      var dist = Math.abs(e.clientX - (r.left + r.width / 2));
-      var t = Math.max(0, 1 - dist / 220);
-      var scale = 1 + 0.14 * t * t;
-      c.style.transform = "translateY(" + (-6 * t) + "px) scale(" + scale.toFixed(3) + ")";
-      c.style.zIndex = t > 0.55 ? "3" : "";
+    dockX = e.clientX;
+    if (dockRaf) return;
+    dockRaf = requestAnimationFrame(function () {
+      dockRaf = 0;
+      if (!dockCards) return;
+      for (var i = 0; i < dockCards.length; i++) {
+        var dist = Math.abs(dockX - dockCenters[i]);
+        var t = Math.max(0, 1 - dist / 220);
+        var scale = 1 + 0.14 * t * t;
+        dockCards[i].style.transform = "translateY(" + (-6 * t).toFixed(2) + "px) scale(" + scale.toFixed(3) + ")";
+        dockCards[i].style.zIndex = t > 0.55 ? "3" : "";
+      }
     });
   });
   box.addEventListener("pointerdown", function () { pauseLabSlide(2500); }, { passive: true });
