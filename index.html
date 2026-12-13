@@ -463,6 +463,108 @@
     :root[data-style="v12"] .bottom-nav .book-ic{background:linear-gradient(140deg,#fcd34d,#f59e0b 60%,#ea860c);color:#2a1a02;border-color:#1d1915;box-shadow:0 10px 24px rgba(245,158,11,.45)}
     :root[data-style="v12"] .toast{bottom:calc(112px + env(safe-area-inset-bottom))}
   }
+
+  /* ===== V12 reestruturado: layout Dashboard 1 (não é tema) ===== */
+  .v12-head,.v12-mid,.v12-labs-head,.v12-profile{display:none}
+  :root[data-style="v12"] .content-inner{max-width:1240px}
+  :root[data-style="v12"] body[data-view="calendar"] .page-head{display:none}
+  :root[data-style="v12"] .v12-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 18px;position:relative;z-index:40}
+  :root[data-style="v12"] .v12-greet{flex:1;min-width:210px}
+  :root[data-style="v12"] .v12-greet h2{font-size:30px;letter-spacing:-.02em;color:var(--ink)}
+  :root[data-style="v12"] .v12-greet p{margin:3px 0 0;color:var(--muted);font-size:14px;font-weight:600;text-transform:capitalize}
+  :root[data-style="v12"] .v12-search{position:relative;flex:0 1 320px;min-width:200px}
+  :root[data-style="v12"] .v12-search input{width:100%;border:1px solid var(--line-strong);background:#1d1915;color:var(--ink);border-radius:999px;padding:12px 18px 12px 44px;min-height:48px;font-weight:600}
+  :root[data-style="v12"] .v12-search input::placeholder{color:var(--muted)}
+  :root[data-style="v12"] .v12-search .v12-search-ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex;pointer-events:none}
+  :root[data-style="v12"] .v12-results{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#ffffff;color:#221a10;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,.5);padding:8px;display:none;max-height:320px;overflow-y:auto}
+  :root[data-style="v12"] .v12-results.open{display:grid;gap:2px}
+  :root[data-style="v12"] .v12-results button{border:0;background:transparent;text-align:left;border-radius:12px;padding:10px 12px;color:#221a10;font-weight:700;font-size:14px}
+  :root[data-style="v12"] .v12-results button:hover{background:#fdf0dd}
+  :root[data-style="v12"] .v12-results button span{display:block;font-size:12.5px;color:#6b5a41;font-weight:600}
+  :root[data-style="v12"] .v12-results .v12-none{padding:10px 12px;color:#6b5a41;font-weight:600;font-size:14px}
+  :root[data-style="v12"] .v12-bell{position:relative;width:48px;height:48px;border-radius:999px;border:1px solid var(--line-strong);background:#1d1915;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  :root[data-style="v12"] .v12-bell:hover{border-color:#f59e0b;color:#fbbf24}
+  :root[data-style="v12"] .v12-bell .v12-badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+  :root[data-style="v12"] .v12-book{min-height:48px;padding:12px 22px;font-size:15px}
+  /* cartões de estatística com ícone em círculo */
+  :root[data-style="v12"] .v12-stat{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;transition:transform .25s ease,box-shadow .25s ease}
+  :root[data-style="v12"] .v12-stat:hover{transform:translateY(-4px);box-shadow:0 24px 44px rgba(0,0,0,.45)}
+  :root[data-style="v12"] .v12-stat .v12-ic{width:52px;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+  :root[data-style="v12"] .v12-stat .v12-ic.c1{background:linear-gradient(140deg,#f59e0b,#d97706)}
+  :root[data-style="v12"] .v12-stat .v12-ic.c2{background:linear-gradient(140deg,#38bdf8,#0369a1)}
+  :root[data-style="v12"] .v12-stat .v12-ic.c3{background:linear-gradient(140deg,#818cf8,#4f46e5)}
+  :root[data-style="v12"] .v12-stat .v12-ic.c4{background:linear-gradient(140deg,#34d399,#047857)}
+  /* gráfico + próximo agendamento */
+  :root[data-style="v12"] .v12-mid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-bottom:20px}
+  :root[data-style="v12"] .v12-chart{background:#ffffff;color:#221a10;border-radius:24px;padding:20px 22px;box-shadow:0 20px 44px rgba(0,0,0,.42);animation:cardIn .45s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:.1s}
+  :root[data-style="v12"] .v12-chart-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  :root[data-style="v12"] .v12-chart-head h3{font-size:17px;flex:1}
+  :root[data-style="v12"] .v12-chart-head .v12-sub{width:100%;font-size:13px;color:#6b5a41;font-weight:600;margin-top:-6px}
+  :root[data-style="v12"] .v12-seg{display:flex;background:#f4ecdc;border-radius:999px;padding:4px;gap:2px}
+  :root[data-style="v12"] .v12-seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:800;font-size:13px;color:#6b5a41;min-height:36px}
+  :root[data-style="v12"] .v12-seg button.active{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#2a1a02;box-shadow:0 6px 16px rgba(245,158,11,.4)}
+  :root[data-style="v12"] .v12-bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:18px}
+  :root[data-style="v12"] .v12-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end;min-width:0}
+  :root[data-style="v12"] .v12-bar .v12-bar-v{font-size:12px;font-weight:800;color:#92400e;font-variant-numeric:tabular-nums}
+  :root[data-style="v12"] .v12-bar .v12-bar-fill{width:min(38px,80%);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#fbbf24,#f59e0b 60%,#d97706);min-height:5px;transition:height .6s cubic-bezier(.2,.8,.25,1)}
+  :root[data-style="v12"] .v12-bar.today .v12-bar-fill{background:linear-gradient(180deg,#f59e0b,#b45309)}
+  :root[data-style="v12"] .v12-bar .v12-bar-l{font-size:11.5px;font-weight:800;color:#6b5a41;text-transform:capitalize;white-space:nowrap}
+  :root[data-style="v12"] .v12-next{border-radius:24px;padding:20px 22px;color:#fff;background:linear-gradient(150deg,#b45309,#92400e 55%,#6b2d0c);box-shadow:0 20px 44px rgba(146,64,14,.45);animation:cardIn .45s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:.16s;display:flex;flex-direction:column;gap:6px;transition:transform .25s ease}
+  :root[data-style="v12"] .v12-next:hover{transform:translateY(-4px)}
+  :root[data-style="v12"] .v12-next .v12-next-tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fde68a}
+  :root[data-style="v12"] .v12-next h3{font-size:21px;line-height:1.25}
+  :root[data-style="v12"] .v12-next p{margin:0;font-size:14px;color:#fef3c7;font-weight:600}
+  :root[data-style="v12"] .v12-next .btn{margin-top:auto;align-self:flex-start;background:#ffffff;color:#92400e;border-color:#ffffff}
+  /* laboratórios estilo Diet Plan */
+  :root[data-style="v12"] .v12-labs-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+  :root[data-style="v12"] .v12-labs-head h3{font-size:19px;color:var(--ink)}
+  :root[data-style="v12"] .v12-labs-head span{font-size:13px;color:var(--muted);font-weight:600}
+  :root[data-style="v12"] .lab-bar{display:none}
+  :root[data-style="v12"] .lab-arrow{display:none}
+  :root[data-style="v12"] .lab-cards{padding:6px 2px 16px;margin:0;gap:12px;cursor:auto;scroll-snap-type:x proximity}
+  :root[data-style="v12"] .lab-cards .lab-card{flex:0 0 218px;scroll-snap-align:start}
+  :root[data-style="v12"] .lab-card{border-radius:22px;padding:18px;min-height:128px;gap:9px;transition:transform .25s ease,box-shadow .25s ease}
+  :root[data-style="v12"] .lab-card:hover{transform:translateY(-4px)}
+  :root[data-style="v12"] .lab-card .lc-top{flex-direction:column;align-items:flex-start;gap:10px}
+  :root[data-style="v12"] .lab-card .lc-top svg{width:42px;height:42px;padding:10px;border-radius:999px;background:#fdf0dd;color:#b45309}
+  :root[data-style="v12"] .lab-card .lc-name{font-size:15.5px}
+  :root[data-style="v12"] .lab-card.active{background:linear-gradient(150deg,#b45309,#92400e 58%,#7c2d12);border-color:#92400e;color:#ffffff;box-shadow:0 20px 42px rgba(146,64,14,.5)}
+  :root[data-style="v12"] .lab-card.active .lc-name{color:#ffffff}
+  :root[data-style="v12"] .lab-card.active .lc-top svg{background:rgba(255,255,255,.22);color:#ffffff}
+  :root[data-style="v12"] .lab-card.active .lc-meta,:root[data-style="v12"] .lab-card.active .lc-today{color:#fde68a}
+  :root[data-style="v12"] .lab-card.active .lc-pill{background:rgba(255,255,255,.25);color:#ffffff}
+  /* calendário grande + painel direito com perfil */
+  :root[data-style="v12"] .layout{grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:16px}
+  :root[data-style="v12"] .cal-card{padding:20px 22px;border-radius:24px}
+  :root[data-style="v12"] .cal-head h2{font-size:20px}
+  :root[data-style="v12"] .icon-btn{border-radius:999px;background:#f4ecdc;border-color:transparent;color:#92400e}
+  :root[data-style="v12"] .side-card{border-radius:24px;padding:20px;top:16px}
+  :root[data-style="v12"] .v12-profile{display:block;text-align:center;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+  :root[data-style="v12"] .v12-profile .avatar{width:64px;height:64px;font-size:22px;margin:0 auto 8px;background:linear-gradient(140deg,#f59e0b,#b45309);color:#fff}
+  :root[data-style="v12"] .v12-profile b{display:block;font-size:16px}
+  :root[data-style="v12"] .v12-profile .v12-role{font-size:13px;color:var(--muted);font-weight:700}
+  :root[data-style="v12"] .v12-profile .v12-mini{display:flex;justify-content:center;gap:18px;margin-top:12px}
+  :root[data-style="v12"] .v12-profile .v12-mini div b{font-size:18px;color:#92400e}
+  :root[data-style="v12"] .v12-profile .v12-mini div span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+  :root[data-style="v12"] .side-card .bk{border-radius:16px;background:#fdfaf3}
+  :root[data-style="v12"] .list-row{background:#ffffff;color:#221a10;--muted:#6b5a41;--line:rgba(120,80,30,.16);border-radius:18px;padding:14px 16px;box-shadow:0 14px 32px rgba(0,0,0,.35)}
+  :root[data-style="v12"] .config-card{border-radius:24px;padding:22px}
+  :root[data-style="v12"] .chips button{background:#1d1915;color:var(--ink-2);border-color:var(--line-strong);min-height:42px;padding:9px 18px}
+  :root[data-style="v12"] .chips button.active{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#2a1a02;border-color:#f59e0b}
+  @media(max-width:860px){
+    :root[data-style="v12"] .v12-head{gap:10px;margin-bottom:14px}
+    :root[data-style="v12"] .v12-greet{flex:1 1 100%}
+    :root[data-style="v12"] .v12-greet h2{font-size:26px}
+    :root[data-style="v12"] .v12-search{flex:1 1 auto;min-width:0}
+    :root[data-style="v12"] .v12-book{flex:1 1 100%;justify-content:center}
+    :root[data-style="v12"] .v12-mid{grid-template-columns:1fr}
+    :root[data-style="v12"] .v12-bars{height:128px;gap:5px}
+    :root[data-style="v12"] .lab-cards .lab-card{flex-basis:72%}
+    :root[data-style="v12"] .layout{grid-template-columns:1fr}
+    :root[data-style="v12"] .cal-card{padding:16px 12px}
+    :root[data-style="v12"] .v12-stat{padding:14px;gap:10px}
+    :root[data-style="v12"] .v12-stat .v12-ic{width:44px;height:44px}
+  }
 </style>
 </head>
 <body>
@@ -499,7 +601,10 @@
     </header>
 
     <section class="view" id="view-calendar">
+      <div class="v12-head" id="v12Head"></div>
       <div class="v12-stats" id="v12Stats" aria-label="Resumo de hoje"></div>
+      <div class="v12-mid" id="v12Mid"></div>
+      <div class="v12-labs-head" id="v12LabsHead"><h3>Laboratórios</h3><span>Toque num cartão para filtrar o calendário</span></div>
       <div class="lab-bar"><label for="labSelect">Laboratório</label><select id="labSelect" aria-label="Selecionar laboratório"></select></div>
       <div class="lab-carousel">
         <button class="lab-arrow" id="labPrev" type="button" aria-label="Laboratórios anteriores">‹</button>
@@ -612,10 +717,12 @@ var state = {
   labs: [], bookings: [], blocks: [],
   view: "calendar", manageTab: "labs",
   labFilter: "all", month: null, selectedDay: null,
-  gateTab: "login", gateMsg: "", gateMsgOk: false
+  gateTab: "login", gateMsg: "", gateMsgOk: false,
+  pendingCount: 0, v12Range: "semana"
 };
 function isStaff() { return state.profile && (state.profile.role === "supervisor" || state.profile.role === "admin"); }
 function isAdmin() { return state.profile && state.profile.role === "admin"; }
+function isV12() { return document.documentElement.getAttribute("data-style") === "v12"; }
 
 /* ---------- utilidades ---------- */
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -1010,6 +1117,12 @@ function loadData() {
     state.labs = (res[0].data || []);
     state.bookings = (res[1].data || []);
     state.blocks = (res[2].data || []);
+    if (isAdmin()) {
+      supa.from("profiles").select("id", { count: "exact", head: true }).eq("status", "pending").then(function (r) {
+        state.pendingCount = r.count || 0;
+        renderV12Head();
+      });
+    }
     if (state.labFilter !== "all" && !state.labs.some(function (l) { return l.id === state.labFilter && l.active; })) state.labFilter = "all";
     renderAll();
   });
@@ -1029,7 +1142,11 @@ var ICONS = {
   more: "<circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/>",
   theme: "<path d='M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z'/>",
   install: "<path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><path d='m7 10 5 5 5-5'/><path d='M12 15V3'/>",
-  logout: "<path d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/><path d='m16 17 5-5-5-5'/><path d='M21 12H9'/>"
+  logout: "<path d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/><path d='m16 17 5-5-5-5'/><path d='M21 12H9'/>",
+  bell: "<path d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/><path d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/>",
+  search: "<circle cx='11' cy='11' r='7'/><path d='m21 21-4.3-4.3'/>",
+  clock: "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",
+  chart: "<path d='M3 3v18h18'/><path d='M8 17v-6M13 17V7M18 17v-9'/>"
 };
 function icon(name, size) {
   return "<svg width='" + (size || 20) + "' height='" + (size || 20) + "' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>" + (ICONS[name] || "") + "</svg>";
@@ -1086,6 +1203,7 @@ function renderNav() {
   ["calendar", "mine", "manage", "users", "config"].forEach(function (v) {
     document.getElementById("view-" + v).classList.toggle("active", state.view === v);
   });
+  document.body.setAttribute("data-view", state.view);
   var meta = VIEW_META[state.view] || VIEW_META.calendar;
   document.getElementById("pageTitle").textContent = meta.title;
   if (meta.sub) document.getElementById("pageSub").textContent = meta.sub;
@@ -1132,7 +1250,9 @@ function openMoreSheet() {
 function renderAll() {
   refreshInstallLabels();
   renderNav();
+  renderV12Head();
   renderV12Stats();
+  renderV12Mid();
   renderChips();
   renderCalendar();
   renderDayPanel();
@@ -1142,17 +1262,93 @@ function renderAll() {
   renderAccount();
 }
 
-/* ---------- resumo em cartões (estilo V12) ---------- */
+/* ---------- estrutura V12: cabeçalho, cartões, gráfico (Dashboard 1) ---------- */
+function v12Greeting() {
+  var h = new Date().getHours();
+  var g = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  var name = state.profile ? String(state.profile.display_name || state.profile.email || "").split(/\s+/)[0] : "";
+  return g + (name ? ", " + name : "");
+}
+function renderV12Head() {
+  var el = document.getElementById("v12Head");
+  if (!el || !state.profile) return;
+  var today = new Date();
+  var dateTxt = DIAS[today.getDay()] + ", " + today.getDate() + " de " + MESES[today.getMonth()];
+  var bell = isAdmin()
+    ? "<button type='button' class='v12-bell' id='v12Bell' aria-label='Contas aguardando aprovação: " + state.pendingCount + "'>" + icon("bell", 21) +
+      (state.pendingCount ? "<span class='v12-badge'>" + state.pendingCount + "</span>" : "") + "</button>"
+    : "";
+  el.innerHTML =
+    "<div class='v12-greet'><h2>" + esc(v12Greeting()) + "</h2><p>" + esc(dateTxt) + " · Agenda de Laboratórios</p></div>" +
+    "<div class='v12-search'><span class='v12-search-ic'>" + icon("search", 18) + "</span>" +
+    "<input type='search' id='v12Search' placeholder='Buscar laboratório, turma ou professor' aria-label='Buscar laboratório, turma ou professor' autocomplete='off'>" +
+    "<div class='v12-results' id='v12Results' role='listbox'></div></div>" +
+    bell +
+    "<button type='button' class='btn primary v12-book' id='v12Book'>+ Agendar laboratório</button>";
+  document.getElementById("v12Book").addEventListener("click", function () { openBookingForm(state.selectedDay || todayKey()); });
+  var bellEl = document.getElementById("v12Bell");
+  if (bellEl) bellEl.addEventListener("click", function () { goView("users"); });
+  var input = document.getElementById("v12Search");
+  var results = document.getElementById("v12Results");
+  function norm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  input.addEventListener("input", function () {
+    var q = norm(input.value.trim());
+    if (q.length < 2) { results.className = "v12-results"; results.innerHTML = ""; return; }
+    var html = "";
+    activeLabs().filter(function (l) { return norm(l.name).indexOf(q) >= 0; }).slice(0, 4).forEach(function (l) {
+      html += "<button type='button' data-v12-lab='" + l.id + "'>" + esc(l.name) + "<span>Laboratório · filtrar calendário</span></button>";
+    });
+    state.bookings.filter(function (b) {
+      return b.date >= todayKey() && (norm(b.class_name).indexOf(q) >= 0 || norm(b.teacher_name).indexOf(q) >= 0 || norm(b.uc_name).indexOf(q) >= 0);
+    }).slice(0, 5).forEach(function (b) {
+      html += "<button type='button' data-v12-day='" + b.date + "' data-v12-blab='" + b.lab_id + "'>" + esc(labName(b.lab_id)) + " · Turma " + esc(b.class_name) +
+        "<span>" + esc(dateLabelShort(b.date)) + " · " + esc(shiftOf(b.shift).label) + " · Prof. " + esc(b.teacher_name) + "</span></button>";
+    });
+    results.innerHTML = html || "<div class='v12-none'>Nada encontrado para essa busca.</div>";
+    results.className = "v12-results open";
+    results.querySelectorAll("[data-v12-lab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.labFilter = b.getAttribute("data-v12-lab");
+        results.className = "v12-results"; input.value = "";
+        renderChips(); renderCalendar(); renderDayPanel(); renderV12Mid();
+      });
+    });
+    results.querySelectorAll("[data-v12-day]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.selectedDay = b.getAttribute("data-v12-day");
+        state.month = state.selectedDay.slice(0, 7);
+        state.labFilter = b.getAttribute("data-v12-blab");
+        results.className = "v12-results"; input.value = "";
+        renderChips(); renderCalendar(); renderDayPanel(); renderV12Mid();
+        document.getElementById("dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  });
+  input.addEventListener("blur", function () { setTimeout(function () { results.className = "v12-results"; }, 180); });
+}
+function animateCount(el, target) {
+  if (!el) return;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !target) { el.textContent = target; return; }
+  var start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    var p = Math.min(1, (ts - start) / 650);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
 function renderV12Stats() {
   var el = document.getElementById("v12Stats");
   if (!el) return;
   var today = todayKey();
-  var activeLabs = state.labs.filter(function (l) { return l.active !== false; });
+  var labs = activeLabs();
   var todayBk = state.bookings.filter(function (b) { return b.date === today; });
   var busy = {};
   todayBk.forEach(function (b) { busy[b.lab_id + "|" + b.shift] = 1; });
   var free = 0;
-  activeLabs.forEach(function (l) {
+  labs.forEach(function (l) {
     SHIFTS.forEach(function (sh) {
       var blocked = state.blocks.some(function (bl) {
         return today >= bl.date_start && today <= bl.date_end && (!bl.shift || bl.shift === sh.id) && (!bl.lab_id || bl.lab_id === l.id);
@@ -1164,14 +1360,81 @@ function renderV12Stats() {
   var weekBk = state.bookings.filter(function (b) { return b.date >= today && b.date <= weekEnd; }).length;
   var mine = state.profile ? state.bookings.filter(function (b) { return b.user_id === state.profile.id && b.date >= today; }).length : 0;
   var cards = [
-    [todayBk.length, "Agendamentos hoje"],
-    [free, "Turnos livres hoje"],
-    [weekBk, "Agendamentos na semana"],
-    [mine, "Meus próximos"]
+    [todayBk.length, "Agendamentos hoje", "calendar", "c1"],
+    [free, "Turnos livres hoje", "clock", "c2"],
+    [weekBk, "Agendamentos na semana", "chart", "c3"],
+    [mine, "Meus próximos", "mine", "c4"]
   ];
-  el.innerHTML = cards.map(function (c) {
-    return "<div class='v12-stat'><b>" + c[0] + "</b><span>" + esc(c[1]) + "</span></div>";
+  el.innerHTML = cards.map(function (c, i) {
+    return "<div class='v12-stat'><span class='v12-ic " + c[3] + "'>" + icon(c[2], 24) + "</span><div><b data-count='" + c[0] + "'>0</b><span>" + esc(c[1]) + "</span></div></div>";
   }).join("");
+  el.querySelectorAll("[data-count]").forEach(function (b) { animateCount(b, +b.getAttribute("data-count")); });
+}
+function renderV12Mid() {
+  var el = document.getElementById("v12Mid");
+  if (!el || !state.profile) return;
+  var today = todayKey();
+  var bars = [], max = 1;
+  if (state.v12Range === "mes") {
+    var parts = state.month.split("-");
+    var daysInMonth = new Date(+parts[0], +parts[1], 0).getDate();
+    for (var w = 0; w < 5; w++) {
+      var from = w * 7 + 1, to = Math.min(daysInMonth, from + 6);
+      if (from > daysInMonth) break;
+      var n = state.bookings.filter(function (b) {
+        var d = +b.date.slice(8, 10);
+        return b.date.slice(0, 7) === state.month && d >= from && d <= to && (state.labFilter === "all" || b.lab_id === state.labFilter);
+      }).length;
+      bars.push({ label: from + "–" + to, value: n, today: false });
+      if (n > max) max = n;
+    }
+  } else {
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(Date.now() + i * 86400000);
+      var k = dateKey(d);
+      var n2 = state.bookings.filter(function (b) { return b.date === k && (state.labFilter === "all" || b.lab_id === state.labFilter); }).length;
+      bars.push({ label: i === 0 ? "Hoje" : DIAS[d.getDay()].slice(0, 3), value: n2, today: i === 0 });
+      if (n2 > max) max = n2;
+    }
+  }
+  var barsHtml = bars.map(function (b) {
+    var h = Math.max(5, Math.round(b.value / max * 92));
+    return "<div class='v12-bar" + (b.today ? " today" : "") + "'><span class='v12-bar-v'>" + b.value + "</span>" +
+      "<div class='v12-bar-fill' style='height:" + h + "px'></div><span class='v12-bar-l'>" + esc(b.label) + "</span></div>";
+  }).join("");
+  var shiftOrder = { manha: 0, tarde: 1, noite: 2 };
+  var next = state.bookings.filter(function (b) { return b.date >= today; })
+    .sort(function (a, b) { return a.date === b.date ? shiftOrder[a.shift] - shiftOrder[b.shift] : (a.date < b.date ? -1 : 1); })[0];
+  var nextHtml = next
+    ? "<span class='v12-next-tag'>Próximo agendamento</span><h3>" + esc(labName(next.lab_id)) + "</h3>" +
+      "<p>" + esc(dateLabel(next.date)) + " · " + esc(shiftOf(next.shift).label) + "</p>" +
+      "<p>Turma " + esc(next.class_name) + " · Prof. " + esc(next.teacher_name) + "</p>" +
+      "<button type='button' class='btn small' id='v12NextGo'>Ver no calendário</button>"
+    : "<span class='v12-next-tag'>Próximo agendamento</span><h3>Nenhum agendamento futuro</h3>" +
+      "<p>Os laboratórios estão livres para novas aulas práticas.</p>" +
+      "<button type='button' class='btn small' id='v12NextGo'>Agendar agora</button>";
+  el.innerHTML =
+    "<div class='v12-chart'><div class='v12-chart-head'><h3>Ocupação dos laboratórios</h3>" +
+    "<div class='v12-seg' role='group' aria-label='Período do gráfico'>" +
+    "<button type='button' data-v12-range='semana' class='" + (state.v12Range === "semana" ? "active" : "") + "'>Semana</button>" +
+    "<button type='button' data-v12-range='mes' class='" + (state.v12Range === "mes" ? "active" : "") + "'>Mês</button></div>" +
+    "<span class='v12-sub'>" + (state.v12Range === "mes" ? "Agendamentos por semana de " + esc(MESES[+state.month.split("-")[1] - 1]) : "Agendamentos nos próximos 7 dias") +
+    (state.labFilter === "all" ? " · todos os laboratórios" : " · " + esc(labName(state.labFilter))) + "</span></div>" +
+    "<div class='v12-bars'>" + barsHtml + "</div></div>" +
+    "<div class='v12-next'>" + nextHtml + "</div>";
+  el.querySelectorAll("[data-v12-range]").forEach(function (b) {
+    b.addEventListener("click", function () { state.v12Range = b.getAttribute("data-v12-range"); renderV12Mid(); });
+  });
+  var go = document.getElementById("v12NextGo");
+  if (go) go.addEventListener("click", function () {
+    if (next) {
+      state.selectedDay = next.date; state.month = next.date.slice(0, 7); state.labFilter = next.lab_id;
+      renderChips(); renderCalendar(); renderDayPanel(); renderV12Mid();
+      document.getElementById("dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else {
+      openBookingForm(state.selectedDay || todayKey());
+    }
+  });
 }
 
 /* ---------- calendário ---------- */
@@ -1208,7 +1471,7 @@ function renderChips() {
   var keepScroll = box.scrollLeft || 0;
   box.innerHTML = html;
   labLoopWidth = 0;
-  if (box.scrollWidth > box.clientWidth + 4) {
+  if (!isV12() && box.scrollWidth > box.clientWidth + 4) {
     /* duplica os cards: o loop volta ao início sem salto visível */
     box.innerHTML = html + html;
     var cards = box.querySelectorAll(".lab-card");
@@ -1223,7 +1486,7 @@ function renderChips() {
     b.addEventListener("click", function () {
       state.labFilter = b.getAttribute("data-lab");
       pauseLabSlide(2500);
-      renderChips(); renderCalendar(); renderDayPanel();
+      renderChips(); renderCalendar(); renderDayPanel(); renderV12Mid();
     });
   });
   var sel = document.getElementById("labSelect");
@@ -1235,7 +1498,7 @@ function renderChips() {
 document.getElementById("labSelect").addEventListener("change", function () {
   state.labFilter = this.value;
   pauseLabSlide(2500);
-  renderChips(); renderCalendar(); renderDayPanel();
+  renderChips(); renderCalendar(); renderDayPanel(); renderV12Mid();
   var box = document.getElementById("labChips");
   var active = box.querySelector(".lab-card.active");
   if (active) box.scrollTo({ left: Math.max(0, active.offsetLeft - 8), behavior: "smooth" });
@@ -1272,6 +1535,7 @@ document.getElementById("labNext").addEventListener("click", function () { slide
     dockCenters = dockCards.map(function (c) { var r = c.getBoundingClientRect(); return r.left + r.width / 2; });
   });
   box.addEventListener("mousemove", function (e) {
+    if (isV12()) return;
     dockX = e.clientX;
     if (dockRaf) return;
     dockRaf = requestAnimationFrame(function () {
@@ -1323,7 +1587,7 @@ document.getElementById("labNext").addEventListener("click", function () { slide
   var labRemeasureAt = 0;
   function tick() {
     requestAnimationFrame(tick);
-    if (document.hidden || state.view !== "calendar") { labPos = null; return; }
+    if (document.hidden || state.view !== "calendar" || isV12()) { labPos = null; return; }
     if (!document.getElementById("app").classList.contains("open")) return;
     if (!labLoopWidth) {
       /* se a medição inicial falhou (tela ainda oculta), mede de novo */
@@ -1402,7 +1666,7 @@ function shiftMonth(delta) {
   var p = state.month.split("-");
   var d = new Date(+p[0], +p[1] - 1 + delta, 1);
   state.month = d.getFullYear() + "-" + pad(d.getMonth() + 1);
-  renderChips(); renderCalendar();
+  renderChips(); renderCalendar(); renderV12Mid();
 }
 
 /* ---------- painel do dia ---------- */
@@ -1438,7 +1702,12 @@ function wireBookingDeletes(root) {
 function renderDayPanel() {
   var k = state.selectedDay || todayKey();
   var dayCount = SHIFTS.reduce(function (n, s) { return n + bookingsOn(k, s.id).length; }, 0);
-  var html = "<h2>" + esc(dateLabel(k)) + "</h2>" +
+  var p = state.profile;
+  var mineNext = p ? state.bookings.filter(function (b) { return b.user_id === p.id && b.date >= todayKey(); }).length : 0;
+  var html = (p ? "<div class='v12-profile'><span class='avatar' aria-hidden='true'>" + esc(initials(p.display_name || p.email)) + "</span>" +
+    "<b>" + esc(p.display_name || p.email) + "</b><span class='v12-role'>" + esc(ROLE_LABEL[p.role] || "Professor") + " · Energia e Automação</span>" +
+    "<div class='v12-mini'><div><b>" + dayCount + "</b><span>no dia</span></div><div><b>" + mineNext + "</b><span>meus próximos</span></div><div><b>" + activeLabs().length + "</b><span>laboratórios</span></div></div></div>" : "") +
+    "<h2>" + esc(dateLabel(k)) + "</h2>" +
     "<div class='sub'>" + (state.labFilter === "all" ? "Todos os laboratórios" : esc(labName(state.labFilter))) +
     (dayCount ? " · <b>" + dayCount + (dayCount === 1 ? " agendamento" : " agendamentos") + "</b>" : "") +
     " · toque em outro dia do calendário para ver</div>";
@@ -1844,7 +2113,7 @@ function renderAccount() {
     sseg.querySelectorAll("[data-style-opt]").forEach(function (b) {
       b.addEventListener("click", function () {
         try { localStorage.setItem("agendalabs-style", b.getAttribute("data-style-opt")); } catch (e) {}
-        applyStyle(); renderAccount();
+        applyStyle(); renderAll();
         toast("Estilo visual: " + b.textContent + ".");
       });
     });
