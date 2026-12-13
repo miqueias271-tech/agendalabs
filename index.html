@@ -16,8 +16,8 @@
     --muted:#7d6c56; --line:rgba(176,116,38,.24); --line-strong:rgba(160,98,26,.42);
     --glass-border:rgba(255,255,255,.65); --blur:16px;
     --accent:#b45309; --accent-dark:#92400e; --accent-soft:#fdf0dd; --accent-text:#ffffff;
-    --manha:#f59e0b; --tarde:#0284c7; --noite:#6366f1; --block:#dc2626; --block-soft:#fdecec;
-    --free:#e9e2d4; --free-ink:#a08d72; --red:#dc2626; --green:#15803d;
+    --manha:#f59e0b; --tarde:#0369a1; --noite:#4f46e5; --block:#dc2626; --block-soft:#fdecec;
+    --free:#e9e2d4; --free-ink:#6f5f45; --red:#dc2626; --green:#15803d;
     --shadow:0 10px 30px rgba(90,55,10,.12); --radius:16px;
   }
   :root[data-theme="dark"]{
@@ -25,7 +25,7 @@
     --muted:#b39d7c; --line:rgba(245,190,110,.20); --line-strong:rgba(245,190,110,.38);
     --glass-border:rgba(255,214,150,.30);
     --accent:#f59e0b; --accent-dark:#d97706; --accent-soft:#3a2a12; --accent-text:#241a05;
-    --free:#332a20; --free-ink:#8d7a5e; --block-soft:#3d1a1a;
+    --free:#332a20; --free-ink:#b8a888; --block-soft:#3d1a1a;
     --shadow:0 10px 30px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
@@ -184,7 +184,7 @@
   .cal-day .dnum{font-weight:800;font-size:14px}
   .pills{display:flex;gap:3px;margin-top:7px}
   .pill{flex:1;text-align:center;font-size:10px;font-weight:800;border-radius:6px;padding:3px 0;background:var(--free);color:var(--free-ink)}
-  .pill.manha{background:var(--manha);color:#fff}
+  .pill.manha{background:var(--manha);color:#3a2403}
   .pill.tarde{background:var(--tarde);color:#fff}
   .pill.noite{background:var(--noite);color:#fff}
   .pill.blocked{background:var(--block);color:#fff}
@@ -357,6 +357,18 @@
     .auth-wrap h1{font-size:25px}
     .list-row{flex-wrap:wrap}
   }
+
+  /* ===== polimento Impeccable (auditoria visual 13/12/2026) ===== */
+  ::selection{background:var(--accent);color:var(--accent-text)}
+  input,textarea{caret-color:var(--accent)}
+  ::placeholder{color:var(--muted);opacity:1}
+  h1,h2,h3{text-wrap:balance}
+  .dnum,.pill,.lc-pill,.cal-head b{font-variant-numeric:tabular-nums}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  .btn.small{min-height:40px}
+  .seg button{min-height:42px}
+  .auth-link{min-height:40px}
+  .btn:disabled{opacity:.55}
 </style>
 </head>
 <body>
