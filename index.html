@@ -253,7 +253,7 @@
     .page-head h2{font-size:21px}
     .layout{grid-template-columns:1fr}
     .side-card{position:static}
-    .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--glass-border);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 -6px 24px rgba(90,55,10,.14);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+    .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--glass-border);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 -6px 24px rgba(90,55,10,.14);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
     .bottom-nav button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;font-weight:800;padding:6px 2px;border-radius:12px;min-height:56px}
     .bottom-nav button.active{color:var(--accent-dark)}
     :root[data-theme="dark"] .bottom-nav button.active{color:var(--accent)}
@@ -565,6 +565,118 @@
     :root[data-style="v12"] .v12-stat{padding:14px;gap:10px}
     :root[data-style="v12"] .v12-stat .v12-ic{width:44px;height:44px}
   }
+
+  /* ===== tela Disponibilidade (todos os estilos e papéis) ===== */
+  .avail-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .avail-controls .spacer{flex:1}
+  .avail-date{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:8px 11px;min-height:42px;font-weight:700}
+  .avail-summary{font-size:16px;font-weight:800;margin:0 0 12px}
+  .avail-summary span{color:var(--muted);font-weight:700;font-size:13.5px}
+  .avail-card{padding:16px}
+  .avail-head,.avail-lab{display:grid;grid-template-columns:minmax(170px,1.25fr) repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+  .avail-head{margin-bottom:8px}
+  .avail-head div{font-size:12px;font-weight:800;color:var(--muted);text-align:center;padding:2px 0}
+  .avail-lab{margin-bottom:8px}
+  .avail-lab:last-child{margin-bottom:0}
+  .avail-labname{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px;line-height:1.3;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+  .avail-labname svg{flex:none;color:var(--accent-dark)}
+  :root[data-theme="dark"] .avail-labname svg{color:var(--accent)}
+  .avail-cell{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;color:var(--ink);background:var(--surface);min-height:64px;display:grid;gap:2px;align-content:center;width:100%}
+  .avail-cell .av-shift{font-size:11px;font-weight:800;color:var(--muted)}
+  .avail-cell .av-state{font-weight:800;font-size:14.5px}
+  .avail-cell .av-meta{font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+  .avail-cell.free{background:#e7f6ec;border-color:#7fb996;color:#14532d}
+  .avail-cell.free .av-shift{color:#2f6b45}
+  .avail-cell.free .av-meta{color:#2f6b45;font-weight:700}
+  button.avail-cell.free{cursor:pointer}
+  button.avail-cell.free:hover{border-color:#15803d;box-shadow:0 8px 20px rgba(21,128,61,.25)}
+  :root[data-theme="dark"] .avail-cell.free{background:#123524;border-color:#2f7a4d;color:#bbf7d0}
+  :root[data-theme="dark"] .avail-cell.free .av-shift,:root[data-theme="dark"] .avail-cell.free .av-meta{color:#86c79b}
+  .avail-cell.busy{background:var(--accent-soft);border-color:var(--accent)}
+  .avail-cell.blocked{background:var(--block-soft);border-color:var(--block)}
+  .avail-cell.blocked .av-state{color:var(--block)}
+  .avail-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .avail-legend .dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .avail-note{color:var(--muted);font-size:13px;font-weight:600;margin-top:10px}
+  .avail-week-wrap{overflow-x:auto;max-width:100%;padding-bottom:4px}
+  .avail-week{display:grid;grid-template-columns:minmax(150px,1.25fr) repeat(7,minmax(72px,1fr));gap:6px;min-width:680px;align-items:stretch}
+  .avail-week .aw-corner{font-size:12px;font-weight:800;color:var(--muted);display:flex;align-items:center;padding:4px 6px}
+  .avail-week .aw-day{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:7px 4px;font-weight:800;font-size:13px;text-align:center;min-height:44px}
+  .avail-week .aw-day span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:capitalize}
+  .avail-week .aw-day.today{border-color:var(--accent);background:var(--accent-soft)}
+  .avail-week .aw-day.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+  .avail-week .aw-lab{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;line-height:1.3;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  .avail-week .aw-cell{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 6px;display:flex;gap:4px;align-items:center;justify-content:center;width:100%}
+  .avail-week .aw-cell:hover{border-color:var(--accent)}
+  .avail-week .aw-cell.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+  .aw-pill{flex:1;max-width:30px;text-align:center;font-size:10.5px;font-weight:800;border-radius:6px;padding:3px 0;color:#ffffff}
+  .aw-pill.free{background:#15803d}
+  .aw-pill.busy{background:#b45309}
+  .aw-pill.blocked{background:#dc2626}
+  @media(max-width:640px){
+    .avail-card{padding:12px}
+    .avail-head{display:none}
+    .avail-lab{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+    .avail-labname{grid-column:1/-1;padding:9px 11px;font-size:14px}
+    .avail-cell{padding:9px 8px;min-height:66px}
+    .avail-cell .av-state{font-size:13.5px}
+    .avail-cell .av-meta{font-size:11.5px}
+    .avail-controls{gap:8px}
+    .avail-date{flex:1;min-width:140px}
+  }
+  :root[data-style="v12"] .avail-date{border-radius:999px;background:#1d1915;border-color:var(--line-strong);padding:10px 16px;min-height:44px}
+  :root[data-style="v12"] .avail-card{border-radius:24px;padding:20px}
+  :root[data-style="v12"] .avail-cell,:root[data-style="v12"] .avail-labname{border-radius:16px}
+  :root[data-style="v12"] .avail-summary{color:var(--ink)}
+  :root[data-style="v12"] .avail-summary span{color:var(--muted)}
+  :root[data-style="v12"] .avail-note{color:var(--muted)}
+  :root[data-style="v12"] .avail-legend{color:var(--muted)}
+  @media(max-width:640px){:root[data-style="v12"] .avail-card{padding:14px 12px}}
+
+  /* ===== V12 claro (Dashboard 2): mesmo layout, fundo claro quente ===== */
+  :root[data-style="v12"][data-theme="light"]{
+    --bg:#faf3e7; --surface:#ffffff; --surface-2:#f7efe0; --ink:#221a10; --ink-2:#4a3d2c;
+    --muted:#6b5a41; --line:rgba(120,80,30,.16); --line-strong:rgba(120,80,30,.34);
+    --glass-border:rgba(120,80,30,.14);
+    --accent:#b45309; --accent-dark:#92400e; --accent-soft:#fdf0dd; --accent-text:#ffffff;
+    --free:#eee4d0; --free-ink:#6f5a3c; --block-soft:#fdecec;
+    --shadow:0 18px 42px rgba(120,72,10,.16);
+  }
+  :root[data-style="v12"][data-theme="light"] body::before{background:
+      radial-gradient(720px 480px at 12% -10%, rgba(245,158,11,.34), transparent 65%),
+      radial-gradient(760px 540px at 100% 0%, rgba(234,88,12,.22), transparent 65%),
+      linear-gradient(165deg,#fdf8ee 0%,#faf3e7 55%,#f5e9d2 100%)}
+  :root[data-style="v12"][data-theme="light"] .card,
+  :root[data-style="v12"][data-theme="light"] .modal,
+  :root[data-style="v12"][data-theme="light"] .v12-stat,
+  :root[data-style="v12"][data-theme="light"] .v12-chart,
+  :root[data-style="v12"][data-theme="light"] .lab-card,
+  :root[data-style="v12"][data-theme="light"] .list-row{box-shadow:0 18px 40px rgba(120,72,10,.16)}
+  :root[data-style="v12"][data-theme="light"] .lab-bar select,
+  :root[data-style="v12"][data-theme="light"] .lab-arrow,
+  :root[data-style="v12"][data-theme="light"] .v12-search input,
+  :root[data-style="v12"][data-theme="light"] .v12-bell,
+  :root[data-style="v12"][data-theme="light"] .avail-date{background:#ffffff;color:var(--ink)}
+  :root[data-style="v12"][data-theme="light"] .v12-bell:hover{color:#92400e}
+  :root[data-style="v12"][data-theme="light"] .v12-results{box-shadow:0 24px 48px rgba(120,72,10,.28)}
+  :root[data-style="v12"][data-theme="light"] .chips button{background:#ffffff;color:var(--ink-2)}
+  :root[data-style="v12"][data-theme="light"] .chips button.active{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#2a1a02;border-color:#f59e0b}
+  :root[data-style="v12"][data-theme="light"] .auth-domain span{background:var(--accent-soft);color:var(--accent-dark)}
+  :root[data-style="v12"][data-theme="light"] .auth-link{color:var(--accent-dark)}
+  :root[data-style="v12"][data-theme="light"] .toast{background:#221a10;color:#faf3e7}
+  @media(min-width:861px){
+    :root[data-style="v12"][data-theme="light"] .sidebar{background:rgba(255,255,255,.94);box-shadow:0 22px 48px rgba(120,72,10,.20)}
+    :root[data-style="v12"][data-theme="light"] .nav-btn:hover{background:#fdf0dd;color:var(--ink)}
+    :root[data-style="v12"][data-theme="light"] .nav-btn::after{background:#221a10;color:#faf3e7;box-shadow:0 12px 28px rgba(120,72,10,.30)}
+    :root[data-style="v12"][data-theme="light"] .user-card{background:#f7efe0}
+    :root[data-style="v12"][data-theme="light"] .side-foot-row .btn,
+    :root[data-style="v12"][data-theme="light"] .side-logout{background:#f7efe0;color:var(--ink-2)}
+  }
+  @media(max-width:860px){
+    :root[data-style="v12"][data-theme="light"] .bottom-nav{background:rgba(255,255,255,.97);box-shadow:0 20px 44px rgba(120,72,10,.26)}
+    :root[data-style="v12"][data-theme="light"] .bottom-nav button.active{color:#92400e;background:#fdf0dd}
+    :root[data-style="v12"][data-theme="light"] .bottom-nav .book-ic{border-color:#ffffff}
+  }
 </style>
 </head>
 <body>
@@ -632,6 +744,10 @@
         </div>
         <aside class="card side-card" id="dayPanel" aria-live="polite"></aside>
       </div>
+    </section>
+
+    <section class="view" id="view-availability">
+      <div id="availBody"></div>
     </section>
 
     <section class="view" id="view-mine">
@@ -718,7 +834,7 @@ var state = {
   view: "calendar", manageTab: "labs",
   labFilter: "all", month: null, selectedDay: null,
   gateTab: "login", gateMsg: "", gateMsgOk: false,
-  pendingCount: 0, v12Range: "semana"
+  pendingCount: 0, v12Range: "semana", availDay: null, availMode: "dia"
 };
 function isStaff() { return state.profile && (state.profile.role === "supervisor" || state.profile.role === "admin"); }
 function isAdmin() { return state.profile && state.profile.role === "admin"; }
@@ -1146,20 +1262,22 @@ var ICONS = {
   bell: "<path d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/><path d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/>",
   search: "<circle cx='11' cy='11' r='7'/><path d='m21 21-4.3-4.3'/>",
   clock: "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",
-  chart: "<path d='M3 3v18h18'/><path d='M8 17v-6M13 17V7M18 17v-9'/>"
+  chart: "<path d='M3 3v18h18'/><path d='M8 17v-6M13 17V7M18 17v-9'/>",
+  availability: "<rect x='3' y='3' width='18' height='18' rx='3'/><path d='M3 9h18'/><path d='M9 21V9'/><path d='m13.5 15.5 2 2 3.5-3.5'/>"
 };
 function icon(name, size) {
   return "<svg width='" + (size || 20) + "' height='" + (size || 20) + "' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>" + (ICONS[name] || "") + "</svg>";
 }
 var VIEW_META = {
   calendar: { label: "Calendário", hash: "calendario", title: "Calendário", sub: "Turnos manhã, tarde e noite de cada laboratório. Toque num dia para ver e agendar." },
+  availability: { label: "Disponibilidade", hash: "disponibilidade", title: "Disponibilidade", sub: "Veja de relance quais laboratórios estão livres em cada turno. Toque num turno livre para agendar." },
   mine: { label: "Meus agendamentos", hash: "meus", title: "Meus agendamentos", sub: "Suas próximas aulas práticas agendadas. Para cancelar, toque em Cancelar." },
   manage: { label: "Gestão", hash: "gestao", title: "Gestão", sub: "" },
   users: { label: "Usuários", hash: "usuarios", title: "Usuários", sub: "Promova supervisores e administradores e bloqueie contas." },
   config: { label: "Configurações", hash: "config", title: "Configurações", sub: "" }
 };
 function navItems() {
-  var items = [{ id: "calendar" }, { id: "mine" }];
+  var items = [{ id: "calendar" }, { id: "availability" }, { id: "mine" }];
   if (isStaff()) items.push({ id: "manage" });
   if (isAdmin()) items.push({ id: "users" });
   items.push({ id: "config" });
@@ -1200,7 +1318,7 @@ function renderNav() {
   document.querySelectorAll("#mainNav [data-view]").forEach(function (b) {
     b.addEventListener("click", function () { goView(b.getAttribute("data-view")); });
   });
-  ["calendar", "mine", "manage", "users", "config"].forEach(function (v) {
+  ["calendar", "availability", "mine", "manage", "users", "config"].forEach(function (v) {
     document.getElementById("view-" + v).classList.toggle("active", state.view === v);
   });
   document.body.setAttribute("data-view", state.view);
@@ -1220,6 +1338,7 @@ function renderBottomNav() {
   var moreActive = ["manage", "users", "config"].indexOf(state.view) >= 0;
   document.getElementById("bottomNav").innerHTML =
     "<button type='button' data-bview='calendar' class='" + (state.view === "calendar" ? "active" : "") + "'>" + icon("calendar", 22) + "Calendário</button>" +
+    "<button type='button' data-bview='availability' aria-label='Disponibilidade' class='" + (state.view === "availability" ? "active" : "") + "'>" + icon("availability", 22) + "Livres</button>" +
     "<button type='button' id='bottomBook'><span class='book-ic'>" + icon("plus", 20) + "</span>Agendar</button>" +
     "<button type='button' data-bview='mine' class='" + (state.view === "mine" ? "active" : "") + "'>" + icon("mine", 22) + "Meus</button>" +
     "<button type='button' id='bottomMore' class='" + (moreActive ? "active" : "") + "'>" + icon("more", 22) + "Mais</button>";
@@ -1231,7 +1350,8 @@ function renderBottomNav() {
 }
 function openMoreSheet() {
   var p = state.profile;
-  var html = "<h2>Mais</h2><div class='m-sub'>" + (p ? esc(p.display_name || p.email) + " · " + esc(ROLE_LABEL[p.role] || "Professor") : "") + "</div><div class='sheet-menu'>";
+  var html = "<h2>Mais</h2><div class='m-sub'>" + (p ? esc(p.display_name || p.email) + " · " + esc(ROLE_LABEL[p.role] || "Professor") : "") + "</div><div class='sheet-menu'>" +
+    "<button type='button' data-sheet-view='availability'>" + icon("availability") + "Disponibilidade</button>";
   if (isStaff()) html += "<button type='button' data-sheet-view='manage'>" + icon("manage") + "Gestão</button>";
   if (isAdmin()) html += "<button type='button' data-sheet-view='users'>" + icon("users") + "Usuários</button>";
   html += "<button type='button' data-sheet-view='config'>" + icon("config") + "Configurações</button>" +
@@ -1256,6 +1376,7 @@ function renderAll() {
   renderChips();
   renderCalendar();
   renderDayPanel();
+  renderAvailability();
   renderMine();
   if (isStaff()) renderManage();
   if (isAdmin() && state.view === "users") renderUsers();
@@ -1756,12 +1877,14 @@ function mySuggestions(field) {
     .forEach(function (b) { var v = b[field]; if (v && !seen[v]) { seen[v] = 1; out.push(v); } });
   return out.slice(0, 8);
 }
-function openBookingForm(dateK) {
+function openBookingForm(dateK, preset) {
+  preset = preset || {};
   var labs = activeLabs();
   if (!labs.length) { toast("Nenhum laboratório ativo no momento. Fale com a administração do setor."); return; }
   var mem = lastBookingMemory();
-  var selLab = state.labFilter !== "all" ? state.labFilter : (mem && labs.some(function (l) { return l.id === mem.lab_id; }) ? mem.lab_id : labs[0].id);
-  var selShift = null;
+  var selLab = (preset.labId && labs.some(function (l) { return l.id === preset.labId; })) ? preset.labId
+    : state.labFilter !== "all" ? state.labFilter : (mem && labs.some(function (l) { return l.id === mem.lab_id; }) ? mem.lab_id : labs[0].id);
+  var selShift = preset.shift || null;
   var memHint = mem ? "<div class='form-ok show' id='bkMemHint'>Preenchemos com o seu último agendamento — confira, escolha o turno e confirme. <button type='button' class='auth-link' id='bkClearMem'>Limpar e digitar</button></div>" : "";
   function dl(id, field) {
     return "<datalist id='" + id + "'>" + mySuggestions(field).map(function (v) { return "<option value=\"" + esc(v) + "\"></option>"; }).join("") + "</datalist>";
@@ -1859,6 +1982,153 @@ function openBookingForm(dateK) {
   });
 }
 
+
+/* ---------- tela Disponibilidade: o que está livre, de relance ---------- */
+function availBooking(labId, dateK, shiftId) {
+  return state.bookings.filter(function (b) { return b.lab_id === labId && b.date === dateK && b.shift === shiftId; })[0] || null;
+}
+function availBlock(labId, dateK, shiftId) {
+  return state.blocks.filter(function (bl) {
+    return (!bl.lab_id || bl.lab_id === labId) && dateK >= bl.date_start && dateK <= bl.date_end && (!bl.shift || bl.shift === shiftId);
+  })[0] || null;
+}
+function availShiftState(labId, dateK, shiftId) {
+  if (availBlock(labId, dateK, shiftId)) return "blocked";
+  if (availBooking(labId, dateK, shiftId)) return "busy";
+  return "free";
+}
+function availAddDays(k, n) {
+  var d = parseDate(k); d.setDate(d.getDate() + n); return dateKey(d);
+}
+function renderAvailability() {
+  var body = document.getElementById("availBody");
+  if (!body) return;
+  var today = todayKey();
+  var day = state.availDay || today;
+  var labs = activeLabs();
+  var inactive = state.labs.length - labs.length;
+  var mode = state.availMode === "semana" ? "semana" : "dia";
+  var html = "<div class='avail-controls'>" +
+    "<div class='seg' role='group' aria-label='Dia rápido'>" +
+    "<button type='button' data-avail-quick='hoje' class='" + (day === today ? "active" : "") + "'>Hoje</button>" +
+    "<button type='button' data-avail-quick='amanha' class='" + (day === availAddDays(today, 1) ? "active" : "") + "'>Amanhã</button>" +
+    "</div>" +
+    "<input type='date' class='avail-date' id='availDate' value='" + esc(day) + "' aria-label='Escolher data'>" +
+    "<div class='spacer'></div>" +
+    "<div class='seg' role='group' aria-label='Ver por dia ou semana'>" +
+    "<button type='button' data-avail-mode='dia' class='" + (mode === "dia" ? "active" : "") + "'>Dia</button>" +
+    "<button type='button' data-avail-mode='semana' class='" + (mode === "semana" ? "active" : "") + "'>Semana</button>" +
+    "</div></div>";
+  if (!labs.length) {
+    html += "<div class='card empty'><b>Nenhum laboratório ativo</b>Fale com a administração do setor.</div>";
+    body.innerHTML = html;
+    wireAvailControls(body, today);
+    return;
+  }
+  if (mode === "dia") {
+    var total = labs.length * SHIFTS.length, free = 0;
+    labs.forEach(function (l) {
+      SHIFTS.forEach(function (s) { if (availShiftState(l.id, day, s.id) === "free") free++; });
+    });
+    var dayName = day === today ? "Hoje" : day === availAddDays(today, 1) ? "Amanhã" : dateLabel(day);
+    html += "<p class='avail-summary'>" + esc(dayName) + ": " + free + " de " + total + " turnos livres" +
+      " <span>· " + esc(dateLabelShort(day)) + (day < today ? " · data passada, só consulta" : " · toque num turno livre para agendar") + "</span></p>";
+    html += "<div class='card avail-card'>";
+    html += "<div class='avail-head'><div></div>" + SHIFTS.map(function (s) { return "<div>" + esc(s.label) + "</div>"; }).join("") + "</div>";
+    labs.forEach(function (l) {
+      html += "<div class='avail-lab'><div class='avail-labname'>" + icon("flask", 20) + "<span>" + esc(l.name) + "</span></div>";
+      SHIFTS.forEach(function (s) {
+        var st = availShiftState(l.id, day, s.id);
+        var head = "<span class='av-shift'>" + esc(s.label) + "</span>";
+        if (st === "blocked") {
+          var bl = availBlock(l.id, day, s.id);
+          html += "<div class='avail-cell blocked'>" + head + "<span class='av-state'>Bloqueado</span>" +
+            "<span class='av-meta'>" + esc(bl.reason || "Período bloqueado pela coordenação") + "</span></div>";
+        } else if (st === "busy") {
+          var b = availBooking(l.id, day, s.id);
+          html += "<div class='avail-cell busy'>" + head + "<span class='av-state'>Reservado</span>" +
+            "<span class='av-meta'>Turma " + esc(b.class_name) + " · Prof. " + esc(b.teacher_name) + "</span></div>";
+        } else if (day < today) {
+          html += "<div class='avail-cell free'>" + head + "<span class='av-state'>Livre</span></div>";
+        } else {
+          html += "<button type='button' class='avail-cell free' data-avail-book='" + l.id + "|" + s.id + "' aria-label='Agendar " + esc(l.name) + ", " + esc(dateLabel(day)) + ", " + esc(s.label) + "'>" + head +
+            "<span class='av-state'>Livre</span><span class='av-meta'>Toque para agendar</span></button>";
+        }
+      });
+      html += "</div>";
+    });
+    html += "</div>";
+  } else {
+    var monday = availAddDays(day, -((parseDate(day).getDay() + 6) % 7));
+    var days = [];
+    for (var i = 0; i < 7; i++) days.push(availAddDays(monday, i));
+    var wTotal = labs.length * 7 * SHIFTS.length, wFree = 0;
+    labs.forEach(function (l) {
+      days.forEach(function (k) {
+        SHIFTS.forEach(function (s) { if (availShiftState(l.id, k, s.id) === "free") wFree++; });
+      });
+    });
+    html += "<p class='avail-summary'>Semana de " + esc(dateLabelShort(days[0])) + " a " + esc(dateLabelShort(days[6])) + ": " + wFree + " de " + wTotal + " turnos livres" +
+      " <span>· toque num dia para abrir a visão do dia</span></p>";
+    html += "<div class='card avail-card'><div class='avail-week-wrap'><div class='avail-week'>";
+    html += "<div class='aw-corner'>Laboratório</div>" + days.map(function (k) {
+      var d = parseDate(k);
+      return "<button type='button' class='aw-day" + (k === today ? " today" : "") + (k === day ? " sel" : "") + "' data-avail-day='" + k + "' aria-label='Ver " + esc(dateLabel(k)) + "'>" +
+        "<span>" + esc(DIAS[d.getDay()].split("-")[0].slice(0, 3)) + "</span>" + d.getDate() + "</button>";
+    }).join("");
+    labs.forEach(function (l) {
+      html += "<div class='aw-lab'>" + esc(l.name) + "</div>";
+      days.forEach(function (k) {
+        var pills = SHIFTS.map(function (s) {
+          var st = availShiftState(l.id, k, s.id);
+          return "<span class='aw-pill " + st + "' title='" + esc(s.label + ": " + (st === "free" ? "livre" : st === "busy" ? "reservado" : "bloqueado")) + "'>" + s.letter + "</span>";
+        }).join("");
+        html += "<button type='button' class='aw-cell" + (k === day ? " sel" : "") + "' data-avail-day='" + k + "' aria-label='" + esc(l.name) + ", " + esc(dateLabel(k)) + "'>" + pills + "</button>";
+      });
+    });
+    html += "</div></div></div>";
+  }
+  html += "<div class='avail-legend'>" +
+    "<span><span class='dot' style='background:#15803d'></span>Livre</span>" +
+    "<span><span class='dot' style='background:#b45309'></span>Reservado</span>" +
+    "<span><span class='dot' style='background:#dc2626'></span>Bloqueado</span></div>";
+  if (inactive > 0) {
+    html += "<p class='avail-note'>" + inactive + (inactive === 1 ? " laboratório inativo fora da grade." : " laboratórios inativos fora da grade.") + "</p>";
+  }
+  body.innerHTML = html;
+  wireAvailControls(body, today);
+  body.querySelectorAll("[data-avail-book]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var parts = btn.getAttribute("data-avail-book").split("|");
+      openBookingForm(day, { labId: parts[0], shift: parts[1] });
+    });
+  });
+  body.querySelectorAll("[data-avail-day]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.availDay = btn.getAttribute("data-avail-day");
+      state.availMode = "dia";
+      renderAvailability();
+    });
+  });
+}
+function wireAvailControls(body, today) {
+  body.querySelectorAll("[data-avail-quick]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.availDay = b.getAttribute("data-avail-quick") === "amanha" ? availAddDays(today, 1) : today;
+      renderAvailability();
+    });
+  });
+  body.querySelectorAll("[data-avail-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.availMode = b.getAttribute("data-avail-mode");
+      renderAvailability();
+    });
+  });
+  var dateInput = body.querySelector("#availDate");
+  if (dateInput) dateInput.addEventListener("change", function () {
+    if (dateInput.value) { state.availDay = dateInput.value; renderAvailability(); }
+  });
+}
 
 /* ---------- meus agendamentos / todos ---------- */
 function bookingRow(b) {
