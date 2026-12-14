@@ -489,6 +489,9 @@
   /* cartões de estatística com ícone em círculo */
   :root[data-style="v12"] .v12-stat{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;transition:transform .25s ease,box-shadow .25s ease}
   :root[data-style="v12"] .v12-stat:hover{transform:translateY(-4px);box-shadow:0 24px 44px rgba(0,0,0,.45)}
+  :root[data-style="v12"] button.v12-stat{width:100%;border:0;font:inherit;text-align:left;cursor:pointer;color:#221a10}
+  :root[data-style="v12"] button.v12-stat:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+  :root[data-style="v12"] .v12-stat .v12-stat-go{margin-top:5px;font-size:12.5px;font-weight:800;color:#b45309}
   :root[data-style="v12"] .v12-stat .v12-ic{width:52px;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
   :root[data-style="v12"] .v12-stat .v12-ic.c1{background:linear-gradient(140deg,#f59e0b,#d97706)}
   :root[data-style="v12"] .v12-stat .v12-ic.c2{background:linear-gradient(140deg,#38bdf8,#0369a1)}
@@ -717,7 +720,7 @@
       <div class="v12-stats" id="v12Stats" aria-label="Resumo de hoje"></div>
       <div class="v12-mid" id="v12Mid"></div>
       <div class="v12-labs-head" id="v12LabsHead"><h3>Laboratórios</h3><span>Toque num cartão para filtrar o calendário</span></div>
-      <div class="lab-bar"><label for="labSelect">Laboratório</label><select id="labSelect" aria-label="Selecionar laboratório"></select></div>
+      <div class="lab-bar"><label for="labSelect">Laboratório</label><select id="labSelect" aria-label="Selecionar laboratório"></select><button class="btn small" id="btnAvailability" type="button">Disponibilidade</button></div>
       <div class="lab-carousel">
         <button class="lab-arrow" id="labPrev" type="button" aria-label="Laboratórios anteriores">‹</button>
         <div class="lab-cards" id="labChips" role="group" aria-label="Filtrar por laboratório"></div>
@@ -1487,8 +1490,18 @@ function renderV12Stats() {
     [mine, "Meus próximos", "mine", "c4"]
   ];
   el.innerHTML = cards.map(function (c, i) {
-    return "<div class='v12-stat'><span class='v12-ic " + c[3] + "'>" + icon(c[2], 24) + "</span><div><b data-count='" + c[0] + "'>0</b><span>" + esc(c[1]) + "</span></div></div>";
+    var inner = "<span class='v12-ic " + c[3] + "'>" + icon(c[2], 24) + "</span><div><b data-count='" + c[0] + "'>0</b><span>" + esc(c[1]) + "</span>" +
+      (i === 1 ? "<span class='v12-stat-go'>Ver disponibilidade \u203a</span>" : "") + "</div>";
+    return i === 1
+      ? "<button type='button' class='v12-stat' id='v12FreeGo' aria-label='Turnos livres hoje: ver disponibilidade de hoje'>" + inner + "</button>"
+      : "<div class='v12-stat'>" + inner + "</div>";
   }).join("");
+  var freeGo = document.getElementById("v12FreeGo");
+  if (freeGo) freeGo.addEventListener("click", function () {
+    state.availDay = todayKey();
+    state.availMode = "dia";
+    goView("availability");
+  });
   el.querySelectorAll("[data-count]").forEach(function (b) { animateCount(b, +b.getAttribute("data-count")); });
 }
 function renderV12Mid() {
@@ -1616,6 +1629,7 @@ function renderChips() {
   }).join("");
   sel.value = state.labFilter;
 }
+document.getElementById("btnAvailability").addEventListener("click", function () { goView("availability"); });
 document.getElementById("labSelect").addEventListener("change", function () {
   state.labFilter = this.value;
   pauseLabSlide(2500);
