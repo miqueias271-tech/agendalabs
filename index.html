@@ -680,6 +680,30 @@
     :root[data-style="v12"][data-theme="light"] .bottom-nav button.active{color:#92400e;background:#fdf0dd}
     :root[data-style="v12"][data-theme="light"] .bottom-nav .book-ic{border-color:#ffffff}
   }
+
+  /* ===== guia de primeiro acesso (tour) ===== */
+  .side-foot-row #btnGuideTop{flex:0 0 42px;font-weight:900}
+  .tour-block{position:fixed;inset:0;z-index:140;background:transparent}
+  .tour-spot{position:fixed;z-index:141;border:3px solid var(--accent);border-radius:16px;pointer-events:none;
+    box-shadow:0 0 0 9999px rgba(24,14,4,.55),0 0 0 6px rgba(245,158,11,.35);transition:all .35s ease;animation:tourPulse 1.6s ease-in-out infinite}
+  @keyframes tourPulse{0%,100%{box-shadow:0 0 0 9999px rgba(24,14,4,.55),0 0 0 4px rgba(245,158,11,.45)}50%{box-shadow:0 0 0 9999px rgba(24,14,4,.55),0 0 0 10px rgba(245,158,11,.18)}}
+  .tour-dim{position:fixed;inset:0;z-index:141;background:rgba(24,14,4,.55);pointer-events:none}
+  .tour-card{position:fixed;z-index:142;width:min(92vw,390px);background:#fffaf0;color:#292019;border:1px solid rgba(176,116,38,.35);
+    border-radius:20px;box-shadow:0 28px 60px rgba(0,0,0,.45);padding:20px;transition:top .35s ease,left .35s ease}
+  :root[data-theme="dark"] .tour-card{background:#2a1f13;color:#f6ecda;border-color:rgba(245,190,110,.35)}
+  .tour-card h3{font-size:19px;letter-spacing:-.01em;margin-bottom:7px}
+  .tour-card p{margin:0;color:inherit;opacity:.88;font-size:14.5px;line-height:1.55}
+  .tour-count{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:8px}
+  :root[data-theme="dark"] .tour-count{color:#fbbf24}
+  .tour-dots{display:flex;gap:6px;margin:16px 0 14px}
+  .tour-dots span{width:8px;height:8px;border-radius:999px;background:rgba(146,64,14,.25)}
+  :root[data-theme="dark"] .tour-dots span{background:rgba(251,191,36,.28)}
+  .tour-dots span.on{background:var(--accent);width:22px}
+  .tour-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tour-acts .spacer{flex:1}
+  .tour-skip{border:0;background:transparent;color:inherit;opacity:.75;font-weight:700;padding:9px 6px;min-height:42px}
+  .tour-skip:hover{opacity:1;text-decoration:underline}
+  @media(max-width:560px){.tour-card{padding:17px}.tour-card h3{font-size:17.5px}}
 </style>
 </head>
 <body>
@@ -700,6 +724,7 @@
       <div class="side-foot-row">
         <button class="btn small" id="btnTheme" type="button" aria-label="Alternar tema claro/escuro">Tema</button>
         <button class="btn small" id="btnInstallTop" type="button">Instalar app</button>
+        <button class="btn small" id="btnGuideTop" type="button" aria-label="Ver guia de uso" title="Ver guia de uso">?</button>
       </div>
       <button class="btn small side-logout" id="btnLogout" type="button">Sair</button>
     </div>
@@ -768,7 +793,7 @@
     </section>
 
     <section class="view" id="view-config">
-      <div class="card config-card">
+      <div class="card config-card" id="configAppearance">
         <h3>Aparência</h3>
         <p>Tema da tela neste aparelho.</p>
         <div class="seg" id="themeSeg" role="group" aria-label="Tema claro ou escuro"></div>
@@ -779,6 +804,13 @@
         <h3>Privacidade e sessão</h3>
         <p>Por segurança, a sua conta é <b>desconectada automaticamente</b> depois desse tempo sem uso neste aparelho. O ajuste vale para este aparelho.</p>
         <div class="seg" id="timeoutSeg" role="group" aria-label="Desconectar após inatividade de"></div>
+      </div>
+      <div class="card config-card">
+        <h3>Guia de uso</h3>
+        <p>Reveja o passo a passo rápido da Agenda: calendário, disponibilidade, agendamento e seus agendamentos.</p>
+        <div class="config-acts">
+          <button class="btn primary" id="btnGuideConfig" type="button">Ver guia de uso</button>
+        </div>
       </div>
       <div class="card config-card">
         <h3>Aplicativo</h3>
@@ -1158,6 +1190,7 @@ function authSubmit() {
 }
 function signOut(msg) {
   var done = function () {
+    closeTour(false);
     state.user = null; state.profile = null; state.view = "calendar";
     try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
     document.getElementById("app").classList.remove("open");
@@ -1244,6 +1277,7 @@ function loadData() {
     }
     if (state.labFilter !== "all" && !state.labs.some(function (l) { return l.id === state.labFilter && l.active; })) state.labFilter = "all";
     renderAll();
+    maybeShowTour();
   });
 }
 function activeLabs() { return state.labs.filter(function (l) { return l.active; }); }
@@ -1358,6 +1392,7 @@ function openMoreSheet() {
   if (isStaff()) html += "<button type='button' data-sheet-view='manage'>" + icon("manage") + "Gestão</button>";
   if (isAdmin()) html += "<button type='button' data-sheet-view='users'>" + icon("users") + "Usuários</button>";
   html += "<button type='button' data-sheet-view='config'>" + icon("config") + "Configurações</button>" +
+    "<button type='button' id='sheetGuide'>" + icon("availability") + "Ver guia de uso</button>" +
     "<button type='button' id='sheetTheme'>" + icon("theme") + "Tema " + (document.documentElement.getAttribute("data-theme") === "dark" ? "claro" : "escuro") + "</button>" +
     "<button type='button' id='sheetInstall'>" + icon("install") + installLabel(true) + "</button>" +
     "<button type='button' class='danger' id='sheetLogout'>" + icon("logout") + "Sair</button>" +
@@ -1367,6 +1402,7 @@ function openMoreSheet() {
     b.addEventListener("click", function () { closeModal(); goView(b.getAttribute("data-sheet-view")); });
   });
   document.getElementById("sheetTheme").addEventListener("click", function () { closeModal(); toggleTheme(); });
+  document.getElementById("sheetGuide").addEventListener("click", function () { closeModal(); startTour(true); });
   document.getElementById("sheetInstall").addEventListener("click", function () { installApp(); });
   document.getElementById("sheetLogout").addEventListener("click", function () { confirmLogout(); });
 }
@@ -2437,6 +2473,175 @@ document.getElementById("passForm").addEventListener("submit", function (e) {
     });
   });
 });
+
+
+/* ---------- guia de primeiro acesso (tour guiado, rever em Configurações) ---------- */
+var tourState = { open: false, idx: 0, steps: [], lastFocus: null };
+function tourSeenKey() { return "agendalabs-tour-seen-" + (state.user ? state.user.id : ""); }
+function markTourSeen() { try { if (state.user) localStorage.setItem(tourSeenKey(), "1"); } catch (e) {} }
+function maybeShowTour() {
+  if (!state.user || !state.profile || tourState.open) return;
+  var seen = null, lastBooking = null;
+  try { seen = localStorage.getItem(tourSeenKey()); } catch (e) {}
+  if (seen) return;
+  /* quem já usa não é incomodado: já agendou alguma vez (neste aparelho ou na conta) */
+  try { lastBooking = localStorage.getItem("agendalabs-last-booking-" + state.user.id); } catch (e) {}
+  var hasOwn = state.bookings.some(function (b) { return b.user_id === state.user.id; });
+  if (lastBooking || hasOwn) { markTourSeen(); return; }
+  setTimeout(function () { if (state.user && state.profile && !tourState.open) startTour(false); }, 700);
+}
+function tourSteps() {
+  var steps = [
+    { view: "calendar", target: null, title: "Bem-vindo à Agenda de Laboratórios",
+      text: "Aqui você reserva os laboratórios do setor de Energia e Automação por turno — manhã, tarde e noite. Este guia rápido mostra o caminho; você pode pular e rever depois em Configurações." },
+    { view: "calendar", target: "#labChips", title: "Calendário e laboratórios",
+      text: "Os cartões são os laboratórios: toque num deles para filtrar o calendário só por ele (toque de novo para ver todos). No calendário, as cores mostram os turnos já agendados e os bloqueios; toque num dia para ver os detalhes ao lado." },
+    { view: "calendar", target: isV12() ? "#v12FreeGo" : "#btnAvailability", title: "Veja o que está livre",
+      text: "Este é o atalho mais rápido: a tela Disponibilidade (\"Livres\" no celular) mostra todos os laboratórios e turnos do dia ou da semana. Verde é livre — e tocar num turno livre já abre o agendamento preenchido com laboratório, dia e turno." },
+    { view: "calendar", target: isV12() ? "#v12Book" : "#btnBookTop", title: "Agendar uma aula prática",
+      text: "Toque em Agendar e preencha laboratório, dia, turno, turma, unidade curricular e objetivo. As regras: um agendamento por laboratório, dia e turno; o mesmo professor ou a mesma turma não reserva dois laboratórios no mesmo turno; e não dá para agendar em data passada ou período bloqueado." },
+    { view: "mine", target: "#mainNav [data-view='mine'], #bottomNav [data-bview='mine']", title: "Meus agendamentos",
+      text: "Aqui ficam suas próximas aulas práticas agendadas. Se mudar de planos, cancele por aqui para liberar o laboratório para outro professor." }
+  ];
+  if (isStaff()) steps.push(
+    { view: "manage", target: "#manageTabs", title: isAdmin() ? "Gestão e usuários" : "Gestão",
+      text: isAdmin()
+        ? "Como administrador, você gerencia laboratórios e bloqueios em Gestão e aprova as contas novas em Usuários — conta nova só entra depois da sua aprovação. O sino no topo avisa quando há conta esperando."
+        : "Como supervisor, você gerencia os laboratórios e os bloqueios de período em Gestão (o motivo do bloqueio aparece para os professores) e pode excluir agendamentos quando necessário." });
+  steps.push(
+    { view: "config", target: "#configAppearance", title: "Tema, estilos e aplicativo",
+      text: "Em Configurações você troca o tema claro/escuro, o estilo visual (V12, Padrão âmbar e outros) e instala a Agenda como aplicativo neste aparelho. E quando quiser rever este guia, toque em \"Ver guia de uso\" aqui em Configurações ou no botão \"?\" do menu." });
+  return steps;
+}
+function tourVisibleEl(sel) {
+  if (!sel) return null;
+  var els = document.querySelectorAll(sel);
+  for (var i = 0; i < els.length; i++) {
+    var r = els[i].getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && getComputedStyle(els[i]).display !== "none" && getComputedStyle(els[i]).visibility !== "hidden") return els[i];
+  }
+  return null;
+}
+function startTour(manual) {
+  if (!state.user || !state.profile || tourState.open) return;
+  closeModal();
+  tourState.steps = tourSteps();
+  tourState.idx = 0;
+  tourState.open = true;
+  tourState.lastFocus = document.activeElement;
+  var block = document.createElement("div");
+  block.className = "tour-block"; block.id = "tourBlock";
+  block.setAttribute("aria-hidden", "true");
+  document.body.appendChild(block);
+  var spot = document.createElement("div");
+  spot.className = "tour-spot"; spot.id = "tourSpot"; spot.style.display = "none";
+  document.body.appendChild(spot);
+  var dim = document.createElement("div");
+  dim.className = "tour-dim"; dim.id = "tourDim"; dim.style.display = "none";
+  document.body.appendChild(dim);
+  var card = document.createElement("div");
+  card.className = "tour-card"; card.id = "tourCard";
+  card.setAttribute("role", "dialog"); card.setAttribute("aria-modal", "true"); card.setAttribute("aria-label", "Guia de uso da Agenda de Laboratórios");
+  document.body.appendChild(card);
+  window.addEventListener("resize", tourReposition);
+  showTourStep();
+}
+function showTourStep() {
+  var step = tourState.steps[tourState.idx];
+  if (!step) { closeTour(true); return; }
+  if (step.view && state.view !== step.view) goView(step.view);
+  var el = tourVisibleEl(step.target);
+  if (el) { try { el.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) { el.scrollIntoView(); } }
+  setTimeout(function () { if (tourState.open) renderTourCard(step, tourVisibleEl(step.target)); }, el ? 380 : 60);
+}
+function renderTourCard(step, el) {
+  var card = document.getElementById("tourCard");
+  var spot = document.getElementById("tourSpot");
+  var dim = document.getElementById("tourDim");
+  if (!card) return;
+  var total = tourState.steps.length, idx = tourState.idx, last = idx === total - 1;
+  var dots = tourState.steps.map(function (_, i) { return "<span class='" + (i === idx ? "on" : "") + "'></span>"; }).join("");
+  card.innerHTML =
+    "<div class='tour-count'>Guia de uso · passo " + (idx + 1) + " de " + total + "</div>" +
+    "<h3>" + esc(step.title) + "</h3><p>" + esc(step.text) + "</p>" +
+    "<div class='tour-dots' aria-hidden='true'>" + dots + "</div>" +
+    "<div class='tour-acts'>" +
+      (last ? "" : "<button type='button' class='tour-skip' id='tourSkip'>Pular guia</button>") +
+      "<span class='spacer'></span>" +
+      (idx > 0 ? "<button type='button' class='btn' id='tourPrev'>Anterior</button>" : "") +
+      "<button type='button' class='btn primary' id='tourNext'>" + (last ? "Concluir" : "Próximo") + "</button>" +
+    "</div>";
+  document.getElementById("tourNext").addEventListener("click", function () {
+    if (last) closeTour(true); else { tourState.idx++; showTourStep(); }
+  });
+  var prev = document.getElementById("tourPrev");
+  if (prev) prev.addEventListener("click", function () { tourState.idx--; showTourStep(); });
+  var skip = document.getElementById("tourSkip");
+  if (skip) skip.addEventListener("click", function () { closeTour(true); });
+  tourPlace(el);
+  var nextBtn = document.getElementById("tourNext");
+  if (nextBtn) nextBtn.focus();
+}
+function tourPlace(el) {
+  var card = document.getElementById("tourCard");
+  var spot = document.getElementById("tourSpot");
+  var dim = document.getElementById("tourDim");
+  if (!card) return;
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var cw = Math.min(vw * 0.92, 390);
+  card.style.width = cw + "px";
+  var ch = card.offsetHeight || 260;
+  if (el) {
+    var r = el.getBoundingClientRect(), pad = 7;
+    var sx = Math.max(4, r.left - pad), sy = Math.max(4, r.top - pad);
+    var sw = Math.min(vw - sx - 4, r.width + pad * 2), sh = Math.min(vh - sy - 4, r.height + pad * 2);
+    spot.style.display = "block"; dim.style.display = "none";
+    spot.style.left = sx + "px"; spot.style.top = sy + "px";
+    spot.style.width = sw + "px"; spot.style.height = sh + "px";
+    var top = sy + sh + 16;
+    if (top + ch > vh - 12) top = sy - ch - 16;
+    if (top < 12) top = Math.max(12, vh - ch - 12);
+    var left = Math.min(Math.max(12, sx), Math.max(12, vw - cw - 12));
+    card.style.top = top + "px"; card.style.left = left + "px";
+  } else {
+    spot.style.display = "none"; dim.style.display = "block";
+    card.style.top = Math.max(12, (vh - ch) / 2) + "px";
+    card.style.left = Math.max(12, (vw - cw) / 2) + "px";
+  }
+}
+function tourReposition() {
+  if (!tourState.open) return;
+  var step = tourState.steps[tourState.idx];
+  tourPlace(step ? tourVisibleEl(step.target) : null);
+}
+function closeTour(markSeen) {
+  if (!tourState.open) return;
+  tourState.open = false;
+  if (markSeen) markTourSeen();
+  ["tourBlock", "tourSpot", "tourDim", "tourCard"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.parentNode.removeChild(el);
+  });
+  window.removeEventListener("resize", tourReposition);
+  if (tourState.lastFocus && tourState.lastFocus.focus) { try { tourState.lastFocus.focus(); } catch (e) {} }
+}
+document.addEventListener("keydown", function (e) {
+  if (!tourState.open) return;
+  if (e.key === "Escape") { e.stopPropagation(); closeTour(true); }
+  else if (e.key === "ArrowRight") { var n = document.getElementById("tourNext"); if (n) n.click(); }
+  else if (e.key === "ArrowLeft") { var p = document.getElementById("tourPrev"); if (p) p.click(); }
+  else if (e.key === "Tab") {
+    var card = document.getElementById("tourCard");
+    if (!card) return;
+    var btns = card.querySelectorAll("button");
+    if (!btns.length) return;
+    var first = btns[0], lastBtn = btns[btns.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastBtn.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastBtn) { e.preventDefault(); first.focus(); }
+  }
+}, true);
+document.getElementById("btnGuideConfig").addEventListener("click", function () { startTour(true); });
+document.getElementById("btnGuideTop").addEventListener("click", function () { startTour(true); });
 
 /* ---------- início ---------- */
 if (supa) {
