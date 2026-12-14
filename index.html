@@ -119,9 +119,32 @@
   .user-card .u-meta .u-email{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .role-badge{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:11px;font-weight:800;margin-top:3px}
   .side-foot-row{display:flex;gap:8px}
-  .side-foot-row .btn{flex:1;white-space:nowrap;font-size:13px;padding:6px 8px}
-  .side-foot-row .btn:last-child{flex:1.35}
-  .side-logout{width:100%;justify-content:center}
+  .side-foot-row .btn{flex:1;white-space:nowrap;font-size:12.5px;padding:6px 6px;gap:6px;min-height:42px}
+  .side-foot-row .btn svg{flex:none}
+  .side-foot-row #btnInstallTop{flex:1.55}
+  .side-logout{width:100%;justify-content:center;gap:7px;min-height:42px}
+  .side-logout svg{flex:none}
+  /* Configurações em categorias (abas) + grade uniforme de botões */
+  .cfg-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-ms-overflow-style:none}
+  .cfg-tabs::-webkit-scrollbar{display:none}
+  .cfg-tab{flex:1 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:10px 16px;font-weight:800;font-size:13.5px;min-height:44px;white-space:nowrap}
+  .cfg-tab:hover{border-color:var(--accent)}
+  .cfg-tab.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+  .config-card[hidden]{display:none}
+  .config-card .seg{display:grid;gap:8px}
+  .config-card .seg button{width:100%;text-align:center;min-height:44px;padding:9px 10px}
+  #themeSeg{grid-template-columns:repeat(2,1fr)}
+  #styleSeg{grid-template-columns:repeat(4,1fr)}
+  #timeoutSeg{grid-template-columns:repeat(3,1fr)}
+  .config-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .config-acts .btn{width:100%;justify-content:center;text-align:center}
+  .config-acts .btn:only-child{grid-column:1/-1}
+  @media(max-width:640px){
+    #styleSeg{grid-template-columns:repeat(2,1fr)}
+    #timeoutSeg{grid-template-columns:repeat(2,1fr)}
+    .config-acts{grid-template-columns:1fr}
+    .cfg-tab{flex:0 0 auto}
+  }
   .content{margin-left:288px;padding:24px 28px 64px}
   .content-inner{max-width:1060px;margin:0 auto}
   .page-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
@@ -442,12 +465,18 @@
       background:#faf3e7;color:#221a10;font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap;
       opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 12px 28px rgba(0,0,0,.4);z-index:80}
     :root[data-style="v12"] .nav-btn:hover::after,:root[data-style="v12"] .nav-btn:focus-visible::after{opacity:1;transform:translateY(-50%) translateX(0)}
-    :root[data-style="v12"] .side-foot{border-top:0;width:100%;justify-items:center;padding-top:6px}
-    :root[data-style="v12"] .user-card{width:52px;height:52px;padding:0;justify-content:center;border-radius:18px;background:#2c251d;border-color:var(--line)}
+    :root[data-style="v12"] .side-foot{border-top:0;width:100%;justify-items:center;padding-top:6px;gap:8px}
+    :root[data-style="v12"] .user-card{position:relative;width:52px;height:52px;padding:0;justify-content:center;border-radius:18px;background:#2c251d;border-color:var(--line)}
     :root[data-style="v12"] .user-card .u-meta{display:none}
     :root[data-style="v12"] .user-card .avatar{width:40px;height:40px}
-    :root[data-style="v12"] .side-foot-row{flex-direction:column;width:100%;gap:6px}
-    :root[data-style="v12"] .side-foot-row .btn,:root[data-style="v12"] .side-logout{font-size:11px;padding:5px 2px;min-height:34px;background:#2c251d;color:var(--ink-2);border-color:var(--line)}
+    :root[data-style="v12"] .side-foot-row{flex-direction:column;width:100%;align-items:center;gap:8px}
+    :root[data-style="v12"] .side-foot-row .btn,:root[data-style="v12"] .side-logout{position:relative;flex:none;width:52px;height:52px;min-height:52px;padding:0;justify-content:center;border-radius:18px;background:#2c251d;color:var(--muted);border-color:transparent}
+    :root[data-style="v12"] .side-foot-row .btn:hover,:root[data-style="v12"] .side-logout:hover{background:#3a3026;color:var(--ink)}
+    :root[data-style="v12"] .side-foot .side-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    :root[data-style="v12"] .side-foot [data-tip]::after{content:attr(data-tip);position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%) translateX(-4px);
+      background:#faf3e7;color:#221a10;font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap;
+      opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 12px 28px rgba(0,0,0,.4);z-index:80}
+    :root[data-style="v12"] .side-foot [data-tip]:hover::after,:root[data-style="v12"] .side-foot [data-tip]:focus-visible::after{opacity:1;transform:translateY(-50%) translateX(0)}
   }
   /* celular: barra inferior em pílula flutuante + cartões largos */
   @media(max-width:860px){
@@ -673,7 +702,10 @@
     :root[data-style="v12"][data-theme="light"] .nav-btn::after{background:#221a10;color:#faf3e7;box-shadow:0 12px 28px rgba(120,72,10,.30)}
     :root[data-style="v12"][data-theme="light"] .user-card{background:#f7efe0}
     :root[data-style="v12"][data-theme="light"] .side-foot-row .btn,
-    :root[data-style="v12"][data-theme="light"] .side-logout{background:#f7efe0;color:var(--ink-2)}
+    :root[data-style="v12"][data-theme="light"] .side-logout{background:#f7efe0;color:var(--muted)}
+    :root[data-style="v12"][data-theme="light"] .side-foot-row .btn:hover,
+    :root[data-style="v12"][data-theme="light"] .side-logout:hover{background:#fdf0dd;color:var(--ink)}
+    :root[data-style="v12"][data-theme="light"] .side-foot [data-tip]::after{background:#221a10;color:#faf3e7;box-shadow:0 12px 28px rgba(120,72,10,.30)}
   }
   @media(max-width:860px){
     :root[data-style="v12"][data-theme="light"] .bottom-nav{background:rgba(255,255,255,.97);box-shadow:0 20px 44px rgba(120,72,10,.26)}
@@ -682,7 +714,6 @@
   }
 
   /* ===== guia de primeiro acesso (tour) ===== */
-  .side-foot-row #btnGuideTop{flex:0 0 42px;font-weight:900}
   .tour-block{position:fixed;inset:0;z-index:140;background:transparent}
   .tour-spot{position:fixed;z-index:141;border:3px solid var(--accent);border-radius:16px;pointer-events:none;
     box-shadow:0 0 0 9999px rgba(24,14,4,.55),0 0 0 6px rgba(245,158,11,.35);transition:all .35s ease;animation:tourPulse 1.6s ease-in-out infinite}
@@ -722,11 +753,11 @@
     <div class="side-foot">
       <button class="user-card" id="userCard" type="button" aria-label="Abrir configurações"></button>
       <div class="side-foot-row">
-        <button class="btn small" id="btnTheme" type="button" aria-label="Alternar tema claro/escuro">Tema</button>
-        <button class="btn small" id="btnInstallTop" type="button">Instalar app</button>
-        <button class="btn small" id="btnGuideTop" type="button" aria-label="Ver guia de uso" title="Ver guia de uso">?</button>
+        <button class="btn small" id="btnTheme" type="button" aria-label="Alternar tema claro/escuro" data-tip="Tema"><span class="side-label">Tema</span></button>
+        <button class="btn small" id="btnInstallTop" type="button" data-tip="Instalar aplicativo"><span class="side-label">Instalar app</span></button>
+        <button class="btn small" id="btnGuideTop" type="button" aria-label="Ver guia de uso" data-tip="Ver guia de uso"><span class="side-label">Guia</span></button>
       </div>
-      <button class="btn small side-logout" id="btnLogout" type="button">Sair</button>
+      <button class="btn small side-logout" id="btnLogout" type="button" aria-label="Sair" data-tip="Sair"><span class="side-label">Sair</span></button>
     </div>
   </aside>
 
@@ -793,26 +824,33 @@
     </section>
 
     <section class="view" id="view-config">
-      <div class="card config-card" id="configAppearance">
+      <div class="cfg-tabs" id="cfgTabs" role="tablist" aria-label="Categorias de configurações">
+        <button type="button" class="cfg-tab active" role="tab" id="cfgtab-aparencia" data-cfgtab="aparencia" aria-selected="true">Aparência</button>
+        <button type="button" class="cfg-tab" role="tab" id="cfgtab-privacidade" data-cfgtab="privacidade" aria-selected="false" tabindex="-1">Privacidade e sessão</button>
+        <button type="button" class="cfg-tab" role="tab" id="cfgtab-guia" data-cfgtab="guia" aria-selected="false" tabindex="-1">Guia e ajuda</button>
+        <button type="button" class="cfg-tab" role="tab" id="cfgtab-aplicativo" data-cfgtab="aplicativo" aria-selected="false" tabindex="-1">Aplicativo</button>
+        <button type="button" class="cfg-tab" role="tab" id="cfgtab-conta" data-cfgtab="conta" aria-selected="false" tabindex="-1">Conta</button>
+      </div>
+      <div class="card config-card" id="configAppearance" data-cfgcat="aparencia" role="tabpanel" aria-labelledby="cfgtab-aparencia">
         <h3>Aparência</h3>
         <p>Tema da tela neste aparelho.</p>
         <div class="seg" id="themeSeg" role="group" aria-label="Tema claro ou escuro"></div>
         <p style="margin-top:14px">Estilo visual neste aparelho.</p>
         <div class="seg" id="styleSeg" role="group" aria-label="Estilo visual"></div>
       </div>
-      <div class="card config-card">
+      <div class="card config-card" data-cfgcat="privacidade" role="tabpanel" aria-labelledby="cfgtab-privacidade" hidden>
         <h3>Privacidade e sessão</h3>
         <p>Por segurança, a sua conta é <b>desconectada automaticamente</b> depois desse tempo sem uso neste aparelho. O ajuste vale para este aparelho.</p>
         <div class="seg" id="timeoutSeg" role="group" aria-label="Desconectar após inatividade de"></div>
       </div>
-      <div class="card config-card">
+      <div class="card config-card" data-cfgcat="guia" role="tabpanel" aria-labelledby="cfgtab-guia" hidden>
         <h3>Guia de uso</h3>
         <p>Reveja o passo a passo rápido da Agenda: calendário, disponibilidade, agendamento e seus agendamentos.</p>
         <div class="config-acts">
           <button class="btn primary" id="btnGuideConfig" type="button">Ver guia de uso</button>
         </div>
       </div>
-      <div class="card config-card">
+      <div class="card config-card" data-cfgcat="aplicativo" role="tabpanel" aria-labelledby="cfgtab-aplicativo" hidden>
         <h3>Aplicativo</h3>
         <p>Instale a Agenda de Laboratórios neste aparelho para abrir em tela cheia, como um app.</p>
         <div class="config-acts">
@@ -820,7 +858,7 @@
           <button class="btn" id="btnPrivacyConfig" type="button">Política de Privacidade</button>
         </div>
       </div>
-      <div class="card config-card">
+      <div class="card config-card" data-cfgcat="conta" role="tabpanel" aria-labelledby="cfgtab-conta" hidden>
         <h3>Alterar senha</h3>
         <p>Informe a senha atual e a nova senha (mínimo de 6 caracteres).</p>
         <form id="passForm" class="auth-form" style="max-width:420px">
@@ -833,7 +871,7 @@
           <div class="form-ok" id="passOk"></div>
         </form>
       </div>
-      <div class="card config-card">
+      <div class="card config-card" data-cfgcat="conta" role="tabpanel" aria-labelledby="cfgtab-conta" hidden>
         <h3>Sair</h3>
         <p>Encerra a sessão neste aparelho. Você precisará entrar novamente com e-mail e senha para agendar.</p>
         <button class="btn danger" id="btnLogoutConfig" type="button">Sair da conta</button>
@@ -1008,6 +1046,12 @@ function refreshInstallLabels() {
     if (!el) return;
     var label = installLabel(pair[1]);
     if (pair[0] === "sheetInstall") el.innerHTML = icon("install") + label;
+    else if (pair[0] === "btnInstallTop") {
+      var lab = el.querySelector(".side-label");
+      if (lab) lab.textContent = label; else el.textContent = label;
+      el.setAttribute("data-tip", label);
+      el.setAttribute("aria-label", label);
+    }
     else el.textContent = (pair[0] === "auInstall" ? "⬇ " : "") + label;
   });
   var hint = document.getElementById("auInstallHint");
@@ -1287,13 +1331,15 @@ var ICONS = {
   flask: "<path d='M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2'/><path d='M8.5 2h7'/><path d='M7 15h10'/>",
   labs: "<rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/>",
   calendar: "<rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/>",
-  mine: "<rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/><path d='m9 16 2 2 4-4'/>",
-  manage: "<rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/>",
+  mine: "<path d='m3 17 2 2 4-4'/><path d='m3 7 2 2 4-4'/><path d='M13 6h8'/><path d='M13 12h8'/><path d='M13 18h8'/>",
+  manage: "<path d='M4 21v-7'/><path d='M4 10V3'/><path d='M12 21v-9'/><path d='M12 8V3'/><path d='M20 21v-5'/><path d='M20 12V3'/><path d='M2 14h4'/><path d='M10 8h4'/><path d='M18 16h4'/>",
   users: "<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/>",
-  config: "<circle cx='12' cy='12' r='3'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1'/>",
+  config: "<path d='M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'/><circle cx='12' cy='12' r='3'/>",
   plus: "<path d='M12 5v14M5 12h14'/>",
   more: "<circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/>",
   theme: "<path d='M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z'/>",
+  sun: "<circle cx='12' cy='12' r='4'/><path d='M12 2v2'/><path d='M12 20v2'/><path d='m4.93 4.93 1.41 1.41'/><path d='m17.66 17.66 1.41 1.41'/><path d='M2 12h2'/><path d='M20 12h2'/><path d='m6.34 17.66-1.41 1.41'/><path d='m19.07 4.93-1.41 1.41'/>",
+  guide: "<circle cx='12' cy='12' r='10'/><path d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/><path d='M12 17h.01'/>",
   install: "<path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><path d='m7 10 5 5 5-5'/><path d='M12 15V3'/>",
   logout: "<path d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/><path d='m16 17 5-5-5-5'/><path d='M21 12H9'/>",
   bell: "<path d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/><path d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/>",
@@ -1348,6 +1394,25 @@ function initials(name) {
   var s = (parts[0] || "?").charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : "");
   return s.toUpperCase();
 }
+function renderSideFoot() {
+  var dark = document.documentElement.getAttribute("data-theme") === "dark";
+  var themeBtn = document.getElementById("btnTheme");
+  themeBtn.innerHTML = icon(dark ? "sun" : "theme", 20) + "<span class='side-label'>Tema</span>";
+  themeBtn.setAttribute("data-tip", dark ? "Tema claro" : "Tema escuro");
+  themeBtn.setAttribute("aria-label", dark ? "Usar tema claro" : "Usar tema escuro");
+  var instBtn = document.getElementById("btnInstallTop");
+  instBtn.innerHTML = icon("install", 20) + "<span class='side-label'>" + esc(installLabel(true)) + "</span>";
+  instBtn.setAttribute("data-tip", installLabel(true));
+  instBtn.setAttribute("aria-label", installLabel(true));
+  document.getElementById("btnGuideTop").innerHTML = icon("guide", 20) + "<span class='side-label'>Guia</span>";
+  document.getElementById("btnLogout").innerHTML = icon("logout", 20) + "<span class='side-label'>Sair</span>";
+  var p = state.profile;
+  var uc = document.getElementById("userCard");
+  if (p) {
+    uc.setAttribute("data-tip", (p.display_name || p.email) + " · " + (ROLE_LABEL[p.role] || "Professor"));
+    uc.setAttribute("aria-label", "Abrir configurações (" + (p.display_name || p.email) + ")");
+  }
+}
 function renderNav() {
   document.getElementById("mainNav").innerHTML = navItems().map(function (i) {
     return "<button type='button' class='nav-btn" + (state.view === i.id ? " active" : "") + "' data-view='" + i.id + "' data-tip='" + esc(VIEW_META[i.id].label) + "' aria-label='" + esc(VIEW_META[i.id].label) + "'" + (state.view === i.id ? " aria-current='page'" : "") + ">" + icon(i.id) + "<span>" + esc(VIEW_META[i.id].label) + "</span></button>";
@@ -1369,6 +1434,7 @@ function renderNav() {
       "<span class='u-email'>" + esc(p.email) + "</span>" +
       "<span class='role-badge'>" + esc(ROLE_LABEL[p.role] || "Professor") + "</span></span>"
     : "";
+  renderSideFoot();
   renderBottomNav();
 }
 function renderBottomNav() {
@@ -1392,8 +1458,8 @@ function openMoreSheet() {
   if (isStaff()) html += "<button type='button' data-sheet-view='manage'>" + icon("manage") + "Gestão</button>";
   if (isAdmin()) html += "<button type='button' data-sheet-view='users'>" + icon("users") + "Usuários</button>";
   html += "<button type='button' data-sheet-view='config'>" + icon("config") + "Configurações</button>" +
-    "<button type='button' id='sheetGuide'>" + icon("availability") + "Ver guia de uso</button>" +
-    "<button type='button' id='sheetTheme'>" + icon("theme") + "Tema " + (document.documentElement.getAttribute("data-theme") === "dark" ? "claro" : "escuro") + "</button>" +
+    "<button type='button' id='sheetGuide'>" + icon("guide") + "Ver guia de uso</button>" +
+    "<button type='button' id='sheetTheme'>" + icon(document.documentElement.getAttribute("data-theme") === "dark" ? "sun" : "theme") + "Tema " + (document.documentElement.getAttribute("data-theme") === "dark" ? "claro" : "escuro") + "</button>" +
     "<button type='button' id='sheetInstall'>" + icon("install") + installLabel(true) + "</button>" +
     "<button type='button' class='danger' id='sheetLogout'>" + icon("logout") + "Sair</button>" +
     "</div><div class='foot'><button class='btn' data-close>Fechar</button></div>";
@@ -2406,7 +2472,46 @@ function renderUsers() {
 }
 
 /* ---------- configurações ---------- */
+var CFG_TABS = ["aparencia", "privacidade", "guia", "aplicativo", "conta"];
+function currentCfgTab() {
+  var t = null;
+  try { t = sessionStorage.getItem("agendalabs-cfg-tab"); } catch (e) {}
+  return CFG_TABS.indexOf(t) >= 0 ? t : "aparencia";
+}
+function selectCfgTab(tab, focusTab) {
+  if (CFG_TABS.indexOf(tab) < 0) tab = "aparencia";
+  try { sessionStorage.setItem("agendalabs-cfg-tab", tab); } catch (e) {}
+  document.querySelectorAll("#cfgTabs [data-cfgtab]").forEach(function (b) {
+    var on = b.getAttribute("data-cfgtab") === tab;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.tabIndex = on ? 0 : -1;
+    if (on && focusTab) b.focus();
+  });
+  document.querySelectorAll("#view-config [data-cfgcat]").forEach(function (card) {
+    card.hidden = card.getAttribute("data-cfgcat") !== tab;
+  });
+}
+function wireCfgTabs() {
+  var wrap = document.getElementById("cfgTabs");
+  if (!wrap || wrap.dataset.wired) return;
+  wrap.dataset.wired = "1";
+  wrap.querySelectorAll("[data-cfgtab]").forEach(function (b) {
+    b.addEventListener("click", function () { selectCfgTab(b.getAttribute("data-cfgtab"), false); });
+  });
+  wrap.addEventListener("keydown", function (e) {
+    var idx = CFG_TABS.indexOf(currentCfgTab());
+    var next = null;
+    if (e.key === "ArrowRight") next = CFG_TABS[(idx + 1) % CFG_TABS.length];
+    else if (e.key === "ArrowLeft") next = CFG_TABS[(idx - 1 + CFG_TABS.length) % CFG_TABS.length];
+    else if (e.key === "Home") next = CFG_TABS[0];
+    else if (e.key === "End") next = CFG_TABS[CFG_TABS.length - 1];
+    if (next) { e.preventDefault(); selectCfgTab(next, true); }
+  });
+}
 function renderAccount() {
+  wireCfgTabs();
+  selectCfgTab(currentCfgTab(), false);
   var p = state.profile;
   if (state.view === "config") {
     document.getElementById("pageSub").textContent = p
@@ -2510,7 +2615,7 @@ function tourSteps() {
         : "Como supervisor, você gerencia os laboratórios e os bloqueios de período em Gestão (o motivo do bloqueio aparece para os professores) e pode excluir agendamentos quando necessário." });
   steps.push(
     { view: "config", target: "#configAppearance", title: "Tema, estilos e aplicativo",
-      text: "Em Configurações você troca o tema claro/escuro, o estilo visual (V12, Padrão âmbar e outros) e instala a Agenda como aplicativo neste aparelho. E quando quiser rever este guia, toque em \"Ver guia de uso\" aqui em Configurações ou no botão \"?\" do menu." });
+      text: "Em Configurações você troca o tema claro/escuro, o estilo visual (V12, Padrão âmbar e outros) e instala a Agenda como aplicativo neste aparelho. E quando quiser rever este guia, toque em \"Ver guia de uso\" na aba Guia e ajuda aqui em Configurações ou no botão de ajuda do menu." });
   return steps;
 }
 function tourVisibleEl(sel) {
@@ -2550,6 +2655,7 @@ function showTourStep() {
   var step = tourState.steps[tourState.idx];
   if (!step) { closeTour(true); return; }
   if (step.view && state.view !== step.view) goView(step.view);
+  if (step.view === "config") selectCfgTab("aparencia", false);
   var el = tourVisibleEl(step.target);
   if (el) { try { el.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) { el.scrollIntoView(); } }
   setTimeout(function () { if (tourState.open) renderTourCard(step, tourVisibleEl(step.target)); }, el ? 380 : 60);
@@ -2650,7 +2756,8 @@ if (supa) {
       boot();
       setTimeout(function () {
         goView("config");
-        toast("Defina sua nova senha em Configurações.");
+        selectCfgTab("conta", false);
+        toast("Defina sua nova senha em Configurações, aba Conta.");
       }, 600);
     }
   });
